@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d253f">
+  <meta name="description" content="Sorteie filmes pendentes entre os 500 melhores do ranking da TMDB, com filtros por gênero, país e onde assistir no Brasil.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CineRoleta">
+  <title>CineRoleta 500 — Roleta dos 500 melhores filmes da TMDB</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho principal -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#sortear" class="brand" data-nav="sortear" aria-label="CineRoleta 500 — Ir para Sortear">
+          <img src="./icons/favicon.svg" alt="" width="34" height="34" class="brand-icon">
+          <span class="brand-text">
+            <strong>CineRoleta</strong>
+            <span class="brand-badge">500</span>
+          </span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <button type="button" class="nav-btn is-active" data-nav="sortear">Sortear</button>
+          <button type="button" class="nav-btn" data-nav="lista">
+            Minha Lista
+            <span class="nav-count" id="navWatchedCount">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="dados">Catálogo &amp; Dados</button>
+        </nav>
+
+        <div class="topbar-status" id="pendingSummary" aria-live="polite">
+          Carregando…
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+      <!-- ==================== TELA 1: SORTEAR ==================== -->
+      <section id="view-sortear" class="view is-active" aria-labelledby="heading-sortear">
+        <h1 id="heading-sortear" class="sr-only">Sortear filme</h1>
+
+        <div id="demoBanner" class="demo-banner" hidden>
+          <span>Modo demonstração (<strong id="demoBannerCount">12</strong> filmes de exemplo). Atualize o arquivo <code>data/top500.json</code> para carregar os 500 filmes reais.</span>
+        </div>
+
+        <!-- Barra de filtros -->
+        <section class="filters-card" aria-label="Filtros do sorteio">
+          <div class="filters-header">
+            <div class="filters-title-group">
+              <h2 class="filters-title">Filtros do sorteio</h2>
+              <span class="pool-pill" id="poolMatchPill">0 disponíveis</span>
+            </div>
+
+            <div class="filters-actions">
+              <button type="button" class="btn-link" id="clearFiltersBtn" hidden>Limpar filtros</button>
+              <button type="button" class="btn-toggle-filters" id="toggleFiltersBtn" aria-expanded="true" aria-controls="filtersBody">
+                Ocultar
+              </button>
+            </div>
+          </div>
+
+          <div id="filtersBody" class="filters-body">
+            <!-- Toggle obrigatório: desligado por padrão e SEM texto auxiliar embaixo -->
+            <div class="toggle-row">
+              <label class="switch-label" for="filterOnlyStreaming">
+                <span>Apenas em algum streaming no Brasil</span>
+                <span class="switch">
+                  <input type="checkbox" id="filterOnlyStreaming">
+                  <span class="slider" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <label class="checkbox-inline" for="filterIncludeRentBuy">
+                <input type="checkbox" id="filterIncludeRentBuy">
+                <span>Incluir aluguel e compra</span>
+              </label>
+            </div>
+
+            <div class="filters-grid">
+              <div class="field">
+                <label for="filterProvider">Streaming no Brasil</label>
+                <select id="filterProvider">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="filterGenre">Gênero</label>
+                <select id="filterGenre">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="filterCountry">País de origem</label>
+                <select id="filterCountry">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Botão principal da Roleta -->
+        <div class="roulette-cta-bar">
+          <button type="button" id="spinBtn" class="btn-spin">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="spin-icon">
+              <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7a5 5 0 1 1-4.54 7.09l-1.82.82A7 7 0 1 0 17.65 6.35Z"/>
+            </svg>
+            <span id="spinBtnLabel">Sortear filme</span>
+          </button>
+        </div>
+
+        <!-- Card cinematográfico do filme sorteado -->
+        <div id="movieStage" class="movie-stage" aria-live="polite">
+          <!-- Renderizado dinamicamente por app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== TELA 2: MINHA LISTA ==================== -->
+      <section id="view-lista" class="view" aria-labelledby="heading-lista" hidden>
+        <div class="section-head">
+          <div>
+            <h1 id="heading-lista" class="page-title">Minha Lista</h1>
+            <p class="page-subtitle">Acompanhe filmes assistidos, edite suas notas pessoais ou restaure filmes ignorados.</p>
+          </div>
+        </div>
+
+        <div class="subtabs" role="tablist" aria-label="Listas salvas">
+          <button type="button" class="subtab is-active" role="tab" aria-selected="true" data-list-tab="watched" id="tabWatched">
+            Já assisti <span class="badge-pill" id="countWatchedTab">0</span>
+          </button>
+          <button type="button" class="subtab" role="tab" aria-selected="false" data-list-tab="ignored" id="tabIgnored">
+            Ignorados <span class="badge-pill" id="countIgnoredTab">0</span>
+          </button>
+        </div>
+
+        <div class="list-toolbar">
+          <div class="field field-search">
+            <label for="listSearch" class="sr-only">Buscar na lista</label>
+            <input type="search" id="listSearch" placeholder="Buscar por título ou título original…">
+          </div>
+          <div class="field field-sort" id="listSortWrap">
+            <label for="listSort" class="sr-only">Ordenar por</label>
+            <select id="listSort">
+              <option value="date_desc">Data: mais recentes</option>
+              <option value="date_asc">Data: mais antigos</option>
+              <option value="rating_desc">Minha nota: maior → menor</option>
+              <option value="rating_asc">Minha nota: menor → maior</option>
+              <option value="tmdb_desc">Nota TMDB: maior → menor</option>
+              <option value="title_asc">Título: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="myListContainer" class="list-grid"></div>
+      </section>
+
+      <!-- ==================== TELA 3: CATÁLOGO & DADOS ==================== -->
+      <section id="view-dados" class="view" aria-labelledby="heading-dados" hidden>
+        <div class="section-head">
+          <div>
+            <h1 id="heading-dados" class="page-title">Catálogo &amp; Dados</h1>
+            <p class="page-subtitle">Seu histórico e suas notas ficam salvos apenas neste aparelho. Faça backup sempre que quiser.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <!-- Catálogo -->
+          <article class="panel-card">
+            <h2 class="panel-title">Catálogo</h2>
+            <dl class="stats-dl">
+              <div><dt>Fonte</dt><dd id="catalogSource">—</dd></div>
+              <div><dt>Atualizado em</dt><dd id="catalogUpdated">—</dd></div>
+              <div><dt>Total no catálogo</dt><dd id="catalogTotal">0</dd></div>
+              <div><dt>Pendentes na roleta</dt><dd id="catalogPending">0</dd></div>
+              <div><dt>Países / Gêneros</dt><dd id="catalogCoverage">—</dd></div>
+              <div><dt>Com assinatura no BR</dt><dd id="catalogFlatrateCount">0</dd></div>
+            </dl>
+            <div class="panel-actions">
+              <button type="button" class="btn-primary" id="refreshCatalogBtn">Atualizar catálogo</button>
+            </div>
+            <p class="panel-feedback" id="catalogFeedback" aria-live="polite"></p>
+          </article>
+
+          <!-- Backup local -->
+          <article class="panel-card">
+            <h2 class="panel-title">Backup do histórico (JSON)</h2>
+            <p class="panel-desc">Exporte seus filmes assistidos, ignorados, datas e notas pessoais para guardar ou levar para outro celular.</p>
+            <dl class="stats-dl">
+              <div><dt>Já assistidos</dt><dd id="backupWatched">0</dd></div>
+              <div><dt>Com nota pessoal</dt><dd id="backupRated">0</dd></div>
+              <div><dt>Ignorados</dt><dd id="backupIgnored">0</dd></div>
+            </dl>
+            <div class="panel-actions">
+              <button type="button" class="btn-primary" id="exportBackupBtn">Exportar backup</button>
+              <label class="btn-secondary file-btn" for="importBackupInput">
+                Importar backup
+                <input type="file" id="importBackupInput" accept="application/json,.json" hidden>
+              </label>
+              <button type="button" class="btn-danger-ghost" id="resetDataBtn">Zerar histórico local</button>
+            </div>
+            <p class="panel-feedback" id="backupFeedback" aria-live="polite"></p>
+          </article>
+
+          <!-- Compartilhar e instalar -->
+          <article class="panel-card">
+            <h2 class="panel-title">Compartilhar e instalar</h2>
+            <p class="panel-desc">Cada amigo que abrir o link terá sua própria roleta e histórico independente no próprio aparelho.</p>
+            <div class="panel-actions">
+              <button type="button" class="btn-primary" id="shareAppBtn">Compartilhar link</button>
+              <button type="button" class="btn-secondary" id="copyLinkBtn">Copiar link</button>
+              <button type="button" class="btn-accent" id="installAppBtn" hidden>Instalar app</button>
+            </div>
+            <div class="install-hint" id="iosInstallHint" hidden>
+              No iPhone/iPad (Safari): toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.
+            </div>
+            <p class="panel-feedback" id="shareFeedback" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé obrigatório de atribuição TMDB & JustWatch em todas as telas -->
+    <footer class="tmdb-footer" role="contentinfo">
+      <div class="footer-inner">
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" class="tmdb-brand-link" aria-label="The Movie Database (TMDB)">
+          <span class="tmdb-wordmark">TMDB</span>
+        </a>
+        <div class="footer-copy">
+          <p class="footer-legal">
+            This product uses the TMDB API but is not endorsed or certified by TMDB.
+          </p>
+          <p class="footer-sub">
+            Este produto utiliza a API da TMDB, mas não é endossado ou certificado pela TMDB.
+            Dados de disponibilidade em streaming no Brasil fornecidos por
+            <a href="https://www.justwatch.com/br" target="_blank" rel="noopener noreferrer">JustWatch</a> via TMDB.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Navegação inferior (mobile) -->
+    <nav class="nav-mobile" aria-label="Navegação móvel">
+      <button type="button" class="nav-m-btn is-active" data-nav="sortear">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7a5 5 0 1 1-4.54 7.09l-1.82.82A7 7 0 1 0 17.65 6.35Z"/>
+        </svg>
+        <span>Sortear</span>
+      </button>
+      <button type="button" class="nav-m-btn" data-nav="lista">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm13.3 2.5L21 15l1.4 1.4-5.1 5.1-3-3 1.4-1.4z"/>
+        </svg>
+        <span>Minha Lista</span>
+      </button>
+      <button type="button" class="nav-m-btn" data-nav="dados">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4Zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2Zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17Zm0-5c0 .5-2.13 2-6 2s-6-1.5-6-2V9.77C7.61 10.55 9.72 11 12 11s4.39-.45 6-1.23V12Z"/>
+        </svg>
+        <span>Dados</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal de nota pessoal -->
+  <dialog id="ratingModal" class="modal" aria-labelledby="ratingModalTitle">
+    <form method="dialog" class="modal-card" id="ratingForm">
+      <div class="modal-header">
+        <h3 id="ratingModalTitle">Sua nota</h3>
+        <button type="button" class="icon-close" id="closeRatingModal" aria-label="Fechar">✕</button>
+      </div>
+      <p id="ratingMovieLabel" class="modal-subtitle"></p>
+      <div class="rating-display">
+        <span id="ratingValueBadge" class="rating-big">—</span>
+        <span class="rating-denom">/ 10</span>
+      </div>
+      <input type="range" id="ratingSlider" min="1" max="10" step="0.5" value="8" class="rating-slider" aria-label="Nota de 1 a 10">
+      <div class="rating-quick-grid" id="ratingQuickGrid" aria-label="Notas rápidas"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="clearRatingBtn">Sem nota</button>
+        <button type="submit" class="btn-primary" id="saveRatingBtn">Salvar nota</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de importação de backup -->
+  <dialog id="importModal" class="modal" aria-labelledby="importModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="importModalTitle">Importar backup</h3>
+        <button type="button" class="icon-close" id="closeImportModal" aria-label="Fechar">✕</button>
+      </div>
+      <p id="importSummaryText" class="modal-subtitle"></p>
+      <div class="modal-actions modal-actions-stack">
+        <button type="button" class="btn-primary" id="importMergeBtn">Mesclar com o histórico atual</button>
+        <button type="button" class="btn-danger-ghost" id="importReplaceBtn">Substituir tudo pelo backup</button>
+        <button type="button" class="btn-secondary" id="importCancelBtn">Cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast de notificações e Desfazer -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMessage"></span>
+    <button type="button" id="toastAction" class="toast-action" hidden></button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

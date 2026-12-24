@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin — Gerador local de top500.json | CineRoleta 500</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#08192b; --surface:#102b47; --cyan:#01b4e4; --green:#90cea1; --text:#f4f8fc; --muted:#b0c4d9; --border:rgba(176,196,217,.22); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Source Sans 3', system-ui, sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+    main { max-width:720px; margin:0 auto; display:grid; gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    h1 { margin:0 0 6px; font-size:1.5rem; }
+    p { margin:0 0 12px; color:var(--muted); line-height:1.5; }
+    label { display:block; font-weight:700; font-size:.9rem; margin-bottom:6px; }
+    input[type="password"] { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:1rem; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    button { border:0; border-radius:8px; padding:11px 18px; font-weight:800; font-size:.95rem; cursor:pointer; }
+    .btn-primary { background:linear-gradient(120deg, var(--green), var(--cyan)); color:#0d253f; }
+    .btn-secondary { background:rgba(255,255,255,.1); color:var(--text); border:1px solid var(--border); }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    progress { width:100%; height:14px; accent-color:var(--cyan); margin-top:12px; }
+    pre { margin:12px 0 0; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:.86rem; overflow:auto; max-height:240px; color:var(--green); white-space:pre-wrap; }
+    .warn { background:rgba(210,213,49,.12); border:1px solid rgba(210,213,49,.45); color:#f4f3b4; padding:10px 12px; border-radius:8px; font-size:.9rem; }
+    a { color:var(--cyan); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>Gerador Admin — <code>top500.json</code></h1>
+      <p>Use esta página apenas localmente ou de forma privada para gerar o arquivo <code>data/top500.json</code> sem a chave da API embutida.</p>
+      <div class="warn">
+        <strong>Segurança:</strong> sua chave fica apenas na memória desta aba enquanto a página está aberta. Ela <strong>não</strong> é salva no código, no navegador nem enviada para nenhum lugar além da própria API da TMDB.
+        Se preferir automação semanal sem abrir esta página, use o GitHub Actions com o Secret <code>TMDB_API_KEY</code>.
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="apiKeyInput">Chave da API TMDB (v3 API Key ou v4 Read Access Token)</label>
+      <input type="password" id="apiKeyInput" autocomplete="off" placeholder="Cole sua chave TMDB aqui…">
+      <div class="row">
+        <button type="button" class="btn-primary" id="generateBtn">Buscar 500 filmes e gerar JSON</button>
+        <button type="button" class="btn-secondary" id="downloadBtn" disabled>Baixar top500.json</button>
+      </div>
+      <progress id="progressBar" value="0" max="500" hidden></progress>
+      <pre id="logOut">Aguardando…</pre>
+    </div>
+
+    <div class="card">
+      <p style="margin:0;">Este produto utiliza a API da TMDB, mas não é endossado ou certificado pela TMDB. Dados de streaming no Brasil fornecidos por JustWatch via TMDB.</p>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'https://api.themoviedb.org/3';
+    const CHANNEL_REGEX = /\b(channel|canal|canais)\b/i;
+    let generatedPayload = null;
+
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const progressBar = document.getElementById('progressBar');
+    const logOut = document.getElementById('logOut');
+
+    const log = (msg) => { logOut.textContent += `\n${msg}`; logOut.scrollTop = logOut.scrollHeight; };
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function canonicalize(rawName) {
+      const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
+      if (!cleaned || CHANNEL_REGEX.test(cleaned)) return null;
+      const lower = cleaned.toLowerCase();
+      if (lower.includes('netflix')) return 'Netflix';
+      if (lower.includes('amazon prime video') || lower === 'prime video' || lower.startsWith('prime video ')) return 'Amazon Prime Video';
+      if (lower === 'disney plus' || lower.startsWith('disney+') || lower.startsWith('disney plus')) return 'Disney+';
+      if (/^(hbo\s+)?max(\b|\s|$)/i.test(cleaned) || lower === 'hbo go') return 'HBO Max';
+      if (lower.startsWith('apple tv+') || lower.startsWith('apple tv plus')) return 'Apple TV+';
+      if (lower.startsWith('paramount+') || lower.startsWith('paramount plus')) return 'Paramount+';
+      if (lower.startsWith('globoplay')) return 'Globoplay';
+      if (lower.startsWith('telecine')) return 'Telecine';
+      if (lower.includes('google play movies') || lower.includes('google play filmes')) return 'Google Play Filmes';
+      if (lower.startsWith('mercado play')) return 'Mercado Play';
+      if (lower.startsWith('mubi')) return 'MUBI';
+      if (lower.startsWith('looke')) return 'Looke';
+      return cleaned
+        .replace(/\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad-supported|com\s+an[uú]ncios|padr[aã]o\s+com\s+an[uú]ncios|kids)\b/gi, '')
+        .replace(/\s+/g, ' ').trim() || null;
+    }
+
+    function cleanBucket(list, metrics) {
+      if (!Array.isArray(list)) return [];
+      const seen = new Map();
+      for (const item of list) {
+        const raw = item?.provider_name || '';
+        if (CHANNEL_REGEX.test(raw)) { metrics.channelsRemoved++; continue; }
+        const name = canonicalize(raw);
+        if (!name) continue;
+        if (name !== raw) metrics.renamed++;
+        if (!seen.has(name)) {
+          seen.set(name, { provider_id: item.provider_id ?? null, provider_name: name, logo_path: item.logo_path ?? null });
+        } else {
+          metrics.deduped++;
+        }
+      }
+      return Array.from(seen.values());
+    }
+
+    async function tmdbGet(key, isBearer, endpoint, params = {}, attempt = 1) {
+      const url = new URL(API_BASE + endpoint);
+      if (!isBearer) url.searchParams.set('api_key', key);
+      for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
+      const headers = isBearer ? { Authorization: `Bearer ${key}`, Accept: 'application/json' } : { Accept: 'application/json' };
+      const res = await fetch(url, { headers });
+      if (res.status === 429 && attempt <= 5) {
+        await sleep((Number(res.headers.get('retry-after') || '2') + 0.5) * 1000);
+        return tmdbGet(key, isBearer, endpoint, params, attempt + 1);
+      }
+      if (!res.ok) throw new Error(`TMDB HTTP ${res.status} em ${endpoint}`);
+      return res.json();
+    }
+
+    generateBtn.addEventListener('click', async () => {
+      const key = apiKeyInput.value.trim();
+      if (!key) { logOut.textContent = 'Informe sua chave da TMDB primeiro.'; return; }
+      const isBearer = key.startsWith('eyJ') || key.length > 45;
+
+      generateBtn.disabled = true;
+      downloadBtn.disabled = true;
+      progressBar.hidden = false;
+      progressBar.value = 0;
+      logOut.textContent = 'Iniciando busca das 25 páginas de movie/top_rated…';
+
+      try {
+        const seen = new Set();
+        const ids = [];
+        for (let page = 1; page <= 25; page++) {
+          const data = await tmdbGet(key, isBearer, '/movie/top_rated', { language: 'pt-BR', page });
+          for (const m of (data.results || [])) {
+            if (!seen.has(m.id)) { seen.add(m.id); ids.push(m.id); }
+          }
+          await sleep(100);
+        }
+        const target = ids.slice(0, 500);
+        log(`IDs coletados: ${target.length}. Buscando detalhes completos (pode levar ~1–2 min)…`);
+
+        const metrics = { channelsRemoved: 0, renamed: 0, deduped: 0 };
+        const movies = [];
+        const batchSize = 5;
+
+        for (let i = 0; i < target.length; i += batchSize) {
+          const slice = target.slice(i, i + batchSize);
+          const batch = await Promise.all(slice.map(async (id) => {
+            const d = await tmdbGet(key, isBearer, `/movie/${id}`, {
+              language: 'pt-BR',
+              append_to_response: 'credits,watch/providers,external_ids'
+            });
+            let overview = d.overview || '';
+            if (!overview.trim()) {
+              try {
+                const en = await tmdbGet(key, isBearer, `/movie/${id}`, { language: 'en-US' });
+                overview = en.overview || '';
+              } catch (_) {}
+            }
+            const br = d['watch/providers']?.results?.BR || {};
+            const origin = Array.isArray(d.origin_country) && d.origin_country.length
+              ? d.origin_country
+              : (d.production_countries || []).map((c) => c.iso_3166_1).filter(Boolean);
+            return {
+              id: d.id,
+              imdb_id: d.external_ids?.imdb_id || d.imdb_id || null,
+              title: d.title || d.original_title,
+              original_title: d.original_title || d.title,
+              release_date: d.release_date || null,
+              year: d.release_date ? Number(d.release_date.slice(0, 4)) : null,
+              runtime: d.runtime || null,
+              vote_average: Number((d.vote_average || 0).toFixed(1)),
+              vote_count: d.vote_count || 0,
+              origin_country: Array.from(new Set(origin.map((c) => String(c).toUpperCase()))),
+              genres: Array.from(new Set((d.genres || []).map((g) => g.name).filter(Boolean))),
+              overview,
+              poster_path: d.poster_path || null,
+              backdrop_path: d.backdrop_path || null,
+              cast: (d.credits?.cast || []).slice(0, 3).map((p) => ({
+                id: p.id, name: p.name, character: p.character || '', profile_path: p.profile_path || null
+              })),
+              watch_br: {
+                link: br.link || 'https://www.justwatch.com/br',
+                flatrate: cleanBucket(br.flatrate, metrics),
+                free: cleanBucket([...(br.free || []), ...(br.ads || [])], metrics),
+                rent: cleanBucket(br.rent, metrics),
+                buy: cleanBucket(br.buy, metrics)
+              }
+            };
+          }));
+          movies.push(...batch);
+          progressBar.value = movies.length;
+          if (movies.length % 50 === 0 || movies.length === target.length) {
+            log(`Progresso: ${movies.length}/${target.length}`);
+          }
+          await sleep(180);
+        }
+
+        const cCount = {};
+        let flat = 0;
+        for (const m of movies) {
+          for (const c of m.origin_country) cCount[c] = (cCount[c] || 0) + 1;
+          if (m.watch_br.flatrate.length > 0) flat++;
+        }
+        const topC = Object.entries(cCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+        generatedPayload = {
+          schemaVersion: 1,
+          isDemo: false,
+          source: 'tmdb_top_rated',
+          updatedAt: new Date().toISOString(),
+          totalMovies: movies.length,
+          stats: {
+            totalCountries: Object.keys(cCount).length,
+            withFlatrateBr: flat,
+            providerCleanup: metrics
+          },
+          movies
+        };
+
+        log(`\nCONCLUÍDO!`);
+        log(`Filmes mantidos: ${movies.length} (esperado: ${target.length})`);
+        log(`Top países: ${topC.map(([k, v]) => `${k}=${v}`).join(', ')}`);
+        log(`Com assinatura no BR: ${flat}`);
+        log(`Limpeza: ${metrics.channelsRemoved} Channel/Canal removidos, ${metrics.renamed} unificados, ${metrics.deduped} duplicatas mescladas.`);
+        downloadBtn.disabled = false;
+      } catch (err) {
+        log(`ERRO: ${err.message}`);
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (!generatedPayload) return;
+      const blob = new Blob([JSON.stringify(generatedPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'top500.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

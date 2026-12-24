@@ -192,15 +192,27 @@
           </div>
         </section>
 
-        <!-- Botão principal da Roleta -->
-        <div class="roulette-cta-bar">
-          <button type="button" id="spinBtn" class="btn-spin">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="spin-icon">
-              <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7a5 5 0 1 1-4.54 7.09l-1.82.82A7 7 0 1 0 17.65 6.35Z"/>
-            </svg>
-            <span id="spinBtnLabel">Sortear filme</span>
-          </button>
-        </div>
+        <!-- Deck da Roleta Horizontal -->
+        <section class="roulette-deck" aria-label="Roleta visual de filmes">
+          <div id="rouletteViewport" class="roulette-viewport" role="region" aria-label="Esteira de pôsteres da roleta">
+            <div class="roulette-marker" id="rouletteMarker" aria-hidden="true"></div>
+            <div class="roulette-track" id="rouletteTrack"></div>
+            <div class="roulette-empty" id="rouletteEmpty" hidden>
+              <span>Nenhum filme disponível com os filtros atuais.</span>
+            </div>
+            <span class="roulette-skip-hint" id="rouletteSkipHint" hidden>Toque para pular</span>
+          </div>
+
+          <div class="roulette-cta-bar">
+            <button type="button" id="spinBtn" class="btn-spin">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="spin-icon">
+                <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7a5 5 0 1 1-4.54 7.09l-1.82.82A7 7 0 1 0 17.65 6.35Z"/>
+              </svg>
+              <span id="spinBtnLabel">Girar roleta</span>
+            </button>
+            <p id="rouletteHint" class="roulette-hint" aria-live="polite" hidden></p>
+          </div>
+        </section>
 
         <!-- Card cinematográfico do filme sorteado -->
         <div id="movieStage" class="movie-stage" aria-live="polite">

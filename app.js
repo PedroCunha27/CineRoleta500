@@ -3,12 +3,15 @@
 
   const STATE_KEY = 'cinerolete500_state_v1';
   const CATALOG_CACHE_KEY = 'cinerolete500_catalog_cache_v1';
+
+  // Imagens em alta resolução para celulares flagship (tamanhos oficiais da TMDB)
   const TMDB_IMG = {
-    poster: 'https://image.tmdb.org/t/p/w500',
-    posterSm: 'https://image.tmdb.org/t/p/w185',
-    backdrop: 'https://image.tmdb.org/t/p/w1280',
-    profile: 'https://image.tmdb.org/t/p/w185',
-    logo: 'https://image.tmdb.org/t/p/w92'
+    poster: 'https://image.tmdb.org/t/p/original',
+    posterRoulette: 'https://image.tmdb.org/t/p/w780',
+    posterSm: 'https://image.tmdb.org/t/p/w500',
+    backdrop: 'https://image.tmdb.org/t/p/original',
+    profile: 'https://image.tmdb.org/t/p/h632',
+    logo: 'https://image.tmdb.org/t/p/original'
   };
 
   const FALLBACK_COUNTRIES_PT = {
@@ -24,7 +27,12 @@
     LB: 'Líbano', ZA: 'África do Sul', CZ: 'República Tcheca', HU: 'Hungria'
   };
 
-  const DEMO_CATALOG = {"schemaVersion": 1, "isDemo": true, "source": "demo_seed", "updatedAt": "2026-12-24T17:00:00Z", "note": "Catálogo inicial de demonstração (12 filmes reais verificados). Os streamings abaixo servem como exemplo da limpeza não-destrutiva. Execute o GitHub Action ou admin.html com sua chave TMDB para gerar o arquivo completo com os 500 filmes e disponibilidade real atualizada.", "totalMovies": 12, "movies": [{"id": 278, "rank": 1, "director": "Frank Darabont", "imdb_id": "tt0111161", "title": "Um Sonho de Liberdade", "original_title": "The Shawshank Redemption", "release_date": "1994-09-23", "year": 1994, "runtime": 142, "vote_average": 8.7, "vote_count": 31870, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "Em 1946, o banqueiro Andy Dufresne é condenado injustamente pela morte da esposa e do amante dela. Na prisão de Shawshank, constrói uma amizade duradoura com Red e mantém viva a esperança de reconquistar a liberdade.", "poster_path": null, "backdrop_path": null, "accent": "#2d5a7b", "cast": [{"id": 504, "name": "Tim Robbins", "character": "Andy Dufresne", "profile_path": null}, {"id": 192, "name": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding", "profile_path": null}, {"id": 4029, "name": "Bob Gunton", "character": "Warden Norton", "profile_path": null}, {"id": null, "name": "William Sadler", "character": "Heywood", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}, {"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 238, "rank": 2, "director": "Francis Ford Coppola", "imdb_id": "tt0068646", "title": "O Poderoso Chefão", "original_title": "The Godfather", "release_date": "1972-03-14", "year": 1972, "runtime": 175, "vote_average": 8.7, "vote_count": 20500, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "O patriarca de uma dinastia mafiosa em Nova York transfere o controle de seu império clandestino para o filho relutante em meio a rivalidades sangrentas.", "poster_path": null, "backdrop_path": null, "accent": "#5a3228", "cast": [{"id": 3084, "name": "Marlon Brando", "character": "Vito Corleone", "profile_path": null}, {"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 3085, "name": "James Caan", "character": "Sonny Corleone", "profile_path": null}, {"id": null, "name": "Richard Castellano", "character": "Peter Clemenza", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix Standard with Ads", "logo_path": null}, {"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video with Ads", "logo_path": null}, {"provider_id": 582, "provider_name": "Paramount+ Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 240, "rank": 3, "director": "Francis Ford Coppola", "imdb_id": "tt0071562", "title": "O Poderoso Chefão: Parte II", "original_title": "The Godfather Part II", "release_date": "1974-12-20", "year": 1974, "runtime": 202, "vote_average": 8.6, "vote_count": 12400, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "A ascensão de Michael Corleone no comando dos negócios da família é contada em paralelo à juventude de Vito Corleone na Sicília e sua chegada aos Estados Unidos.", "poster_path": null, "backdrop_path": null, "accent": "#4d3a2c", "cast": [{"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 380, "name": "Robert De Niro", "character": "Vito Corleone", "profile_path": null}, {"id": 3087, "name": "Robert Duvall", "character": "Tom Hagen", "profile_path": null}, {"id": null, "name": "Diane Keaton", "character": "Kay Adams Corleone", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 424, "rank": 4, "director": "Steven Spielberg", "imdb_id": "tt0108052", "title": "A Lista de Schindler", "original_title": "Schindler's List", "release_date": "1993-12-15", "year": 1993, "runtime": 195, "vote_average": 8.6, "vote_count": 15800, "origin_country": ["US"], "genres": ["Drama", "História", "Guerra"], "overview": "Na Polônia ocupada durante a Segunda Guerra Mundial, o industrial Oskar Schindler passa a proteger seus trabalhadores judeus da perseguição nazista.", "poster_path": null, "backdrop_path": null, "accent": "#3a3f47", "cast": [{"id": 3896, "name": "Liam Neeson", "character": "Oskar Schindler", "profile_path": null}, {"id": 2282, "name": "Ben Kingsley", "character": "Itzhak Stern", "profile_path": null}, {"id": 5469, "name": "Ralph Fiennes", "character": "Amon Göth", "profile_path": null}, {"id": null, "name": "Caroline Goodall", "character": "Emilie Schindler", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 389, "rank": 5, "director": "Sidney Lumet", "imdb_id": "tt0050083", "title": "12 Homens e uma Sentença", "original_title": "12 Angry Men", "release_date": "1957-04-10", "year": 1957, "runtime": 96, "vote_average": 8.5, "vote_count": 8600, "origin_country": ["US"], "genres": ["Drama"], "overview": "Durante a deliberação de um julgamento por homicídio, um único jurado tenta convencer os outros onze a revisarem as provas antes de condenar o réu.", "poster_path": null, "backdrop_path": null, "accent": "#46515e", "cast": [{"id": 4958, "name": "Henry Fonda", "character": "Jurado nº 8", "profile_path": null}, {"id": 4961, "name": "Lee J. Cobb", "character": "Jurado nº 3", "profile_path": null}, {"id": 4959, "name": "Martin Balsam", "character": "Jurado nº 1", "profile_path": null}, {"id": null, "name": "John Fiedler", "character": "Jurado nº 2", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [], "buy": []}}, {"id": 129, "rank": 6, "director": "Hayao Miyazaki", "imdb_id": "tt0245429", "title": "A Viagem de Chihiro", "original_title": "千と千尋の神隠し", "release_date": "2001-07-20", "year": 2001, "runtime": 125, "vote_average": 8.5, "vote_count": 16500, "origin_country": ["JP"], "genres": ["Animação", "Família", "Fantasia"], "overview": "A jovem Chihiro entra em um mundo habitado por espíritos e deuses. Depois que seus pais são transformados em porcos, ela precisa encontrar coragem e trabalho para libertá-los.", "poster_path": null, "backdrop_path": null, "accent": "#1e6e78", "cast": [{"id": 19587, "name": "Rumi Hiiragi", "character": "Chihiro Ogino (voz)", "profile_path": null}, {"id": 19588, "name": "Miyu Irino", "character": "Haku (voz)", "profile_path": null}, {"id": 19589, "name": "Mari Natsuki", "character": "Yubaba (voz)", "profile_path": null}, {"id": null, "name": "Takashi Naitō", "character": "Akio Ogino (voz)", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 175, "provider_name": "Netflix Kids", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 155, "rank": 7, "director": "Christopher Nolan", "imdb_id": "tt0468569", "title": "Batman: O Cavaleiro das Trevas", "original_title": "The Dark Knight", "release_date": "2008-07-16", "year": 2008, "runtime": 152, "vote_average": 8.5, "vote_count": 32800, "origin_country": ["US", "GB"], "genres": ["Drama", "Ação", "Crime", "Thriller"], "overview": "Com a ajuda de Jim Gordon e Harvey Dent, Batman enfrenta o caos espalhado por Gotham pelo imprevisível Coringa.", "poster_path": null, "backdrop_path": null, "accent": "#1b334b", "cast": [{"id": 3894, "name": "Christian Bale", "character": "Bruce Wayne / Batman", "profile_path": null}, {"id": 1810, "name": "Heath Ledger", "character": "Coringa", "profile_path": null}, {"id": 6383, "name": "Aaron Eckhart", "character": "Harvey Dent", "profile_path": null}, {"id": null, "name": "Michael Caine", "character": "Alfred Pennyworth", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 496243, "rank": 8, "director": "Bong Joon Ho", "imdb_id": "tt6751668", "title": "Parasita", "original_title": "기생충", "release_date": "2019-05-30", "year": 2019, "runtime": 132, "vote_average": 8.5, "vote_count": 18200, "origin_country": ["KR"], "genres": ["Comédia", "Thriller", "Drama"], "overview": "Desempregada, a família Ki-taek se infiltra aos poucos na rotina da rica família Park até que um incidente inesperado coloca os dois mundos em rota de colisão.", "poster_path": null, "backdrop_path": null, "accent": "#2d5241", "cast": [{"id": 20738, "name": "Song Kang-ho", "character": "Kim Ki-taek", "profile_path": null}, {"id": 115290, "name": "Lee Sun-kyun", "character": "Park Dong-ik", "profile_path": null}, {"id": 556435, "name": "Cho Yeo-jeong", "character": "Choi Yeon-gyo", "profile_path": null}, {"id": null, "name": "Choi Woo-shik", "character": "Kim Ki-woo", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "MUBI Amazon Channel", "logo_path": null}, {"provider_id": 11, "provider_name": "MUBI", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": []}}, {"id": 598, "rank": 9, "director": "Fernando Meirelles, Kátia Lund", "imdb_id": "tt0317248", "title": "Cidade de Deus", "original_title": "Cidade de Deus", "release_date": "2002-08-30", "year": 2002, "runtime": 130, "vote_average": 8.4, "vote_count": 7300, "origin_country": ["BR"], "genres": ["Drama", "Crime"], "overview": "Do final dos anos 1960 ao início dos anos 1980, Buscapé cresce na Cidade de Deus e observa a escalada do crime organizado no Rio de Janeiro enquanto sonha em se tornar fotógrafo.", "poster_path": null, "backdrop_path": null, "accent": "#7c5321", "cast": [{"id": 8588, "name": "Alexandre Rodrigues", "character": "Buscapé", "profile_path": null}, {"id": 8589, "name": "Leandro Firmino", "character": "Zé Pequeno", "profile_path": null}, {"id": 8590, "name": "Phellipe Haagensen", "character": "Bené", "profile_path": null}, {"id": null, "name": "Alice Braga", "character": "Angélica", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 497, "rank": 10, "director": "Frank Darabont", "imdb_id": "tt0120689", "title": "À Espera de um Milagre", "original_title": "The Green Mile", "release_date": "1999-12-10", "year": 1999, "runtime": 189, "vote_average": 8.5, "vote_count": 17400, "origin_country": ["US"], "genres": ["Fantasia", "Drama", "Crime"], "overview": "Nos anos 1930, o chefe dos guardas de um corredor da morte descobre que um dos prisioneiros condenados possui um dom extraordinário e misterioso.", "poster_path": null, "backdrop_path": null, "accent": "#2d4c3b", "cast": [{"id": 31, "name": "Tom Hanks", "character": "Paul Edgecomb", "profile_path": null}, {"id": 61981, "name": "Michael Clarke Duncan", "character": "John Coffey", "profile_path": null}, {"id": 4038, "name": "David Morse", "character": "Brutus 'Brutal' Howell", "profile_path": null}, {"id": null, "name": "Bonnie Hunt", "character": "Jan Edgecomb", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 337, "provider_name": "Disney Plus", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 122, "rank": 11, "director": "Peter Jackson", "imdb_id": "tt0167260", "title": "O Senhor dos Anéis: O Retorno do Rei", "original_title": "The Lord of the Rings: The Return of the King", "release_date": "2003-12-17", "year": 2003, "runtime": 201, "vote_average": 8.5, "vote_count": 24100, "origin_country": ["NZ", "US"], "genres": ["Aventura", "Fantasia", "Ação"], "overview": "Enquanto Frodo e Sam se aproximam da Montanha da Perdição para destruir o Um Anel, Aragorn reúne as forças da Terra-média na batalha decisiva em Gondor.", "poster_path": null, "backdrop_path": null, "accent": "#5f4926", "cast": [{"id": 109, "name": "Elijah Wood", "character": "Frodo Bolseiro", "profile_path": null}, {"id": 1327, "name": "Ian McKellen", "character": "Gandalf", "profile_path": null}, {"id": 110, "name": "Viggo Mortensen", "character": "Aragorn", "profile_path": null}, {"id": null, "name": "Sean Astin", "character": "Samwise Gamgee", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "HBO Max", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": []}}, {"id": 680, "rank": 12, "director": "Quentin Tarantino", "imdb_id": "tt0110912", "title": "Pulp Fiction: Tempo de Violência", "original_title": "Pulp Fiction", "release_date": "1994-09-10", "year": 1994, "runtime": 154, "vote_average": 8.5, "vote_count": 27800, "origin_country": ["US"], "genres": ["Thriller", "Crime"], "overview": "As vidas de dois matadores, um boxeador, a esposa de um mafioso e dois assaltantes se entrelaçam em histórias marcadas por humor ácido e reviravoltas.", "poster_path": null, "backdrop_path": null, "accent": "#762a34", "cast": [{"id": 8891, "name": "John Travolta", "character": "Vincent Vega", "profile_path": null}, {"id": 2231, "name": "Samuel L. Jackson", "character": "Jules Winnfield", "profile_path": null}, {"id": 139, "name": "Uma Thurman", "character": "Mia Wallace", "profile_path": null}, {"id": null, "name": "Bruce Willis", "character": "Butch Coolidge", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 350, "provider_name": "Apple TV Plus", "logo_path": null}], "free": [{"provider_id": 1999, "provider_name": "Mercado Play", "logo_path": null}], "rent": [], "buy": []}}]};
+  const DEMO_CATALOG = {"schemaVersion": 2, "isDemo": true, "source": "demo_seed", "updatedAt": "2026-12-24T17:00:00Z", "note": "Catálogo inicial de demonstração (12 filmes reais verificados). Os streamings abaixo servem como exemplo da limpeza não-destrutiva. Execute o GitHub Action com sua chave TMDB para gerar o arquivo completo com os 500 filmes e disponibilidade real atualizada.", "totalMovies": 12, "movies": [{"id": 278, "rank": 1, "imdb_id": "tt0111161", "title": "Um Sonho de Liberdade", "original_title": "The Shawshank Redemption", "release_date": "1994-09-23", "year": 1994, "runtime": 142, "vote_average": 8.7, "vote_count": 31870, "origin_country": ["US"], "genres": ["Drama", "Crime"], "directors": ["Frank Darabont"], "overview": "Em 1946, o banqueiro Andy Dufresne é condenado injustamente pela morte da esposa e do amante dela. Na prisão de Shawshank, constrói uma amizade duradoura com Red e mantém viva a esperança de reconquistar a liberdade.", "poster_path": null, "backdrop_path": null, "accent": "#2d5a7b", "cast": [{"id": 504, "name": "Tim Robbins", "character": "Andy Dufresne", "profile_path": null}, {"id": 192, "name": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding", "profile_path": null}, {"id": 4029, "name": "Bob Gunton", "character": "Warden Norton", "profile_path": null}, {"id": null, "name": "William Sadler", "character": "Heywood", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}, {"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 238, "rank": 2, "imdb_id": "tt0068646", "title": "O Poderoso Chefão", "original_title": "The Godfather", "release_date": "1972-03-14", "year": 1972, "runtime": 175, "vote_average": 8.7, "vote_count": 20500, "origin_country": ["US"], "genres": ["Drama", "Crime"], "directors": ["Francis Ford Coppola"], "overview": "O patriarca de uma dinastia mafiosa em Nova York transfere o controle de seu império clandestino para o filho relutante em meio a rivalidades sangrentas.", "poster_path": null, "backdrop_path": null, "accent": "#5a3228", "cast": [{"id": 3084, "name": "Marlon Brando", "character": "Vito Corleone", "profile_path": null}, {"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 3085, "name": "James Caan", "character": "Sonny Corleone", "profile_path": null}, {"id": null, "name": "Richard S. Castellano", "character": "Pete Clemenza", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix Standard with Ads", "logo_path": null}, {"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video with Ads", "logo_path": null}, {"provider_id": 582, "provider_name": "Paramount+ Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 240, "rank": 3, "imdb_id": "tt0071562", "title": "O Poderoso Chefão: Parte II", "original_title": "The Godfather Part II", "release_date": "1974-12-20", "year": 1974, "runtime": 202, "vote_average": 8.6, "vote_count": 12400, "origin_country": ["US"], "genres": ["Drama", "Crime"], "directors": ["Francis Ford Coppola"], "overview": "A ascensão de Michael Corleone no comando dos negócios da família é contada em paralelo à juventude de Vito Corleone na Sicília e sua chegada aos Estados Unidos.", "poster_path": null, "backdrop_path": null, "accent": "#4d3a2c", "cast": [{"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 380, "name": "Robert De Niro", "character": "Vito Corleone", "profile_path": null}, {"id": 3087, "name": "Robert Duvall", "character": "Tom Hagen", "profile_path": null}, {"id": null, "name": "Diane Keaton", "character": "Kay Adams Corleone", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 424, "rank": 4, "imdb_id": "tt0108052", "title": "A Lista de Schindler", "original_title": "Schindler's List", "release_date": "1993-12-15", "year": 1993, "runtime": 195, "vote_average": 8.6, "vote_count": 15800, "origin_country": ["US"], "genres": ["Drama", "História", "Guerra"], "directors": ["Steven Spielberg"], "overview": "Na Polônia ocupada durante a Segunda Guerra Mundial, o industrial Oskar Schindler passa a proteger seus trabalhadores judeus da perseguição nazista.", "poster_path": null, "backdrop_path": null, "accent": "#3a3f47", "cast": [{"id": 3896, "name": "Liam Neeson", "character": "Oskar Schindler", "profile_path": null}, {"id": 2282, "name": "Ben Kingsley", "character": "Itzhak Stern", "profile_path": null}, {"id": 5469, "name": "Ralph Fiennes", "character": "Amon Göth", "profile_path": null}, {"id": null, "name": "Caroline Goodall", "character": "Emilie Schindler", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 389, "rank": 5, "imdb_id": "tt0050083", "title": "12 Homens e uma Sentença", "original_title": "12 Angry Men", "release_date": "1957-04-10", "year": 1957, "runtime": 96, "vote_average": 8.5, "vote_count": 8600, "origin_country": ["US"], "genres": ["Drama"], "directors": ["Sidney Lumet"], "overview": "Durante a deliberação de um julgamento por homicídio, um único jurado tenta convencer os outros onze a revisarem as provas antes de condenar o réu.", "poster_path": null, "backdrop_path": null, "accent": "#46515e", "cast": [{"id": 4958, "name": "Henry Fonda", "character": "Jurado nº 8", "profile_path": null}, {"id": 4961, "name": "Lee J. Cobb", "character": "Jurado nº 3", "profile_path": null}, {"id": 4959, "name": "Martin Balsam", "character": "Jurado nº 1", "profile_path": null}, {"id": null, "name": "John Fiedler", "character": "Jurado nº 2", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [], "buy": []}}, {"id": 129, "rank": 6, "imdb_id": "tt0245429", "title": "A Viagem de Chihiro", "original_title": "千と千尋の神隠し", "release_date": "2001-07-20", "year": 2001, "runtime": 125, "vote_average": 8.5, "vote_count": 16500, "origin_country": ["JP"], "genres": ["Animação", "Família", "Fantasia"], "directors": ["Hayao Miyazaki"], "overview": "A jovem Chihiro entra em um mundo habitado por espíritos e deuses. Depois que seus pais são transformados em porcos, ela precisa encontrar coragem e trabalho para libertá-los.", "poster_path": null, "backdrop_path": null, "accent": "#1e6e78", "cast": [{"id": 19587, "name": "Rumi Hiiragi", "character": "Chihiro Ogino (voz)", "profile_path": null}, {"id": 19588, "name": "Miyu Irino", "character": "Haku (voz)", "profile_path": null}, {"id": 19589, "name": "Mari Natsuki", "character": "Yubaba (voz)", "profile_path": null}, {"id": null, "name": "Takashi Naito", "character": "Akio Ogino (voz)", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 175, "provider_name": "Netflix Kids", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 155, "rank": 7, "imdb_id": "tt0468569", "title": "Batman: O Cavaleiro das Trevas", "original_title": "The Dark Knight", "release_date": "2008-07-16", "year": 2008, "runtime": 152, "vote_average": 8.5, "vote_count": 32800, "origin_country": ["US", "GB"], "genres": ["Drama", "Ação", "Crime", "Thriller"], "directors": ["Christopher Nolan"], "overview": "Com a ajuda de Jim Gordon e Harvey Dent, Batman enfrenta o caos espalhado por Gotham pelo imprevisível Coringa.", "poster_path": null, "backdrop_path": null, "accent": "#1b334b", "cast": [{"id": 3894, "name": "Christian Bale", "character": "Bruce Wayne / Batman", "profile_path": null}, {"id": 1810, "name": "Heath Ledger", "character": "Coringa", "profile_path": null}, {"id": 6383, "name": "Aaron Eckhart", "character": "Harvey Dent", "profile_path": null}, {"id": null, "name": "Michael Caine", "character": "Alfred Pennyworth", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 496243, "rank": 8, "imdb_id": "tt6751668", "title": "Parasita", "original_title": "기생충", "release_date": "2019-05-30", "year": 2019, "runtime": 132, "vote_average": 8.5, "vote_count": 18200, "origin_country": ["KR"], "genres": ["Comédia", "Thriller", "Drama"], "directors": ["Bong Joon-ho"], "overview": "Desempregada, a família Ki-taek se infiltra aos poucos na rotina da rica família Park até que um incidente inesperado coloca os dois mundos em rota de colisão.", "poster_path": null, "backdrop_path": null, "accent": "#2d5241", "cast": [{"id": 20738, "name": "Song Kang-ho", "character": "Kim Ki-taek", "profile_path": null}, {"id": 115290, "name": "Lee Sun-kyun", "character": "Park Dong-ik", "profile_path": null}, {"id": 556435, "name": "Cho Yeo-jeong", "character": "Choi Yeon-gyo", "profile_path": null}, {"id": null, "name": "Choi Woo-shik", "character": "Kim Ki-woo", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "MUBI Amazon Channel", "logo_path": null}, {"provider_id": 11, "provider_name": "MUBI", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": []}}, {"id": 598, "rank": 9, "imdb_id": "tt0317248", "title": "Cidade de Deus", "original_title": "Cidade de Deus", "release_date": "2002-08-30", "year": 2002, "runtime": 130, "vote_average": 8.4, "vote_count": 7300, "origin_country": ["BR"], "genres": ["Drama", "Crime"], "directors": ["Fernando Meirelles", "Kátia Lund"], "overview": "Do final dos anos 1960 ao início dos anos 1980, Buscapé cresce na Cidade de Deus e observa a escalada do crime organizado no Rio de Janeiro enquanto sonha em se tornar fotógrafo.", "poster_path": null, "backdrop_path": null, "accent": "#7c5321", "cast": [{"id": 8588, "name": "Alexandre Rodrigues", "character": "Buscapé", "profile_path": null}, {"id": 8589, "name": "Leandro Firmino", "character": "Zé Pequeno", "profile_path": null}, {"id": 8590, "name": "Phellipe Haagensen", "character": "Bené", "profile_path": null}, {"id": null, "name": "Alice Braga", "character": "Angélica", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 497, "rank": 10, "imdb_id": "tt0120689", "title": "À Espera de um Milagre", "original_title": "The Green Mile", "release_date": "1999-12-10", "year": 1999, "runtime": 189, "vote_average": 8.5, "vote_count": 17400, "origin_country": ["US"], "genres": ["Fantasia", "Drama", "Crime"], "directors": ["Frank Darabont"], "overview": "Nos anos 1930, o chefe dos guardas de um corredor da morte descobre que um dos prisioneiros condenados possui um dom extraordinário e misterioso.", "poster_path": null, "backdrop_path": null, "accent": "#2d4c3b", "cast": [{"id": 31, "name": "Tom Hanks", "character": "Paul Edgecomb", "profile_path": null}, {"id": 61981, "name": "Michael Clarke Duncan", "character": "John Coffey", "profile_path": null}, {"id": 4038, "name": "David Morse", "character": "Brutus 'Brutal' Howell", "profile_path": null}, {"id": null, "name": "Bonnie Hunt", "character": "Janice Edgecomb", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 337, "provider_name": "Disney Plus", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 122, "rank": 11, "imdb_id": "tt0167260", "title": "O Senhor dos Anéis: O Retorno do Rei", "original_title": "The Lord of the Rings: The Return of the King", "release_date": "2003-12-17", "year": 2003, "runtime": 201, "vote_average": 8.5, "vote_count": 24100, "origin_country": ["NZ", "US"], "genres": ["Aventura", "Fantasia", "Ação"], "directors": ["Peter Jackson"], "overview": "Enquanto Frodo e Sam se aproximam da Montanha da Perdição para destruir o Um Anel, Aragorn reúne as forças da Terra-média na batalha decisiva em Gondor.", "poster_path": null, "backdrop_path": null, "accent": "#5f4926", "cast": [{"id": 109, "name": "Elijah Wood", "character": "Frodo Bolseiro", "profile_path": null}, {"id": 1327, "name": "Ian McKellen", "character": "Gandalf", "profile_path": null}, {"id": 110, "name": "Viggo Mortensen", "character": "Aragorn", "profile_path": null}, {"id": null, "name": "Sean Astin", "character": "Samwise Gamgee", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "HBO Max", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": []}}, {"id": 680, "rank": 12, "imdb_id": "tt0110912", "title": "Pulp Fiction: Tempo de Violência", "original_title": "Pulp Fiction", "release_date": "1994-09-10", "year": 1994, "runtime": 154, "vote_average": 8.5, "vote_count": 27800, "origin_country": ["US"], "genres": ["Thriller", "Crime"], "directors": ["Quentin Tarantino"], "overview": "As vidas de dois matadores, um boxeador, a esposa de um mafioso e dois assaltantes se entrelaçam em histórias marcadas por humor ácido e reviravoltas.", "poster_path": null, "backdrop_path": null, "accent": "#762a34", "cast": [{"id": 8891, "name": "John Travolta", "character": "Vincent Vega", "profile_path": null}, {"id": 2231, "name": "Samuel L. Jackson", "character": "Jules Winnfield", "profile_path": null}, {"id": 139, "name": "Uma Thurman", "character": "Mia Wallace", "profile_path": null}, {"id": null, "name": "Bruce Willis", "character": "Butch Coolidge", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 350, "provider_name": "Apple TV Plus", "logo_path": null}], "free": [{"provider_id": 1999, "provider_name": "Mercado Play", "logo_path": null}], "rent": [], "buy": []}}]};
+
+  const prefersReducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function prefersReducedMotion() {
+    return Boolean(prefersReducedMotionQuery && prefersReducedMotionQuery.matches);
+  }
 
   // ==================== UTILITÁRIOS DE PAÍS E TEXTO ====================
   let regionDisplay = null;
@@ -101,56 +109,19 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
-  function extractDirector(movie) {
-    if (!movie) return null;
-    if (typeof movie.director === 'string' && movie.director.trim()) {
-      return movie.director.trim();
-    }
-    if (Array.isArray(movie.director)) {
-      const names = movie.director
-        .map((d) => (typeof d === 'string' ? d : d?.name))
-        .map((s) => String(s || '').trim())
-        .filter(Boolean);
-      if (names.length > 0) return Array.from(new Set(names)).join(', ');
-    }
-    if (movie.director && typeof movie.director === 'object' && movie.director.name) {
-      return String(movie.director.name).trim() || null;
-    }
-    if (Array.isArray(movie.directors)) {
-      const names = movie.directors
-        .map((d) => (typeof d === 'string' ? d : d?.name))
-        .map((s) => String(s || '').trim())
-        .filter(Boolean);
-      if (names.length > 0) return Array.from(new Set(names)).join(', ');
-    }
-    if (Array.isArray(movie.crew)) {
-      const names = movie.crew
-        .filter((c) => String(c?.job || '').toLowerCase() === 'director')
-        .map((c) => String(c?.name || '').trim())
-        .filter(Boolean);
-      if (names.length > 0) return Array.from(new Set(names)).join(', ');
-    }
-    if (Array.isArray(movie.credits?.crew)) {
-      const names = movie.credits.crew
-        .filter((c) => String(c?.job || '').toLowerCase() === 'director')
-        .map((c) => String(c?.name || '').trim())
-        .filter(Boolean);
-      if (names.length > 0) return Array.from(new Set(names)).join(', ');
-    }
-    return null;
+  function getImdbUrl(movie) {
+    return movie.imdb_id
+      ? `https://www.imdb.com/title/${encodeURIComponent(movie.imdb_id)}/`
+      : `https://www.imdb.com/find/?q=${encodeURIComponent(movie.original_title || movie.title || '')}`;
   }
 
-  function resolveCatalogMovie(item) {
-    if (!item || item.id == null) return null;
-    return catalog.movies.find((m) => String(m.id) === String(item.id)) || null;
-  }
-
-  function getImdbUrl(item) {
-    const imdbId = item?.imdb_id || resolveCatalogMovie(item)?.imdb_id || null;
-    if (imdbId) {
-      return `https://www.imdb.com/title/${encodeURIComponent(imdbId)}/`;
+  function triggerHaptic(pattern) {
+    if (prefersReducedMotion()) return;
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate(pattern);
+      } catch (_) {}
     }
-    return `https://www.imdb.com/find/?q=${encodeURIComponent(item?.original_title || item?.title || '')}`;
   }
 
   // ==================== LIMPEZA NÃO-DESTRUTIVA DE STREAMINGS ====================
@@ -160,12 +131,10 @@
     const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
     if (!cleaned) return null;
 
-    // 1. Remover qualquer entrada com Channel / Canal apenas da lista de provedores
     if (CHANNEL_REGEX.test(cleaned)) return null;
 
     const lower = cleaned.toLowerCase();
 
-    // 2. Regras explícitas de unificação
     if (lower.includes('netflix')) return 'Netflix';
     if (lower.includes('amazon prime video') || lower === 'prime video' || lower.startsWith('prime video ')) {
       return 'Amazon Prime Video';
@@ -191,7 +160,6 @@
     if (lower.startsWith('mubi')) return 'MUBI';
     if (lower.startsWith('looke')) return 'Looke';
 
-    // 3. Regra genérica: remover sufixos de plano com anúncios / kids
     const stripped = cleaned
       .replace(/\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad-supported|com\s+an[uú]ncios|padr[aã]o\s+com\s+an[uú]ncios|kids)\b/gi, '')
       .replace(/\s+[-–]\s*$/g, '')
@@ -221,7 +189,7 @@
     return Array.from(seen.values());
   }
 
-  function normalizeMovie(movie, index = null) {
+  function normalizeMovie(movie, index = 0) {
     const watch = movie.watch_br || {};
     const freeMerged = [
       ...(Array.isArray(watch.free) ? watch.free : []),
@@ -243,20 +211,28 @@
       ? movie.genres.map((g) => (typeof g === 'string' ? g : g.name)).filter(Boolean)
       : [];
 
+    const rawDirectors = Array.isArray(movie.directors)
+      ? movie.directors
+      : (movie.director ? [movie.director] : []);
+    const directors = Array.from(new Set(
+      rawDirectors
+        .map((d) => (typeof d === 'string' ? d : d?.name))
+        .map((name) => String(name || '').trim())
+        .filter(Boolean)
+    ));
+
+    const numericRank = Number(movie.rank);
+    const rank = Number.isFinite(numericRank) && numericRank > 0
+      ? Math.round(numericRank)
+      : (index + 1);
+
     const year = movie.year || (movie.release_date ? Number(String(movie.release_date).slice(0, 4)) : null);
-
-    const rawRank = Number(movie.rank ?? movie.ranking ?? movie.position);
-    const rank = Number.isInteger(rawRank) && rawRank > 0
-      ? rawRank
-      : (Number.isInteger(index) && index >= 0 ? index + 1 : null);
-
-    const director = extractDirector(movie);
 
     // IMPORTANTE: nunca descartar o filme mesmo se watch_br ficar completamente vazio!
     return {
       ...movie,
       rank,
-      director,
+      directors,
       year,
       origin_country: Array.from(new Set(originCountries)),
       genres: Array.from(new Set(genres)),
@@ -304,7 +280,7 @@
   function saveState() {
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
-    } catch (err) {
+    } catch (_) {
       showToast('Não foi possível salvar no aparelho (espaço insuficiente).');
     }
   }
@@ -312,12 +288,12 @@
   function buildSnapshot(movie, extra = {}) {
     return {
       id: movie.id,
-      rank: movie.rank ?? null,
-      director: movie.director || null,
+      rank: movie.rank || null,
       imdb_id: movie.imdb_id || null,
       title: movie.title,
       original_title: movie.original_title || movie.title,
       year: movie.year || null,
+      directors: movie.directors || [],
       poster_path: movie.poster_path || null,
       accent: movie.accent || null,
       vote_average: movie.vote_average ?? 0,
@@ -334,7 +310,7 @@
     isDemo: true,
     source: 'demo_seed',
     updatedAt: DEMO_CATALOG.updatedAt,
-    movies: DEMO_CATALOG.movies.map((m, i) => normalizeMovie(m, i))
+    movies: DEMO_CATALOG.movies.map(normalizeMovie)
   };
   let currentMovie = null;
   let activeView = 'sortear';
@@ -344,8 +320,20 @@
   let editingRatingMovieId = null;
   let toastTimer = null;
 
+  // Estado da roleta visual
+  let isSpinning = false;
+  let isActionTransitioning = false;
+  let filtersDirty = false;
+  let spinRafId = null;
+  let spinFinishCallback = null;
+  let spinTickTimer = null;
+  let actionExitTimer = null;
+  let activeReelIndex = 0;
+  let activeReelItems = [];
+  let resizeTimer = null;
+  let singleFilmOnly = false;
+
   // Toggle "Apenas em algum streaming no Brasil" SEMPRE desligado por padrão!
-  // Filtros multi-seleção usam Set: vazio = "Todos" / "Todas".
   const filters = {
     onlyStreaming: false,
     includeRentBuy: false,
@@ -355,7 +343,6 @@
     decades: new Set()
   };
 
-  // Configuração dos 4 dropdowns multi-seleção
   const MULTI_FILTER_CONFIG = {
     provider: {
       filterProp: 'providers',
@@ -418,6 +405,12 @@
     filterOnlyStreaming: document.getElementById('filterOnlyStreaming'),
     filterIncludeRentBuy: document.getElementById('filterIncludeRentBuy'),
     activeFilterChips: document.getElementById('activeFilterChips'),
+    rouletteViewport: document.getElementById('rouletteViewport'),
+    rouletteMarker: document.getElementById('rouletteMarker'),
+    rouletteTrack: document.getElementById('rouletteTrack'),
+    rouletteEmpty: document.getElementById('rouletteEmpty'),
+    rouletteSkipHint: document.getElementById('rouletteSkipHint'),
+    rouletteHint: document.getElementById('rouletteHint'),
     spinBtn: document.getElementById('spinBtn'),
     spinBtnLabel: document.getElementById('spinBtnLabel'),
     movieStage: document.getElementById('movieStage'),
@@ -539,7 +532,7 @@
     }
   }
 
-  // ==================== MOTOR DA ROLETA E FILTROS MULTI-SELEÇÃO ====================
+  // ==================== FILTROS E POOL ====================
   function getPendingPool() {
     return catalog.movies.filter((m) => {
       const id = String(m.id);
@@ -576,6 +569,10 @@
     return true;
   }
 
+  function getFilteredPool() {
+    return getPendingPool().filter((m) => matchesFilters(m, filters));
+  }
+
   function hasOtherFilterActive(targetKey) {
     if (targetKey !== 'onlyStreaming' && filters.onlyStreaming) return true;
     if (targetKey !== 'provider' && filters.providers.size > 0) return true;
@@ -605,7 +602,6 @@
     const selectedValues = Array.from(selectedSet);
     const selCount = selectedValues.length;
 
-    // Atualiza botão principal
     if (selCount === 0) {
       ms.value.textContent = cfg.emptyLabel;
     } else if (selCount <= 2) {
@@ -619,7 +615,6 @@
       : `${selCount} ${cfg.pluralSuffix}`;
     ms.clear.hidden = selCount === 0;
 
-    // Mantém rolagem atual da lista
     const prevScroll = ms.options.scrollTop;
     const searchTerm = (multiSearchQueries[key] || '').trim().toLowerCase();
 
@@ -683,16 +678,54 @@
         const cfg = MULTI_FILTER_CONFIG[key];
         if (!cfg) return;
         filters[cfg.filterProp].delete(value);
-        ensureCurrentMovieValid();
+        handleFilterChange();
       });
     });
+  }
+
+  function syncSpinButtonState(filteredCount) {
+    const busy = isSpinning || isActionTransitioning;
+    el.spinBtn.disabled = filteredCount === 0 || busy;
+    el.spinBtn.classList.toggle('is-spinning', isSpinning);
+    el.spinBtn.classList.toggle('is-ready', !busy && filteredCount > 0 && filtersDirty);
+
+    if (isSpinning) {
+      el.spinBtnLabel.textContent = 'Girando…';
+      el.rouletteHint.hidden = true;
+      return;
+    }
+
+    if (filteredCount === 0) {
+      el.spinBtnLabel.textContent = 'Girar roleta';
+      el.rouletteHint.hidden = true;
+      return;
+    }
+
+    if (filteredCount === 1) {
+      el.spinBtnLabel.textContent = 'Mostrar único filme';
+      if (filtersDirty) {
+        el.rouletteHint.hidden = false;
+        el.rouletteHint.textContent = 'Só sobrou 1 filme nos seus filtros — toque para exibir.';
+      } else {
+        el.rouletteHint.hidden = true;
+      }
+      return;
+    }
+
+    if (filtersDirty) {
+      el.spinBtnLabel.textContent = `Girar roleta (${filteredCount})`;
+      el.rouletteHint.hidden = false;
+      el.rouletteHint.textContent = `Filtros atualizados — ${filteredCount} filmes prontos na esteira.`;
+    } else {
+      el.spinBtnLabel.textContent = currentMovie ? 'Girar outra vez' : 'Girar roleta';
+      el.rouletteHint.hidden = true;
+    }
   }
 
   function updateFiltersUI() {
     const pending = getPendingPool();
     const filtered = pending.filter((m) => matchesFilters(m, filters));
 
-    // Coletar universos sobre TODOS os filmes na roleta (limpeza não-destrutiva!)
     const providerTotals = new Map();
     const providerMatches = new Map();
     const genreTotals = new Map();
@@ -765,13 +798,396 @@
     el.poolMatchPill.textContent = matchLabel;
     el.poolMatchPill.classList.toggle('is-empty', filtered.length === 0);
     el.clearFiltersBtn.hidden = !hasAnyFilterActive();
-    el.spinBtn.disabled = filtered.length === 0;
-    el.spinBtnLabel.textContent = currentMovie ? 'Sortear outro filme' : 'Sortear filme';
+    syncSpinButtonState(filtered.length);
 
     return { pending, filtered };
   }
 
-  // ==================== SORTEIO E RENDERIZAÇÃO DO FILME ====================
+  // ==================== MOTOR DA ESTEIRA HORIZONTAL (ROLETA) ====================
+  function getReelMetrics() {
+    const firstCard = el.rouletteTrack.querySelector('.reel-card');
+    const style = window.getComputedStyle(el.rouletteTrack);
+    const gap = parseFloat(style.columnGap || style.gap) || 12;
+    const cardW = firstCard ? firstCard.getBoundingClientRect().width : 96;
+    const viewportW = el.rouletteViewport.getBoundingClientRect().width;
+    return {
+      cardW,
+      gap,
+      step: cardW + gap,
+      viewportW
+    };
+  }
+
+  function getTrackOffsetForIndex(indexFloat) {
+    const { cardW, step, viewportW } = getReelMetrics();
+    return (viewportW / 2) - (indexFloat * step + cardW / 2);
+  }
+
+  function applyTrackOffset(tx) {
+    el.rouletteTrack.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+  }
+
+  function buildReelCardHtml(movie) {
+    const accent = movie.accent || '#163b5c';
+    const media = movie.poster_path
+      ? `<img src="${TMDB_IMG.posterRoulette}${escapeHtml(movie.poster_path)}" alt="${escapeHtml(movie.title)}" class="reel-poster" decoding="async" loading="eager">`
+      : `<div class="reel-fallback" style="--accent:${escapeHtml(accent)}">
+           <span class="reel-fallback-rank">#${escapeHtml(movie.rank)}</span>
+           <strong class="reel-fallback-title">${escapeHtml(movie.title)}</strong>
+           <span class="reel-fallback-year">${movie.year || ''}</span>
+         </div>`;
+    return `<div class="reel-card" data-movie-id="${escapeHtml(movie.id)}">${media}</div>`;
+  }
+
+  function bindReelFallbacks() {
+    el.rouletteTrack.querySelectorAll('.reel-poster').forEach((img) => {
+      img.addEventListener('error', () => {
+        const card = img.closest('.reel-card');
+        const id = card?.getAttribute('data-movie-id');
+        const movie = activeReelItems.find((m) => String(m.id) === String(id));
+        const div = document.createElement('div');
+        div.className = 'reel-fallback';
+        div.style.setProperty('--accent', movie?.accent || '#163b5c');
+        div.innerHTML = `
+          <span class="reel-fallback-rank">#${escapeHtml(movie?.rank || '')}</span>
+          <strong class="reel-fallback-title">${escapeHtml(movie?.title || '')}</strong>
+          <span class="reel-fallback-year">${escapeHtml(movie?.year || '')}</span>
+        `;
+        img.replaceWith(div);
+      }, { once: true });
+    });
+  }
+
+  function pickRandomMovie(pool, excludeId = null) {
+    if (pool.length === 0) return null;
+    if (pool.length === 1) return pool[0];
+    const filtered = excludeId !== null
+      ? pool.filter((m) => String(m.id) !== String(excludeId))
+      : pool;
+    const source = filtered.length > 0 ? filtered : pool;
+    return source[Math.floor(Math.random() * source.length)];
+  }
+
+  // Monta sequência da esteira sem espaços vazios (mesmo com 2–5 filmes) e sem repetir vizinhos seguidos
+  function buildReelSequence(pool, totalSlots, fixedPositions = {}) {
+    const items = new Array(totalSlots);
+    for (const [idxStr, movie] of Object.entries(fixedPositions)) {
+      const idx = Number(idxStr);
+      if (idx >= 0 && idx < totalSlots && movie) items[idx] = movie;
+    }
+
+    let deck = [];
+    const refillDeck = () => {
+      deck = pool.slice();
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+    };
+
+    for (let i = 0; i < totalSlots; i++) {
+      if (items[i]) continue;
+      const prev = i > 0 ? items[i - 1] : null;
+      const next = i + 1 < totalSlots ? items[i + 1] : null;
+
+      if (deck.length === 0) refillDeck();
+
+      let pickIdx = deck.findIndex((m) =>
+        (!prev || String(m.id) !== String(prev.id)) &&
+        (!next || String(m.id) !== String(next.id))
+      );
+      if (pickIdx === -1) {
+        pickIdx = deck.findIndex((m) => !prev || String(m.id) !== String(prev.id));
+      }
+      if (pickIdx === -1) pickIdx = 0;
+
+      const [picked] = deck.splice(pickIdx, 1);
+      items[i] = picked || pool[i % pool.length];
+    }
+
+    return items;
+  }
+
+  function renderIdleReel(pool, centerMovie = null, highlightWinner = true) {
+    if (!pool || pool.length === 0) {
+      activeReelItems = [];
+      activeReelIndex = 0;
+      el.rouletteTrack.innerHTML = '';
+      el.rouletteEmpty.hidden = false;
+      el.rouletteViewport.classList.add('is-empty');
+      el.rouletteViewport.classList.remove('is-spinning', 'is-winner');
+      return;
+    }
+
+    el.rouletteEmpty.hidden = true;
+    el.rouletteViewport.classList.remove('is-empty', 'is-spinning');
+
+    const totalSlots = pool.length === 1 ? 7 : 15;
+    const centerIdx = Math.floor(totalSlots / 2);
+
+    if (pool.length === 1) {
+      // Exibe apenas o pôster único centralizado (ou repetido discretamente? Melhor único centralizado bem nítido!)
+      activeReelItems = [pool[0]];
+      activeReelIndex = 0;
+      el.rouletteTrack.innerHTML = buildReelCardHtml(pool[0]);
+    } else {
+      const fixed = {};
+      if (centerMovie) fixed[centerIdx] = centerMovie;
+      activeReelItems = buildReelSequence(pool, totalSlots, fixed);
+      activeReelIndex = centerIdx;
+      el.rouletteTrack.innerHTML = activeReelItems.map(buildReelCardHtml).join('');
+    }
+
+    bindReelFallbacks();
+    applyTrackOffset(getTrackOffsetForIndex(activeReelIndex));
+
+    const cards = el.rouletteTrack.querySelectorAll('.reel-card');
+    if (highlightWinner && cards[activeReelIndex]) {
+      cards[activeReelIndex].classList.add('is-winner');
+      el.rouletteViewport.classList.add('is-winner');
+    } else {
+      el.rouletteViewport.classList.remove('is-winner');
+    }
+  }
+
+  function flashCenterTick() {
+    el.rouletteMarker.classList.add('is-tick');
+    if (spinTickTimer) clearTimeout(spinTickTimer);
+    spinTickTimer = setTimeout(() => {
+      el.rouletteMarker.classList.remove('is-tick');
+    }, 65);
+  }
+
+  function cancelPendingSpin() {
+    if (spinRafId !== null) {
+      cancelAnimationFrame(spinRafId);
+      spinRafId = null;
+    }
+    if (actionExitTimer !== null) {
+      clearTimeout(actionExitTimer);
+      actionExitTimer = null;
+    }
+    if (spinTickTimer !== null) {
+      clearTimeout(spinTickTimer);
+      spinTickTimer = null;
+    }
+    isSpinning = false;
+    isActionTransitioning = false;
+    spinFinishCallback = null;
+    el.rouletteViewport.classList.remove('is-spinning');
+    el.rouletteMarker.classList.remove('is-tick');
+    el.rouletteSkipHint.hidden = true;
+  }
+
+  function finishSpinImmediately() {
+    if (typeof spinFinishCallback === 'function') {
+      const fn = spinFinishCallback;
+      spinFinishCallback = null;
+      fn();
+    }
+  }
+
+  function startRouletteSpin(mode = 'full') {
+    if (isSpinning) return;
+    const { filtered } = updateFiltersUI();
+
+    if (filtered.length === 0) {
+      currentMovie = null;
+      singleFilmOnly = false;
+      filtersDirty = false;
+      renderIdleReel([]);
+      renderMovieCard(null);
+      updateFiltersUI();
+      return;
+    }
+
+    // Caso extremo: apenas 1 filme sobrando nos filtros — exibe direto sem girar à toa
+    if (filtered.length === 1) {
+      const onlyMovie = filtered[0];
+      currentMovie = onlyMovie;
+      singleFilmOnly = true;
+      filtersDirty = false;
+      state.lastMovieId = onlyMovie.id;
+      saveState();
+      renderIdleReel(filtered, onlyMovie, true);
+      renderMovieCard(onlyMovie, { reveal: true, singleBanner: true });
+      triggerHaptic([18, 40, 24]);
+      updateFiltersUI();
+      return;
+    }
+
+    singleFilmOnly = false;
+    filtersDirty = false;
+
+    const winner = pickRandomMovie(filtered, currentMovie?.id ?? null);
+    const prevMovie = currentMovie && filtered.some((m) => String(m.id) === String(currentMovie.id))
+      ? currentMovie
+      : pickRandomMovie(filtered, winner.id);
+
+    // Respeita prefers-reduced-motion trocando giro por transição suave de opacidade
+    if (prefersReducedMotion()) {
+      currentMovie = winner;
+      state.lastMovieId = winner.id;
+      saveState();
+      renderIdleReel(filtered, winner, true);
+      renderMovieCard(winner, { reveal: true });
+      updateFiltersUI();
+      return;
+    }
+
+    const isExpress = mode === 'express';
+    const startIndex = 4;
+    const steps = isExpress ? 13 : 24;
+    const winnerIndex = startIndex + steps;
+    const trailingSlots = 6;
+    const totalSlots = winnerIndex + trailingSlots + 1;
+    const duration = isExpress ? 1200 : 2700;
+    const overshootSteps = isExpress ? 0 : 0.22;
+
+    activeReelItems = buildReelSequence(filtered, totalSlots, {
+      [startIndex]: prevMovie,
+      [winnerIndex]: winner
+    });
+    activeReelIndex = winnerIndex;
+
+    el.rouletteEmpty.hidden = true;
+    el.rouletteViewport.classList.remove('is-empty', 'is-winner', 'is-preview-refresh');
+    el.rouletteViewport.classList.add('is-spinning');
+    el.rouletteTrack.innerHTML = activeReelItems.map(buildReelCardHtml).join('');
+    bindReelFallbacks();
+
+    // Atenua card atual enquanto a esteira gira (revelação em camadas!)
+    const existingHero = el.movieStage.querySelector('.movie-hero');
+    if (existingHero && !existingHero.classList.contains('is-exiting')) {
+      existingHero.classList.remove('is-revealing');
+      existingHero.classList.add('is-waiting');
+    }
+
+    const startOffset = getTrackOffsetForIndex(startIndex);
+    applyTrackOffset(startOffset);
+
+    isSpinning = true;
+    el.rouletteSkipHint.hidden = false;
+    syncSpinButtonState(filtered.length);
+
+    const startTime = performance.now();
+    let lastTickIndex = startIndex;
+    let lastVibeMs = 0;
+
+    const completeSpin = () => {
+      if (spinRafId !== null) {
+        cancelAnimationFrame(spinRafId);
+        spinRafId = null;
+      }
+      isSpinning = false;
+      spinFinishCallback = null;
+
+      const finalOffset = getTrackOffsetForIndex(winnerIndex);
+      applyTrackOffset(finalOffset);
+
+      el.rouletteViewport.classList.remove('is-spinning');
+      el.rouletteViewport.classList.add('is-winner');
+      el.rouletteMarker.classList.remove('is-tick');
+      el.rouletteSkipHint.hidden = true;
+
+      const cards = el.rouletteTrack.querySelectorAll('.reel-card');
+      cards.forEach((c) => c.classList.remove('is-winner'));
+      if (cards[winnerIndex]) cards[winnerIndex].classList.add('is-winner');
+
+      triggerHaptic([20, 45, 30]);
+
+      currentMovie = winner;
+      state.lastMovieId = winner.id;
+      saveState();
+
+      renderMovieCard(winner, { reveal: true });
+      updateFiltersUI();
+    };
+
+    spinFinishCallback = completeSpin;
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, Math.max(0, elapsed / duration));
+
+      // Curva de atrito realista com freada dramática e micro-passagem no vizinho (full)
+      const exponent = isExpress ? 3.2 : 3.4;
+      let progress = 1 - Math.pow(1 - t, exponent);
+      if (overshootSteps > 0 && t > 0.74) {
+        const u = (t - 0.74) / 0.26;
+        progress += Math.pow(Math.sin(Math.PI * u), 2) * (overshootSteps / steps);
+      }
+
+      const indexPos = startIndex + progress * steps;
+      applyTrackOffset(getTrackOffsetForIndex(indexPos));
+
+      const crossedIndex = Math.round(indexPos);
+      if (crossedIndex !== lastTickIndex) {
+        lastTickIndex = crossedIndex;
+        flashCenterTick();
+        if (now - lastVibeMs >= 42) {
+          lastVibeMs = now;
+          triggerHaptic(10);
+        }
+      }
+
+      if (t < 1) {
+        spinRafId = requestAnimationFrame(tick);
+      } else {
+        completeSpin();
+      }
+    };
+
+    spinRafId = requestAnimationFrame(tick);
+  }
+
+  // Mudança de filtro: NÃO sorteia automaticamente; atualiza contador vivo, prévia e faz botão pulsar
+  function handleFilterChange() {
+    if (isSpinning) finishSpinImmediately();
+
+    const { filtered } = updateFiltersUI();
+    singleFilmOnly = false;
+
+    if (filtered.length === 0) {
+      filtersDirty = false;
+      currentMovie = null;
+      renderIdleReel([]);
+      renderMovieCard(null);
+      syncSpinButtonState(0);
+      return;
+    }
+
+    filtersDirty = true;
+
+    // Atualiza discretamente as capas da faixa em preparação
+    el.rouletteViewport.classList.add('is-preview-refresh');
+    setTimeout(() => {
+      renderIdleReel(filtered, null, false);
+      el.rouletteViewport.classList.remove('is-preview-refresh');
+    }, 100);
+
+    // Se havia um estado vazio na tela, mostra novamente o filme atual ou avisa que basta girar
+    if (!currentMovie) {
+      const preview = filtered[0];
+      el.movieStage.innerHTML = `
+        <div class="empty-state">
+          <h2>${filtered.length === 1 ? 'Só sobrou 1 filme nos seus filtros!' : `${filtered.length} filmes prontos na roleta`}</h2>
+          <p>${filtered.length === 1 ? 'Toque em <strong>Mostrar único filme</strong> para abrir direto.' : 'Combine os filtros à vontade e toque em <strong>Girar roleta</strong> quando quiser sortear.'}</p>
+          <button type="button" class="btn-primary" id="emptyReadySpinBtn">${filtered.length === 1 ? 'Mostrar único filme' : 'Girar roleta'}</button>
+        </div>
+      `;
+      document.getElementById('emptyReadySpinBtn')?.addEventListener('click', () => startRouletteSpin('full'));
+      syncSpinButtonState(filtered.length);
+      return;
+    }
+
+    // Atualiza apenas o selo de aviso no card se o filme exibido saiu do filtro atual
+    const stillMatches = filtered.some((m) => String(m.id) === String(currentMovie.id));
+    renderMovieCard(currentMovie, { reveal: false, staleFilter: !stillMatches });
+    syncSpinButtonState(filtered.length);
+  }
+
+  // ==================== HEADER E RENDERIZAÇÃO DO FILME ====================
   function updateHeaderCounters() {
     const pending = getPendingPool();
     const watchedCount = Object.keys(state.watched).length;
@@ -865,7 +1281,9 @@
     `;
   }
 
-  function renderMovieCard(movie) {
+  function renderMovieCard(movie, options = {}) {
+    const { reveal = false, singleBanner = false, staleFilter = false } = options;
+
     if (!movie) {
       const pendingCount = getPendingPool().length;
       if (pendingCount === 0) {
@@ -903,46 +1321,49 @@
            <span class="poster-fallback-year">${movie.year || ''}</span>
          </div>`;
 
-    const rankBadgeHtml = movie.rank
-      ? `<div class="movie-rank-row">
-           <span class="rank-badge" title="Posição no ranking TMDB">#${escapeHtml(movie.rank)}</span>
-           <span class="rank-label">no ranking da TMDB${catalog.movies.length ? ` (de ${escapeHtml(catalog.movies.length)})` : ''}</span>
-         </div>`
-      : '';
-
-    const directorHtml = movie.director
-      ? `<div class="movie-director-line">
-           <span class="director-label">Direção:</span>
-           <strong class="director-name">${escapeHtml(movie.director)}</strong>
-         </div>`
-      : '';
-
     const countriesHtml = (movie.origin_country || []).map((code) => `
       <span class="country-chip">${countryCodeToFlag(code)} ${escapeHtml(getCountryNamePt(code))}</span>
     `).join('');
 
     const genresHtml = (movie.genres || []).map((g) => `<span class="meta-pill">${escapeHtml(g)}</span>`).join('');
     const runtimeStr = formatRuntime(movie.runtime);
-
     const showOriginal = movie.original_title && movie.original_title.toLowerCase() !== movie.title.toLowerCase();
 
+    const directorList = Array.isArray(movie.directors) ? movie.directors : [];
+    const directorHtml = directorList.length > 0
+      ? `<div class="director-line">
+           <span class="director-label">Direção</span>
+           <span class="director-name">${escapeHtml(directorList.join(', '))}</span>
+         </div>`
+      : '';
+
+    const rankBadgeHtml = movie.rank
+      ? `<span class="rank-badge" title="Posição atual no ranking Top 500 da TMDB">#${escapeHtml(movie.rank)} no ranking TMDB</span>`
+      : '';
+
     const w = movie.watch_br || {};
-    const rentBuyHtml = [
-      renderProviderGroup('Aluguel', w.rent),
-      renderProviderGroup('Compra', w.buy)
-    ].join('');
     const watchContent = [
       renderProviderGroup('Assinatura', w.flatrate),
       renderProviderGroup('Grátis', w.free),
-      rentBuyHtml
+      renderProviderGroup('Aluguel', w.rent),
+      renderProviderGroup('Compra', w.buy)
     ].filter(Boolean).join('');
 
     const watchLink = w.link || 'https://www.justwatch.com/br';
     const watchDemoNote = catalog.isDemo ? ' (exemplo)' : '';
     const imdbUrl = getImdbUrl(movie);
 
+    const singleBannerHtml = singleBanner
+      ? `<div class="single-movie-banner" role="status">🎯 Só sobrou esse nos seus filtros!</div>`
+      : '';
+
+    const stalePillHtml = staleFilter
+      ? `<span class="stale-filter-pill">Fora dos novos filtros — gire a roleta para atualizar</span>`
+      : '';
+
     el.movieStage.innerHTML = `
-      <article class="movie-hero" data-movie-id="${escapeHtml(movie.id)}">
+      ${singleBannerHtml}
+      <article class="movie-hero${reveal ? ' is-revealing' : ''}" data-movie-id="${escapeHtml(movie.id)}">
         <div class="hero-backdrop" style="${backdropStyle}" aria-hidden="true"></div>
         <div class="hero-inner">
           <div class="hero-poster-wrap">
@@ -950,7 +1371,8 @@
           </div>
 
           <div class="hero-details">
-            ${rankBadgeHtml}
+            ${(rankBadgeHtml || stalePillHtml) ? `<div class="hero-eyebrow">${rankBadgeHtml}${stalePillHtml}</div>` : ''}
+
             <h2 class="movie-title">
               ${escapeHtml(movie.title)}
               ${movie.year ? `<span class="movie-year">(${movie.year})</span>` : ''}
@@ -961,8 +1383,6 @@
               ${countriesHtml ? `<div class="country-chips">${countriesHtml}</div>` : ''}
             </div>
 
-            ${directorHtml}
-
             <div class="score-meta-row">
               ${renderUserScoreSvg(movie.vote_average)}
               <div class="meta-facts">
@@ -972,6 +1392,8 @@
             </div>
 
             <p class="synopsis">${escapeHtml(movie.overview || 'Sinopse ainda não disponível em português.')}</p>
+
+            ${directorHtml}
 
             ${renderCastSection(movie.cast)}
 
@@ -997,7 +1419,6 @@
       </article>
     `;
 
-    // Fallback de foto do elenco -> iniciais
     el.movieStage.querySelectorAll('img[data-fallback-initials]').forEach((img) => {
       img.addEventListener('error', () => {
         const div = document.createElement('div');
@@ -1008,85 +1429,73 @@
       }, { once: true });
     });
 
-    document.getElementById('markWatchedBtn')?.addEventListener('click', () => markAsWatched(movie));
-    document.getElementById('markIgnoredBtn')?.addEventListener('click', () => markAsIgnored(movie));
+    document.getElementById('markWatchedBtn')?.addEventListener('click', () => handleActionWithStamp(movie, 'watched'));
+    document.getElementById('markIgnoredBtn')?.addEventListener('click', () => handleActionWithStamp(movie, 'ignored'));
   }
 
-  function spinRoulette(animate = true) {
-    const { filtered } = updateFiltersUI();
-    if (filtered.length === 0) {
-      currentMovie = null;
-      renderMovieCard(null);
-      updateFiltersUI();
-      return;
-    }
+  // ==================== AÇÕES: ASSISTIDO / IGNORADO (2 TEMPOS: 0,3s + GIRO EXPRESSO 1,2s) ====================
+  function handleActionWithStamp(movie, actionType) {
+    if (isSpinning || isActionTransitioning) return;
 
-    let candidates = filtered;
-    if (currentMovie && filtered.length > 1) {
-      candidates = filtered.filter((m) => String(m.id) !== String(currentMovie.id));
-    }
-
-    const idx = Math.floor(Math.random() * candidates.length);
-    currentMovie = candidates[idx];
-    state.lastMovieId = currentMovie.id;
-    saveState();
-
-    if (animate) {
-      el.spinBtn.classList.remove('is-spinning');
-      void el.spinBtn.offsetWidth;
-      el.spinBtn.classList.add('is-spinning');
-    }
-
-    renderMovieCard(currentMovie);
-    updateFiltersUI();
-  }
-
-  function ensureCurrentMovieValid() {
-    const { filtered } = updateFiltersUI();
-    if (currentMovie && filtered.some((m) => String(m.id) === String(currentMovie.id))) {
-      renderMovieCard(currentMovie);
-      return;
-    }
-    if (state.lastMovieId && filtered.some((m) => String(m.id) === String(state.lastMovieId))) {
-      currentMovie = filtered.find((m) => String(m.id) === String(state.lastMovieId));
-      renderMovieCard(currentMovie);
-      updateFiltersUI();
-      return;
-    }
-    spinRoulette(false);
-  }
-
-  // ==================== AÇÕES: ASSISTIDO / IGNORADO / DESFAZER ====================
-  function markAsWatched(movie) {
     const id = String(movie.id);
-    delete state.ignored[id];
-    state.watched[id] = buildSnapshot(movie, { userRating: null });
-    saveState();
-    updateHeaderCounters();
-    renderMyList();
-    renderDataScreen();
-    spinRoulette(true);
-    showToast(`"${movie.title}" salvo em Já assisti.`, 'Dar nota', () => openRatingModal(id));
-  }
-
-  function markAsIgnored(movie) {
-    const id = String(movie.id);
-    delete state.watched[id];
-    state.ignored[id] = buildSnapshot(movie);
-    saveState();
-    updateHeaderCounters();
-    renderMyList();
-    renderDataScreen();
-    spinRoulette(true);
-    showToast(`"${movie.title}" foi ignorado.`, 'Desfazer', () => {
+    if (actionType === 'watched') {
       delete state.ignored[id];
-      saveState();
-      updateHeaderCounters();
-      renderMyList();
-      renderDataScreen();
-      updateFiltersUI();
-      showToast('Filme restaurado para a roleta.');
-    });
+      state.watched[id] = buildSnapshot(movie, { userRating: null });
+    } else {
+      delete state.watched[id];
+      state.ignored[id] = buildSnapshot(movie);
+    }
+
+    saveState();
+    updateHeaderCounters();
+    renderMyList();
+    renderDataScreen();
+
+    if (actionType === 'watched') {
+      showToast(`"${movie.title}" salvo em Já assisti.`, 'Dar nota', () => openRatingModal(id));
+    } else {
+      showToast(`"${movie.title}" foi ignorado.`, 'Desfazer', () => {
+        delete state.ignored[id];
+        saveState();
+        updateHeaderCounters();
+        renderMyList();
+        renderDataScreen();
+        const { filtered } = updateFiltersUI();
+        if (!currentMovie && filtered.length > 0) {
+          currentMovie = movie;
+          renderIdleReel(filtered, movie, true);
+          renderMovieCard(movie, { reveal: true });
+        } else {
+          renderIdleReel(filtered, currentMovie, true);
+        }
+        showToast('Filme restaurado para a roleta.');
+      });
+    }
+
+    const hero = el.movieStage.querySelector('.movie-hero');
+    const delayMs = prefersReducedMotion() ? 140 : 300;
+
+    if (hero) {
+      isActionTransitioning = true;
+      syncSpinButtonState(getFilteredPool().length);
+
+      const stamp = document.createElement('div');
+      stamp.className = `action-stamp ${actionType === 'watched' ? 'is-watched' : 'is-ignored'}`;
+      stamp.textContent = actionType === 'watched' ? '✓ Assistido' : 'Ignorado';
+      hero.appendChild(stamp);
+      hero.classList.remove('is-revealing');
+      hero.classList.add('is-exiting');
+
+      actionExitTimer = setTimeout(() => {
+        actionExitTimer = null;
+        isActionTransitioning = false;
+        currentMovie = null;
+        startRouletteSpin('express');
+      }, delayMs);
+    } else {
+      currentMovie = null;
+      startRouletteSpin('express');
+    }
   }
 
   function resetFilters() {
@@ -1104,7 +1513,7 @@
     el.filterOnlyStreaming.checked = false;
     el.filterIncludeRentBuy.checked = false;
     closeAllMultiSelects();
-    ensureCurrentMovieValid();
+    handleFilterChange();
   }
 
   // ==================== TOAST ====================
@@ -1195,21 +1604,13 @@
     }
 
     el.myListContainer.innerHTML = items.map((item) => {
-      const live = resolveCatalogMovie(item);
-      const rank = item.rank ?? live?.rank ?? null;
-      const director = item.director || live?.director || null;
+      const catalogMatch = catalog.movies.find((m) => String(m.id) === String(item.id));
+      const rankNum = item.rank || catalogMatch?.rank || null;
+      const rankPill = rankNum ? `<span class="list-rank-pill">#${escapeHtml(rankNum)}</span>` : '';
 
       const thumb = item.poster_path
         ? `<img src="${TMDB_IMG.posterSm}${escapeHtml(item.poster_path)}" alt="" loading="lazy">`
         : `<div class="list-thumb-fallback">${escapeHtml(item.title)}</div>`;
-
-      const rankBadge = rank
-        ? `<span class="rank-pill-sm" title="Posição no ranking TMDB">#${escapeHtml(rank)}</span> `
-        : '';
-
-      const directorMeta = director
-        ? `<span>Dir.: ${escapeHtml(director)}</span>`
-        : '';
 
       const scoreBadge = isWatched
         ? (item.userRating !== null && item.userRating !== undefined
@@ -1217,11 +1618,17 @@
           : `<span class="country-chip" style="font-size:0.78rem;">Sem nota</span>`)
         : '';
 
+      const imdbUrl = getImdbUrl({
+        imdb_id: item.imdb_id || catalogMatch?.imdb_id || null,
+        original_title: item.original_title || catalogMatch?.original_title || item.title,
+        title: item.title
+      });
+
       const actions = isWatched
         ? `
           <button type="button" class="btn-primary btn-sm" data-rate-id="${escapeHtml(item.id)}">${item.userRating != null ? 'Editar nota' : 'Dar nota'}</button>
           <button type="button" class="btn-secondary btn-sm" data-unwatch-id="${escapeHtml(item.id)}">Desfazer</button>
-          <a href="${escapeHtml(getImdbUrl(item))}" target="_blank" rel="noopener noreferrer" class="btn-imdb btn-sm">IMDb ↗</a>
+          <a href="${escapeHtml(imdbUrl)}" target="_blank" rel="noopener noreferrer" class="btn-imdb btn-sm">IMDb ↗</a>
         `
         : `
           <button type="button" class="btn-accent btn-sm" data-restore-id="${escapeHtml(item.id)}">Restaurar para a roleta</button>
@@ -1231,9 +1638,9 @@
         <article class="list-item-card">
           <div class="list-thumb">${thumb}</div>
           <div class="list-item-main">
-            <h3 class="list-item-title">${rankBadge}${escapeHtml(item.title)} ${item.year ? `<span style="color:var(--text-muted);font-weight:400;">(${item.year})</span>` : ''}</h3>
+            <h3 class="list-item-title">${escapeHtml(item.title)} ${item.year ? `<span style="color:var(--text-muted);font-weight:400;">(${item.year})</span>` : ''}</h3>
             <div class="list-item-meta">
-              ${directorMeta}
+              ${rankPill}
               <span>${isWatched ? 'Assistido' : 'Ignorado'} em ${formatDatePt(item.markedAt)}</span>
               ${item.vote_average ? `<span>TMDB ${Number(item.vote_average).toFixed(1)}</span>` : ''}
               ${scoreBadge}
@@ -1257,7 +1664,8 @@
         updateHeaderCounters();
         renderMyList();
         renderDataScreen();
-        updateFiltersUI();
+        const { filtered } = updateFiltersUI();
+        renderIdleReel(filtered, currentMovie, Boolean(currentMovie));
         showToast(`"${title}" voltou para a roleta.`);
       });
     });
@@ -1271,7 +1679,8 @@
         updateHeaderCounters();
         renderMyList();
         renderDataScreen();
-        updateFiltersUI();
+        const { filtered } = updateFiltersUI();
+        renderIdleReel(filtered, currentMovie, Boolean(currentMovie));
         showToast(`"${title}" foi restaurado para a roleta.`);
       });
     });
@@ -1395,6 +1804,41 @@
     reader.readAsText(file, 'utf-8');
   }
 
+  function ensureInitialSelection() {
+    const { filtered } = updateFiltersUI();
+    filtersDirty = false;
+    if (filtered.length === 0) {
+      currentMovie = null;
+      singleFilmOnly = false;
+      renderIdleReel([]);
+      renderMovieCard(null);
+      updateFiltersUI();
+      return;
+    }
+
+    if (filtered.length === 1) {
+      currentMovie = filtered[0];
+      singleFilmOnly = true;
+      renderIdleReel(filtered, currentMovie, true);
+      renderMovieCard(currentMovie, { reveal: false, singleBanner: true });
+      updateFiltersUI();
+      return;
+    }
+
+    singleFilmOnly = false;
+    if (state.lastMovieId && filtered.some((m) => String(m.id) === String(state.lastMovieId))) {
+      currentMovie = filtered.find((m) => String(m.id) === String(state.lastMovieId));
+    } else {
+      currentMovie = pickRandomMovie(filtered);
+      state.lastMovieId = currentMovie.id;
+      saveState();
+    }
+
+    renderIdleReel(filtered, currentMovie, true);
+    renderMovieCard(currentMovie, { reveal: false });
+    updateFiltersUI();
+  }
+
   function applyImport(mode) {
     if (!pendingImportPayload) return;
     if (mode === 'replace') {
@@ -1416,7 +1860,7 @@
     saveState();
     el.importModal.close();
     updateHeaderCounters();
-    ensureCurrentMovieValid();
+    ensureInitialSelection();
     renderMyList();
     renderDataScreen();
     el.backupFeedback.classList.remove('is-error');
@@ -1493,6 +1937,7 @@
   // ==================== NAVEGAÇÃO ====================
   function navigateTo(view) {
     if (!['sortear', 'lista', 'dados'].includes(view)) view = 'sortear';
+    if (isSpinning) finishSpinImmediately();
     activeView = view;
     closeAllMultiSelects();
 
@@ -1507,6 +1952,9 @@
       btn.classList.toggle('is-active', btn.dataset.nav === view);
     });
 
+    if (view === 'sortear' && activeReelItems.length > 0) {
+      requestAnimationFrame(() => applyTrackOffset(getTrackOffsetForIndex(activeReelIndex)));
+    }
     if (view === 'lista') renderMyList();
     if (view === 'dados') renderDataScreen();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1530,7 +1978,7 @@
 
       ms.clear?.addEventListener('click', () => {
         filters[cfg.filterProp].clear();
-        ensureCurrentMovieValid();
+        handleFilterChange();
       });
 
       ms.search?.addEventListener('input', () => {
@@ -1547,7 +1995,7 @@
         } else {
           filters[cfg.filterProp].delete(val);
         }
-        ensureCurrentMovieValid();
+        handleFilterChange();
       });
     }
 
@@ -1574,16 +2022,15 @@
       });
     });
 
-    // Filtros
+    // Filtros — não sorteiam automaticamente
     el.filterOnlyStreaming.checked = false;
     el.filterOnlyStreaming.addEventListener('change', () => {
       filters.onlyStreaming = el.filterOnlyStreaming.checked;
-      ensureCurrentMovieValid();
+      handleFilterChange();
     });
 
     el.filterIncludeRentBuy.addEventListener('change', () => {
       filters.includeRentBuy = el.filterIncludeRentBuy.checked;
-      // Remove streamings selecionados que só existiam em aluguel/compra quando o checkbox é desligado
       const validProviders = new Set();
       for (const m of getPendingPool()) {
         for (const p of getMovieProviders(m, filters.includeRentBuy)) {
@@ -1593,7 +2040,7 @@
       for (const p of Array.from(filters.providers)) {
         if (!validProviders.has(p)) filters.providers.delete(p);
       }
-      ensureCurrentMovieValid();
+      handleFilterChange();
     });
 
     bindMultiSelectEvents();
@@ -1607,7 +2054,21 @@
       el.toggleFiltersBtn.textContent = collapsed ? 'Mostrar filtros' : 'Ocultar';
     });
 
-    el.spinBtn.addEventListener('click', () => spinRoulette(true));
+    el.spinBtn.addEventListener('click', () => startRouletteSpin('full'));
+
+    // Toque na roleta durante o giro pula direto para o resultado
+    el.rouletteViewport.addEventListener('click', () => {
+      if (isSpinning) finishSpinImmediately();
+    });
+
+    // Mantém a esteira centralizada ao redimensionar ou rotacionar a tela
+    window.addEventListener('resize', () => {
+      if (isSpinning || activeView !== 'sortear' || activeReelItems.length === 0) return;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        applyTrackOffset(getTrackOffsetForIndex(activeReelIndex));
+      }, 90);
+    });
 
     // Minha Lista
     el.tabWatched.addEventListener('click', () => {
@@ -1660,10 +2121,11 @@
     el.resetDataBtn.addEventListener('click', () => {
       const ok = window.confirm('Tem certeza? Isso vai apagar seus filmes assistidos, ignorados e notas salvas neste aparelho. Exporte um backup antes se quiser guardar.');
       if (!ok) return;
+      cancelPendingSpin();
       state = createEmptyState();
       saveState();
       updateHeaderCounters();
-      ensureCurrentMovieValid();
+      ensureInitialSelection();
       renderMyList();
       renderDataScreen();
       el.backupFeedback.classList.remove('is-error');
@@ -1687,7 +2149,7 @@
 
     await initCatalog();
     updateHeaderCounters();
-    ensureCurrentMovieValid();
+    ensureInitialSelection();
     renderDataScreen();
 
     const hash = window.location.hash.replace('#', '');

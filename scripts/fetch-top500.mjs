@@ -1,6 +1,7 @@
 // scripts/fetch-top500.mjs
 // Busca os 500 melhores filmes da TMDB (movie/top_rated) em pt-BR,
-// coleta elenco principal (3), imdb_id, países, gêneros e onde assistir no BR (JustWatch),
+// coleta posição no ranking (rank), direção (directors), elenco principal (4),
+// imdb_id, países, gêneros e onde assistir no BR (JustWatch),
 // aplica limpeza NÃO-DESTRUTIVA dos streamings e salva em data/top500.json.
 //
 // Requisitos: Node.js 20+ e variável de ambiente TMDB_API_KEY (v3 API Key ou v4 Read Access Token).
@@ -173,7 +174,8 @@ async function main() {
   for (let i = 0; i < targetIds.length; i += BATCH_SIZE) {
     const slice = targetIds.slice(i, i + BATCH_SIZE);
     const batch = await Promise.all(
-      slice.map(async (id) => {
+      slice.map(async (id, idx) => {
+        const rank = i + idx + 1;
         const d = await fetchJson(`/movie/${id}`, {
           language: 'pt-BR',
           append_to_response: 'credits,watch/providers,external_ids'
@@ -201,7 +203,14 @@ async function main() {
           buy: cleanBucket(br.buy, metrics)
         };
 
-        const cast = (d.credits?.cast || []).slice(0, 3).map((person) => ({
+        const directors = Array.from(new Set(
+          (d.credits?.crew || [])
+            .filter((person) => person.job === 'Director' && person.name)
+            .map((person) => String(person.name).trim())
+            .filter(Boolean)
+        ));
+
+        const cast = (d.credits?.cast || []).slice(0, 4).map((person) => ({
           id: person.id,
           name: person.name,
           character: person.character || '',
@@ -210,6 +219,7 @@ async function main() {
 
         return {
           id: d.id,
+          rank,
           imdb_id: d.external_ids?.imdb_id || d.imdb_id || null,
           title: d.title || d.original_title,
           original_title: d.original_title || d.title,
@@ -220,6 +230,7 @@ async function main() {
           vote_count: d.vote_count || 0,
           origin_country: Array.from(new Set(originCountry.map((c) => String(c).toUpperCase()))),
           genres: Array.from(new Set((d.genres || []).map((g) => g.name).filter(Boolean))),
+          directors,
           overview,
           poster_path: d.poster_path || null,
           backdrop_path: d.backdrop_path || null,
@@ -263,7 +274,7 @@ async function main() {
     .slice(0, 6);
 
   const payload = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     isDemo: false,
     source: 'tmdb_top_rated',
     updatedAt: new Date().toISOString(),

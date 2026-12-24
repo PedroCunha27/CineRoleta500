@@ -319,6 +319,9 @@
   let pendingImportPayload = null;
   let editingRatingMovieId = null;
   let toastTimer = null;
+  let toastCountdownTimer = null;
+  let spinAfterRatingClose = false;
+  const AUTO_SPIN_DELAY_MS = 4000;
 
   // Estado da roleta visual
   let isSpinning = false;
@@ -958,7 +961,7 @@
     }, 65);
   }
 
-  function cancelPendingSpin() {
+function cancelPendingSpin() {
     if (spinRafId !== null) {
       cancelAnimationFrame(spinRafId);
       spinRafId = null;
@@ -971,12 +974,21 @@
       clearTimeout(spinTickTimer);
       spinTickTimer = null;
     }
+    clearToastCountdown();
     isSpinning = false;
     isActionTransitioning = false;
     spinFinishCallback = null;
     el.rouletteViewport.classList.remove('is-spinning');
     el.rouletteMarker.classList.remove('is-tick');
     el.rouletteSkipHint.hidden = true;
+  }
+
+  function scrollToRouletteAndSpin() {
+    el.rouletteViewport.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'center'
+    });
+    startRouletteSpin('express');
   }
 
   function finishSpinImmediately() {
@@ -1433,7 +1445,7 @@
     document.getElementById('markIgnoredBtn')?.addEventListener('click', () => handleActionWithStamp(movie, 'ignored'));
   }
 
-  // ==================== AÇÕES: ASSISTIDO / IGNORADO (2 TEMPOS: 0,3s + GIRO EXPRESSO 1,2s) ====================
+// ==================== AÇÕES: ASSISTIDO / IGNORADO (ESPERA COM AVISO + GIRO EXPRESSO) ====================
   function handleActionWithStamp(movie, actionType) {
     if (isSpinning || isActionTransitioning) return;
 
@@ -1451,50 +1463,88 @@
     renderMyList();
     renderDataScreen();
 
-    if (actionType === 'watched') {
-      showToast(`"${movie.title}" salvo em Já assisti.`, 'Dar nota', () => openRatingModal(id));
-    } else {
-      showToast(`"${movie.title}" foi ignorado.`, 'Desfazer', () => {
-        delete state.ignored[id];
-        saveState();
-        updateHeaderCounters();
-        renderMyList();
-        renderDataScreen();
-        const { filtered } = updateFiltersUI();
-        if (!currentMovie && filtered.length > 0) {
+    const remaining = getFilteredPool().length;
+    const baseMsg = actionType === 'watched'
+      ? `"${movie.title}" salvo em Já assisti.`
+      : `"${movie.title}" foi ignorado.`;
+
+    const formatToastMsg = (secs) => {
+      if (remaining === 0) return `${baseMsg}\nEra o último filme desse filtro.`;
+      if (remaining === 1) return `${baseMsg}\nMostrando o último filme em ${secs}s…`;
+      return `${baseMsg}\nSorteando outro automaticamente em ${secs}s…`;
+    };
+
+    const actionLabel = actionType === 'watched' ? 'Dar nota' : 'Desfazer';
+    const actionFn = actionType === 'watched'
+      ? () => {
+          cancelPendingSpin();
+          spinAfterRatingClose = true;
+          openRatingModal(id);
+        }
+      : () => {
+          cancelPendingSpin();
+          delete state.ignored[id];
+          saveState();
+          updateHeaderCounters();
+          renderMyList();
+          renderDataScreen();
+          const { filtered } = updateFiltersUI();
           currentMovie = movie;
           renderIdleReel(filtered, movie, true);
           renderMovieCard(movie, { reveal: true });
-        } else {
-          renderIdleReel(filtered, currentMovie, true);
-        }
-        showToast('Filme restaurado para a roleta.');
-      });
-    }
+          syncSpinButtonState(filtered.length);
+          showToast('Filme restaurado para a roleta.');
+        };
 
     const hero = el.movieStage.querySelector('.movie-hero');
-    const delayMs = prefersReducedMotion() ? 140 : 300;
+    const waitMs = AUTO_SPIN_DELAY_MS;
+    let secondsLeft = Math.ceil(waitMs / 1000);
+
+    showToast(formatToastMsg(secondsLeft), actionLabel, actionFn, waitMs + 500);
 
     if (hero) {
       isActionTransitioning = true;
-      syncSpinButtonState(getFilteredPool().length);
+      syncSpinButtonState(remaining);
 
       const stamp = document.createElement('div');
       stamp.className = `action-stamp ${actionType === 'watched' ? 'is-watched' : 'is-ignored'}`;
       stamp.textContent = actionType === 'watched' ? '✓ Assistido' : 'Ignorado';
       hero.appendChild(stamp);
       hero.classList.remove('is-revealing');
-      hero.classList.add('is-exiting');
+      hero.classList.add('is-stamped');
+
+      if (remaining > 0) {
+        toastCountdownTimer = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            el.toastMessage.textContent = formatToastMsg(secondsLeft);
+          } else {
+            clearToastCountdown();
+          }
+        }, 1000);
+      }
 
       actionExitTimer = setTimeout(() => {
         actionExitTimer = null;
+        clearToastCountdown();
+        hideToast();
         isActionTransitioning = false;
         currentMovie = null;
-        startRouletteSpin('express');
-      }, delayMs);
+        if (activeView === 'sortear') {
+          scrollToRouletteAndSpin();
+        } else {
+          ensureInitialSelection();
+        }
+      }, waitMs);
     } else {
+      clearToastCountdown();
+      hideToast();
       currentMovie = null;
-      startRouletteSpin('express');
+      if (activeView === 'sortear') {
+        scrollToRouletteAndSpin();
+      } else {
+        ensureInitialSelection();
+      }
     }
   }
 
@@ -1516,9 +1566,17 @@
     handleFilterChange();
   }
 
-  // ==================== TOAST ====================
-  function showToast(message, actionLabel = null, actionFn = null) {
+// ==================== TOAST ====================
+  function clearToastCountdown() {
+    if (toastCountdownTimer !== null) {
+      clearInterval(toastCountdownTimer);
+      toastCountdownTimer = null;
+    }
+  }
+
+  function showToast(message, actionLabel = null, actionFn = null, durationMs = null) {
     if (toastTimer) clearTimeout(toastTimer);
+    clearToastCountdown();
     el.toastMessage.textContent = message;
     if (actionLabel && typeof actionFn === 'function') {
       el.toastAction.textContent = actionLabel;
@@ -1532,10 +1590,12 @@
       el.toastAction.onclick = null;
     }
     el.toast.hidden = false;
-    toastTimer = setTimeout(hideToast, actionLabel ? 5500 : 3200);
+    const ms = durationMs ?? (actionLabel ? 5500 : 3200);
+    toastTimer = setTimeout(hideToast, ms);
   }
 
   function hideToast() {
+    clearToastCountdown();
     el.toast.hidden = true;
     if (toastTimer) {
       clearTimeout(toastTimer);
@@ -2086,6 +2146,18 @@
     el.ratingSlider.addEventListener('input', () => syncRatingDisplay(Number(el.ratingSlider.value)));
     el.closeRatingModal.addEventListener('click', () => el.ratingModal.close());
     el.ratingModal.addEventListener('click', (e) => { if (e.target === el.ratingModal) el.ratingModal.close(); });
+    el.ratingModal.addEventListener('close', () => {
+      if (!spinAfterRatingClose) return;
+      spinAfterRatingClose = false;
+      const hero = el.movieStage.querySelector('.movie-hero');
+      if (hero) hero.classList.remove('is-stamped');
+      currentMovie = null;
+      if (activeView === 'sortear') {
+        scrollToRouletteAndSpin();
+      } else {
+        ensureInitialSelection();
+      }
+    });
     el.importModal.addEventListener('click', (e) => {
       if (e.target === el.importModal) { pendingImportPayload = null; el.importModal.close(); }
     });

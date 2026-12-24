@@ -10,7 +10,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const API_BASE = 'https://api.themoviedb.org/3';
-const TOTAL_PAGES = 25; // 25 * 20 = 500 filmes
+const TARGET_COUNT = 500;
+const MAX_PAGES = 35; // margem de segurança para compensar duplicatas entre páginas
 const BATCH_SIZE = 5;
 const BATCH_DELAY_MS = 250;
 const OUT_FILE = path.resolve(process.cwd(), 'data', 'top500.json');
@@ -135,23 +136,36 @@ function cleanBucket(list, metrics) {
 }
 
 async function main() {
-  console.log('1/3 Buscando lista dos 500 melhores filmes (movie/top_rated)...');
+  console.log(`1/3 Buscando lista dos ${TARGET_COUNT} melhores filmes (movie/top_rated)...`);
   const idSet = new Set();
   const orderedIds = [];
+  let page = 1;
+  let pagesFetched = 0;
+  let duplicatesSkipped = 0;
 
-  for (let page = 1; page <= TOTAL_PAGES; page++) {
+  while (orderedIds.length < TARGET_COUNT && page <= MAX_PAGES) {
     const data = await fetchJson('/movie/top_rated', { language: 'pt-BR', page });
-    for (const item of (data.results || [])) {
+    pagesFetched += 1;
+    const results = data.results || [];
+    if (results.length === 0) break;
+
+    for (const item of results) {
       if (!idSet.has(item.id)) {
         idSet.add(item.id);
         orderedIds.push(item.id);
+        if (orderedIds.length >= TARGET_COUNT) break;
+      } else {
+        duplicatesSkipped += 1;
       }
     }
+
+    if (data.total_pages && page >= data.total_pages) break;
+    page += 1;
     await sleep(120);
   }
 
-  const targetIds = orderedIds.slice(0, 500);
-  console.log(`Encontrados ${targetIds.length} filmes únicos. Buscando detalhes completos...`);
+  const targetIds = orderedIds.slice(0, TARGET_COUNT);
+  console.log(`Encontrados ${targetIds.length} filmes únicos em ${pagesFetched} páginas (${duplicatesSkipped} duplicatas entre páginas puladas). Buscando detalhes completos...`);
 
   const movies = [];
   const metrics = { channelsRemoved: 0, renamed: 0, deduped: 0 };
@@ -260,6 +274,8 @@ async function main() {
       withFlatrateBr: withFlatrate,
       withAnyOptionBr: withAnyStream,
       withoutOptionBr: withoutAnyStream,
+      pagesFetched,
+      duplicatesSkipped,
       providerCleanup: metrics
     },
     movies

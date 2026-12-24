@@ -1081,6 +1081,12 @@ a {
   transition: opacity 0.2s ease;
 }
 
+.movie-hero.is-stamped {
+  opacity: 0.52;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
 /* Stamp & slide exit for Já assisti / Ignorar */
 .movie-hero.is-exiting {
   opacity: 0;
@@ -2132,36 +2138,49 @@ a {
 
 .toast {
   position: fixed;
-  left: 50%;
+  left: 12px;
+  right: 12px;
   bottom: calc(var(--nav-mobile-h) + 14px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
   z-index: 60;
+  width: auto;
+  max-width: 480px;
+  margin: 0 auto;
   background: #0b223a;
   color: #fff;
   border: 1px solid rgba(1, 180, 228, 0.55);
-  border-radius: 999px;
-  padding: 10px 16px;
-  display: inline-flex;
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-  max-width: 92vw;
-  font-size: 0.92rem;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.38;
 }
 
 .toast[hidden] {
   display: none;
 }
 
+#toastMessage {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-line;
+}
+
 .toast-action {
-  border: 0;
-  background: transparent;
+  flex-shrink: 0;
+  border: 1px solid rgba(144, 206, 161, 0.5);
+  background: rgba(144, 206, 161, 0.14);
   color: var(--tmdb-green);
+  border-radius: 10px;
   font-weight: 800;
+  font-size: 0.88rem;
   cursor: pointer;
   white-space: nowrap;
-  padding: 2px 4px;
+  padding: 8px 12px;
 }
 
 /* ==================== REDUCED MOTION ==================== */

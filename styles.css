@@ -207,6 +207,8 @@ a {
 
 /* ==================== FILTROS ==================== */
 .filters-card {
+  position: relative;
+  z-index: 15;
   background: rgba(16, 43, 71, 0.82);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -380,9 +382,11 @@ a {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
-.field label {
+.field label,
+.field-label {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -405,6 +409,273 @@ a {
 .field input[type="search"]:focus {
   outline: 2px solid var(--tmdb-cyan);
   border-color: transparent;
+}
+
+/* Multi-select customizado */
+.multi-select {
+  position: relative;
+}
+
+.multi-trigger {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--tmdb-darker);
+  color: var(--text-main);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.multi-trigger:hover {
+  border-color: rgba(1, 180, 228, 0.55);
+}
+
+.multi-trigger:focus-visible {
+  outline: 2px solid var(--tmdb-cyan);
+  border-color: transparent;
+}
+
+.multi-select.has-selection .multi-trigger {
+  border-color: rgba(1, 180, 228, 0.72);
+  background: rgba(1, 180, 228, 0.1);
+}
+
+.multi-trigger-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.multi-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+
+.multi-select.is-open .multi-chevron {
+  transform: rotate(180deg);
+  color: var(--tmdb-cyan);
+}
+
+.multi-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #0d253f;
+  border: 1px solid rgba(1, 180, 228, 0.45);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.multi-panel[hidden] {
+  display: none;
+}
+
+.multi-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(176, 196, 217, 0.14);
+  background: rgba(8, 25, 43, 0.6);
+}
+
+.multi-panel-info {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.multi-panel-clear {
+  border: 0;
+  background: transparent;
+  color: var(--tmdb-cyan);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.multi-panel-clear:hover {
+  text-decoration: underline;
+}
+
+.multi-search {
+  width: calc(100% - 16px);
+  margin: 8px 8px 4px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--tmdb-darker);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.multi-search:focus {
+  outline: 2px solid var(--tmdb-cyan);
+  border-color: transparent;
+}
+
+.multi-options {
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px 6px;
+  display: grid;
+  gap: 2px;
+  overscroll-behavior: contain;
+}
+
+.multi-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: background 0.12s ease;
+}
+
+.multi-option:hover:not(.is-disabled) {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.multi-option.is-checked {
+  background: rgba(1, 180, 228, 0.14);
+}
+
+.multi-option.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.multi-option input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--tmdb-cyan);
+  cursor: pointer;
+}
+
+.multi-option.is-disabled input[type="checkbox"] {
+  cursor: not-allowed;
+}
+
+.multi-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi-option-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.multi-no-results {
+  margin: 0;
+  padding: 12px 10px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.multi-panel-foot {
+  padding: 8px;
+  border-top: 1px solid rgba(176, 196, 217, 0.14);
+  background: rgba(8, 25, 43, 0.55);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.multi-done-btn {
+  border: 0;
+  border-radius: 7px;
+  background: var(--tmdb-cyan);
+  color: var(--tmdb-dark);
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.multi-done-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Chips dos filtros ativos */
+.active-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 4px;
+}
+
+.active-filter-chips[hidden] {
+  display: none;
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  border-radius: 999px;
+  background: rgba(1, 180, 228, 0.15);
+  border: 1px solid rgba(1, 180, 228, 0.42);
+  color: #e4f8ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.active-chip-group {
+  color: var(--tmdb-green);
+  font-weight: 800;
+}
+
+.active-chip-remove {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.active-chip-remove:hover {
+  background: rgba(228, 75, 105, 0.75);
 }
 
 /* ==================== ROULETTE CTA ==================== */
@@ -777,7 +1048,7 @@ a {
   text-overflow: ellipsis;
 }
 
-/* Watch Providers Brazil (JustWatch) */
+/* Watch Providers Brazil (JustWatch) — alinhado em Grid */
 .watch-panel {
   background: rgba(8, 25, 43, 0.62);
   border: 1px solid rgba(176, 196, 217, 0.18);
@@ -791,7 +1062,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .watch-header .block-label {
@@ -810,21 +1081,36 @@ a {
 
 .watch-groups {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .watch-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(176, 196, 217, 0.1);
+}
+
+.watch-group:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .watch-group-label {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
-  min-width: 82px;
+  padding-top: 6px;
+  line-height: 1.25;
+}
+
+.watch-group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
 }
 
 .provider-pill {
@@ -837,6 +1123,7 @@ a {
   padding: 4px 9px 4px 5px;
   font-size: 0.84rem;
   font-weight: 700;
+  max-width: 100%;
 }
 
 .provider-pill.no-logo {
@@ -848,6 +1135,7 @@ a {
   height: 22px;
   border-radius: 5px;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .watch-empty {
@@ -856,12 +1144,22 @@ a {
   color: var(--text-muted);
 }
 
-/* Action Buttons */
+/* Action Buttons — simétricos no celular (2 linhas) e desktop (1 linha) */
 .movie-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   padding-top: 4px;
+}
+
+.movie-actions .btn-watched {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.movie-actions .btn-ignore,
+.movie-actions .btn-imdb {
+  width: 100%;
 }
 
 .btn-primary,
@@ -889,14 +1187,12 @@ a {
 .btn-watched {
   background: var(--score-high);
   color: #062115;
-  flex: 1 1 140px;
 }
 
 .btn-ignore {
   background: rgba(228, 75, 105, 0.16);
   color: #ffb1c0;
   border-color: rgba(228, 75, 105, 0.45);
-  flex: 1 1 120px;
 }
 
 .btn-secondary {
@@ -1130,6 +1426,17 @@ a {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.92rem;
+}
+
+.panel-note {
+  margin: auto 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(1, 180, 228, 0.08);
+  border: 1px solid rgba(1, 180, 228, 0.22);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
 }
 
 .stats-dl {
@@ -1411,6 +1718,24 @@ a {
   padding: 2px 4px;
 }
 
+/* ==================== TABLET ==================== */
+@media (min-width: 600px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .multi-panel {
+    min-width: 260px;
+    right: auto;
+  }
+
+  .multi-select[data-filter="genre"] .multi-panel,
+  .multi-select[data-filter="decade"] .multi-panel {
+    left: auto;
+    right: 0;
+  }
+}
+
 /* ==================== DESKTOP ==================== */
 @media (min-width: 760px) {
   .nav-desktop {
@@ -1429,10 +1754,6 @@ a {
     bottom: 22px;
   }
 
-  .filters-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .hero-inner {
     grid-template-columns: 270px 1fr;
     gap: 28px;
@@ -1445,9 +1766,17 @@ a {
     margin: 0;
   }
 
-  .movie-actions .btn-watched,
-  .movie-actions .btn-ignore {
-    flex: 0 0 auto;
+  .watch-group {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .movie-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .movie-actions .btn-watched {
+    grid-column: auto;
   }
 
   .list-toolbar {
@@ -1460,5 +1789,22 @@ a {
 
   .cards-grid-3 {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1020px) {
+  .filters-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .multi-select[data-filter="genre"] .multi-panel {
+    left: 0;
+    right: auto;
+  }
+
+  .multi-select[data-filter="country"] .multi-panel,
+  .multi-select[data-filter="decade"] .multi-panel {
+    left: auto;
+    right: 0;
   }
 }

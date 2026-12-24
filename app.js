@@ -55,6 +55,16 @@
     return upper;
   }
 
+  function getMovieDecade(movie) {
+    const y = Number(movie.year);
+    if (!Number.isFinite(y) || y < 1880 || y > 2100) return null;
+    return String(Math.floor(y / 10) * 10);
+  }
+
+  function formatDecadeLabel(decade) {
+    return `Anos ${decade}`;
+  }
+
   function escapeHtml(str) {
     return String(str ?? '')
       .replace(/&/g, '&amp;')
@@ -272,12 +282,64 @@
   let toastTimer = null;
 
   // Toggle "Apenas em algum streaming no Brasil" SEMPRE desligado por padrão!
+  // Filtros multi-seleção usam Set: vazio = "Todos" / "Todas".
   const filters = {
     onlyStreaming: false,
     includeRentBuy: false,
+    providers: new Set(),
+    genres: new Set(),
+    countries: new Set(),
+    decades: new Set()
+  };
+
+  // Configuração dos 4 dropdowns multi-seleção
+  const MULTI_FILTER_CONFIG = {
+    provider: {
+      filterProp: 'providers',
+      chipGroup: 'Streaming',
+      emptyLabel: 'Todos',
+      pluralSuffix: 'selecionados',
+      formatLabel: (v) => v,
+      formatTrigger: (v) => v
+    },
+    genre: {
+      filterProp: 'genres',
+      chipGroup: 'Gênero',
+      emptyLabel: 'Todos',
+      pluralSuffix: 'selecionados',
+      formatLabel: (v) => v,
+      formatTrigger: (v) => v
+    },
+    country: {
+      filterProp: 'countries',
+      chipGroup: 'País',
+      emptyLabel: 'Todos',
+      pluralSuffix: 'selecionados',
+      formatLabel: (code) => `${countryCodeToFlag(code)} ${getCountryNamePt(code)}`,
+      formatTrigger: (code) => `${countryCodeToFlag(code)} ${getCountryNamePt(code)}`
+    },
+    decade: {
+      filterProp: 'decades',
+      chipGroup: 'Década',
+      emptyLabel: 'Todas',
+      pluralSuffix: 'selecionadas',
+      formatLabel: formatDecadeLabel,
+      formatTrigger: formatDecadeLabel
+    }
+  };
+
+  const multiSearchQueries = {
     provider: '',
     genre: '',
-    country: ''
+    country: '',
+    decade: ''
+  };
+
+  const latestEntriesByKey = {
+    provider: [],
+    genre: [],
+    country: [],
+    decade: []
   };
 
   // ==================== ELEMENTOS DO DOM ====================
@@ -292,9 +354,7 @@
     filtersBody: document.getElementById('filtersBody'),
     filterOnlyStreaming: document.getElementById('filterOnlyStreaming'),
     filterIncludeRentBuy: document.getElementById('filterIncludeRentBuy'),
-    filterProvider: document.getElementById('filterProvider'),
-    filterGenre: document.getElementById('filterGenre'),
-    filterCountry: document.getElementById('filterCountry'),
+    activeFilterChips: document.getElementById('activeFilterChips'),
     spinBtn: document.getElementById('spinBtn'),
     spinBtnLabel: document.getElementById('spinBtnLabel'),
     movieStage: document.getElementById('movieStage'),
@@ -312,8 +372,6 @@
     catalogPending: document.getElementById('catalogPending'),
     catalogCoverage: document.getElementById('catalogCoverage'),
     catalogFlatrateCount: document.getElementById('catalogFlatrateCount'),
-    refreshCatalogBtn: document.getElementById('refreshCatalogBtn'),
-    catalogFeedback: document.getElementById('catalogFeedback'),
     backupWatched: document.getElementById('backupWatched'),
     backupRated: document.getElementById('backupRated'),
     backupIgnored: document.getElementById('backupIgnored'),
@@ -345,6 +403,31 @@
     toastAction: document.getElementById('toastAction')
   };
 
+  function getMsEls(key) {
+    return {
+      root: document.getElementById(`ms-${key}`),
+      trigger: document.getElementById(`msTrigger-${key}`),
+      value: document.getElementById(`msValue-${key}`),
+      panel: document.getElementById(`msPanel-${key}`),
+      count: document.getElementById(`msCount-${key}`),
+      clear: document.getElementById(`msClear-${key}`),
+      search: document.getElementById(`msSearch-${key}`),
+      options: document.getElementById(`msOptions-${key}`),
+      done: document.getElementById(`msDone-${key}`)
+    };
+  }
+
+  function closeAllMultiSelects(exceptKey = null) {
+    for (const key of Object.keys(MULTI_FILTER_CONFIG)) {
+      if (key === exceptKey) continue;
+      const ms = getMsEls(key);
+      if (!ms.root) continue;
+      ms.root.classList.remove('is-open');
+      ms.trigger?.setAttribute('aria-expanded', 'false');
+      if (ms.panel) ms.panel.hidden = true;
+    }
+  }
+
   // ==================== CARREGAMENTO DO CATÁLOGO ====================
   function applyCatalogData(data, sourceLabel = null) {
     if (!data || !Array.isArray(data.movies) || data.movies.length === 0) {
@@ -365,14 +448,12 @@
   }
 
   async function initCatalog() {
-    // 1. Tenta carregar cache local salvo anteriormente para abertura instantânea
     let cached = null;
     try {
       const rawCache = localStorage.getItem(CATALOG_CACHE_KEY);
       if (rawCache) cached = JSON.parse(rawCache);
     } catch (_) {}
 
-    // 2. Tenta buscar ./data/top500.json (se estiver hospedado via HTTP/HTTPS)
     if (window.location.protocol !== 'file:') {
       try {
         const remote = await fetchStaticCatalog();
@@ -395,7 +476,7 @@
     }
   }
 
-  // ==================== MOTOR DE PENDENTES E FILTROS (CONTAGEM TRANSPARENTE) ====================
+  // ==================== MOTOR DA ROLETA E FILTROS MULTI-SELEÇÃO ====================
   function getPendingPool() {
     return catalog.movies.filter((m) => {
       const id = String(m.id);
@@ -408,59 +489,155 @@
       const provs = getMovieProviders(movie, activeFilters.includeRentBuy);
       if (provs.size === 0) return false;
     }
-    if (skipKey !== 'provider' && activeFilters.provider) {
+    if (skipKey !== 'provider' && activeFilters.providers.size > 0) {
       const provs = getMovieProviders(movie, activeFilters.includeRentBuy);
-      if (!provs.has(activeFilters.provider)) return false;
+      let matched = false;
+      for (const p of activeFilters.providers) {
+        if (provs.has(p)) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) return false;
     }
-    if (skipKey !== 'genre' && activeFilters.genre) {
-      if (!movie.genres.includes(activeFilters.genre)) return false;
+    if (skipKey !== 'genre' && activeFilters.genres.size > 0) {
+      if (!movie.genres.some((g) => activeFilters.genres.has(g))) return false;
     }
-    if (skipKey !== 'country' && activeFilters.country) {
-      if (!movie.origin_country.includes(activeFilters.country)) return false;
+    if (skipKey !== 'country' && activeFilters.countries.size > 0) {
+      if (!movie.origin_country.some((c) => activeFilters.countries.has(c))) return false;
+    }
+    if (skipKey !== 'decade' && activeFilters.decades.size > 0) {
+      const dec = getMovieDecade(movie);
+      if (!dec || !activeFilters.decades.has(dec)) return false;
     }
     return true;
   }
 
   function hasOtherFilterActive(targetKey) {
     if (targetKey !== 'onlyStreaming' && filters.onlyStreaming) return true;
-    if (targetKey !== 'provider' && Boolean(filters.provider)) return true;
-    if (targetKey !== 'genre' && Boolean(filters.genre)) return true;
-    if (targetKey !== 'country' && Boolean(filters.country)) return true;
+    if (targetKey !== 'provider' && filters.providers.size > 0) return true;
+    if (targetKey !== 'genre' && filters.genres.size > 0) return true;
+    if (targetKey !== 'country' && filters.countries.size > 0) return true;
+    if (targetKey !== 'decade' && filters.decades.size > 0) return true;
     return false;
   }
 
   function hasAnyFilterActive() {
-    return Boolean(filters.onlyStreaming || filters.provider || filters.genre || filters.country);
+    return Boolean(
+      filters.onlyStreaming ||
+      filters.providers.size > 0 ||
+      filters.genres.size > 0 ||
+      filters.countries.size > 0 ||
+      filters.decades.size > 0
+    );
   }
 
-  function buildSelectOptions(selectEl, entries, currentValue, anyOtherActive, formatLabel = (v) => v) {
-    const prev = currentValue;
-    const html = ['<option value="">Todos</option>'];
-    entries.forEach((entry) => {
-      const countText = anyOtherActive
-        ? `${entry.match} de ${entry.total}`
-        : `${entry.total}`;
-      const disabled = entry.match === 0 && entry.value !== prev ? ' disabled' : '';
-      const selected = entry.value === prev ? ' selected' : '';
-      html.push(
-        `<option value="${escapeHtml(entry.value)}"${selected}${disabled}>${escapeHtml(formatLabel(entry.value))} (${countText})</option>`
-      );
+  function renderMultiSelect(key, entries, anyOtherActive) {
+    latestEntriesByKey[key] = entries;
+    const cfg = MULTI_FILTER_CONFIG[key];
+    const selectedSet = filters[cfg.filterProp];
+    const ms = getMsEls(key);
+    if (!ms.root || !ms.options) return;
+
+    const selectedValues = Array.from(selectedSet);
+    const selCount = selectedValues.length;
+
+    // Atualiza botão principal
+    if (selCount === 0) {
+      ms.value.textContent = cfg.emptyLabel;
+    } else if (selCount <= 2) {
+      ms.value.textContent = selectedValues.map(cfg.formatTrigger).join(', ');
+    } else {
+      ms.value.textContent = `${selCount} ${cfg.pluralSuffix}`;
+    }
+    ms.root.classList.toggle('has-selection', selCount > 0);
+    ms.count.textContent = selCount === 1
+      ? (key === 'decade' ? '1 selecionada' : '1 selecionado')
+      : `${selCount} ${cfg.pluralSuffix}`;
+    ms.clear.hidden = selCount === 0;
+
+    // Mantém rolagem atual da lista
+    const prevScroll = ms.options.scrollTop;
+    const searchTerm = (multiSearchQueries[key] || '').trim().toLowerCase();
+
+    const visibleEntries = searchTerm
+      ? entries.filter((entry) => cfg.formatLabel(entry.value).toLowerCase().includes(searchTerm))
+      : entries;
+
+    if (visibleEntries.length === 0) {
+      ms.options.innerHTML = '<p class="multi-no-results">Nenhuma opção encontrada.</p>';
+      return;
+    }
+
+    ms.options.innerHTML = visibleEntries.map((entry) => {
+      const checked = selectedSet.has(entry.value);
+      const disabled = entry.match === 0 && !checked;
+      const countText = anyOtherActive ? `${entry.match} de ${entry.total}` : `${entry.total}`;
+      const labelText = cfg.formatLabel(entry.value);
+      const classes = ['multi-option'];
+      if (checked) classes.push('is-checked');
+      if (disabled) classes.push('is-disabled');
+
+      return `
+        <label class="${classes.join(' ')}">
+          <input type="checkbox" data-ms-key="${escapeHtml(key)}" value="${escapeHtml(entry.value)}"${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}>
+          <span class="multi-option-label" title="${escapeHtml(labelText)}">${escapeHtml(labelText)}</span>
+          <span class="multi-option-count">${escapeHtml(countText)}</span>
+        </label>
+      `;
+    }).join('');
+
+    ms.options.scrollTop = prevScroll;
+  }
+
+  function renderActiveFilterChips() {
+    const chips = [];
+    for (const [key, cfg] of Object.entries(MULTI_FILTER_CONFIG)) {
+      const selectedSet = filters[cfg.filterProp];
+      for (const value of selectedSet) {
+        chips.push(`
+          <span class="active-chip">
+            <span class="active-chip-group">${escapeHtml(cfg.chipGroup)}:</span>
+            <span>${escapeHtml(cfg.formatTrigger(value))}</span>
+            <button type="button" class="active-chip-remove" data-remove-key="${escapeHtml(key)}" data-remove-value="${escapeHtml(value)}" aria-label="Remover filtro ${escapeHtml(cfg.formatTrigger(value))}">✕</button>
+          </span>
+        `);
+      }
+    }
+
+    if (chips.length === 0) {
+      el.activeFilterChips.hidden = true;
+      el.activeFilterChips.innerHTML = '';
+      return;
+    }
+
+    el.activeFilterChips.hidden = false;
+    el.activeFilterChips.innerHTML = chips.join('');
+    el.activeFilterChips.querySelectorAll('[data-remove-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.removeKey;
+        const value = btn.dataset.removeValue;
+        const cfg = MULTI_FILTER_CONFIG[key];
+        if (!cfg) return;
+        filters[cfg.filterProp].delete(value);
+        ensureCurrentMovieValid();
+      });
     });
-    selectEl.innerHTML = html.join('');
-    selectEl.value = entries.some((e) => e.value === prev) ? prev : '';
   }
 
   function updateFiltersUI() {
     const pending = getPendingPool();
     const filtered = pending.filter((m) => matchesFilters(m, filters));
 
-    // Coletar universos sobre TODOS os filmes pendentes (limpeza não-destrutiva!)
+    // Coletar universos sobre TODOS os filmes na roleta (limpeza não-destrutiva!)
     const providerTotals = new Map();
     const providerMatches = new Map();
     const genreTotals = new Map();
     const genreMatches = new Map();
     const countryTotals = new Map();
     const countryMatches = new Map();
+    const decadeTotals = new Map();
+    const decadeMatches = new Map();
 
     for (const m of pending) {
       const provs = getMovieProviders(m, filters.includeRentBuy);
@@ -480,6 +657,13 @@
       for (const c of m.origin_country) {
         countryTotals.set(c, (countryTotals.get(c) || 0) + 1);
         if (matchForCountry) countryMatches.set(c, (countryMatches.get(c) || 0) + 1);
+      }
+
+      const dec = getMovieDecade(m);
+      if (dec) {
+        const matchForDecade = matchesFilters(m, filters, 'decade');
+        decadeTotals.set(dec, (decadeTotals.get(dec) || 0) + 1);
+        if (matchForDecade) decadeMatches.set(dec, (decadeMatches.get(dec) || 0) + 1);
       }
     }
 
@@ -501,29 +685,19 @@
       .map((value) => ({ value, total: countryTotals.get(value), match: countryMatches.get(value) || 0 }))
       .sort((a, b) => sortByCountThenName(a, b, getCountryNamePt));
 
-    buildSelectOptions(
-      el.filterProvider,
-      provEntries,
-      filters.provider,
-      hasOtherFilterActive('provider')
-    );
-    buildSelectOptions(
-      el.filterGenre,
-      genreEntries,
-      filters.genre,
-      hasOtherFilterActive('genre')
-    );
-    buildSelectOptions(
-      el.filterCountry,
-      countryEntries,
-      filters.country,
-      hasOtherFilterActive('country'),
-      (code) => `${countryCodeToFlag(code)} ${getCountryNamePt(code)}`
-    );
+    const decadeEntries = Array.from(decadeTotals.keys())
+      .map((value) => ({ value, total: decadeTotals.get(value), match: decadeMatches.get(value) || 0 }))
+      .sort((a, b) => Number(b.value) - Number(a.value));
+
+    renderMultiSelect('provider', provEntries, hasOtherFilterActive('provider'));
+    renderMultiSelect('genre', genreEntries, hasOtherFilterActive('genre'));
+    renderMultiSelect('country', countryEntries, hasOtherFilterActive('country'));
+    renderMultiSelect('decade', decadeEntries, hasOtherFilterActive('decade'));
+    renderActiveFilterChips();
 
     const matchLabel = hasAnyFilterActive()
-      ? `${filtered.length} de ${pending.length} pendentes`
-      : `${pending.length} ${pending.length === 1 ? 'filme pendente' : 'filmes pendentes'}`;
+      ? `${filtered.length} de ${pending.length} na roleta`
+      : `${pending.length} ${pending.length === 1 ? 'filme na roleta' : 'filmes na roleta'}`;
 
     el.poolMatchPill.textContent = matchLabel;
     el.poolMatchPill.classList.toggle('is-empty', filtered.length === 0);
@@ -540,7 +714,7 @@
     const watchedCount = Object.keys(state.watched).length;
     const ignoredCount = Object.keys(state.ignored).length;
 
-    el.pendingSummary.textContent = `${pending.length} pendentes`;
+    el.pendingSummary.textContent = `${pending.length} na roleta`;
     el.navWatchedCount.textContent = String(watchedCount);
     el.countWatchedTab.textContent = String(watchedCount);
     el.countIgnoredTab.textContent = String(ignoredCount);
@@ -599,7 +773,7 @@
     return `
       <div class="watch-group">
         <span class="watch-group-label">${label}</span>
-        ${pills}
+        <div class="watch-group-pills">${pills}</div>
       </div>
     `;
   }
@@ -643,7 +817,7 @@
       } else {
         el.movieStage.innerHTML = `
           <div class="empty-state">
-            <h2>Nenhum filme pendente combina com esses filtros</h2>
+            <h2>Nenhum filme na roleta combina com esses filtros</h2>
             <p>Tente remover um dos filtros ativos ou incluir aluguel e compra para ampliar a roleta.</p>
             <button type="button" class="btn-primary" id="emptyClearFiltersBtn">Limpar filtros</button>
           </div>
@@ -739,7 +913,6 @@
             <div class="movie-actions">
               <button type="button" class="btn-watched" id="markWatchedBtn">✓ Já assisti</button>
               <button type="button" class="btn-ignore" id="markIgnoredBtn">Ignorar</button>
-              <button type="button" class="btn-secondary" id="skipMovieBtn">Sortear outro</button>
               <a href="${escapeHtml(imdbUrl)}" target="_blank" rel="noopener noreferrer" class="btn-imdb">IMDb ↗</a>
             </div>
           </div>
@@ -760,7 +933,6 @@
 
     document.getElementById('markWatchedBtn')?.addEventListener('click', () => markAsWatched(movie));
     document.getElementById('markIgnoredBtn')?.addEventListener('click', () => markAsIgnored(movie));
-    document.getElementById('skipMovieBtn')?.addEventListener('click', () => spinRoulette(true));
   }
 
   function spinRoulette(animate = true) {
@@ -843,11 +1015,18 @@
   function resetFilters() {
     filters.onlyStreaming = false;
     filters.includeRentBuy = false;
-    filters.provider = '';
-    filters.genre = '';
-    filters.country = '';
+    filters.providers.clear();
+    filters.genres.clear();
+    filters.countries.clear();
+    filters.decades.clear();
+    for (const key of Object.keys(MULTI_FILTER_CONFIG)) {
+      multiSearchQueries[key] = '';
+      const ms = getMsEls(key);
+      if (ms.search) ms.search.value = '';
+    }
     el.filterOnlyStreaming.checked = false;
     el.filterIncludeRentBuy.checked = false;
+    closeAllMultiSelects();
     ensureCurrentMovieValid();
   }
 
@@ -1075,34 +1254,6 @@
     el.backupIgnored.textContent = `${Object.keys(state.ignored).length}`;
   }
 
-  async function refreshCatalogManually() {
-    el.catalogFeedback.classList.remove('is-error');
-    el.catalogFeedback.textContent = 'Verificando catálogo…';
-    el.refreshCatalogBtn.disabled = true;
-
-    try {
-      if (window.location.protocol === 'file:') {
-        throw new Error('Abra o app via link hospedado (ex.: GitHub Pages) para atualizar o catálogo.');
-      }
-      const remote = await fetchStaticCatalog();
-      applyCatalogData(remote, remote.isDemo ? 'demo_seed' : 'top500.json');
-      try {
-        if (!remote.isDemo) localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(remote));
-      } catch (_) {}
-      updateHeaderCounters();
-      ensureCurrentMovieValid();
-      renderDataScreen();
-      el.catalogFeedback.textContent = remote.isDemo
-        ? 'Catálogo de demonstração recarregado.'
-        : `Catálogo atualizado com ${catalog.movies.length} filmes!`;
-    } catch (err) {
-      el.catalogFeedback.classList.add('is-error');
-      el.catalogFeedback.textContent = 'Não foi possível atualizar agora. Mantendo os dados atuais.';
-    } finally {
-      el.refreshCatalogBtn.disabled = false;
-    }
-  }
-
   function exportBackup() {
     const payload = {
       app: 'CineRoleta 500',
@@ -1159,7 +1310,6 @@
       state.watched = { ...pendingImportPayload.watched };
       state.ignored = { ...pendingImportPayload.ignored };
     } else {
-      // Mesclar preservando notas existentes quando o backup não tiver
       for (const [id, entry] of Object.entries(pendingImportPayload.watched)) {
         const existing = state.watched[id];
         state.watched[id] = existing
@@ -1253,6 +1403,7 @@
   function navigateTo(view) {
     if (!['sortear', 'lista', 'dados'].includes(view)) view = 'sortear';
     activeView = view;
+    closeAllMultiSelects();
 
     document.querySelectorAll('.view').forEach((sec) => {
       const active = sec.id === `view-${view}`;
@@ -1271,6 +1422,57 @@
   }
 
   // ==================== BIND DE EVENTOS ====================
+  function bindMultiSelectEvents() {
+    for (const [key, cfg] of Object.entries(MULTI_FILTER_CONFIG)) {
+      const ms = getMsEls(key);
+      if (!ms.root) continue;
+
+      ms.trigger?.addEventListener('click', () => {
+        const willOpen = !ms.root.classList.contains('is-open');
+        closeAllMultiSelects(willOpen ? key : null);
+        ms.root.classList.toggle('is-open', willOpen);
+        ms.trigger.setAttribute('aria-expanded', String(willOpen));
+        if (ms.panel) ms.panel.hidden = !willOpen;
+      });
+
+      ms.done?.addEventListener('click', () => closeAllMultiSelects());
+
+      ms.clear?.addEventListener('click', () => {
+        filters[cfg.filterProp].clear();
+        ensureCurrentMovieValid();
+      });
+
+      ms.search?.addEventListener('input', () => {
+        multiSearchQueries[key] = ms.search.value || '';
+        renderMultiSelect(key, latestEntriesByKey[key], hasOtherFilterActive(key));
+      });
+
+      ms.options?.addEventListener('change', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLInputElement) || target.type !== 'checkbox') return;
+        const val = target.value;
+        if (target.checked) {
+          filters[cfg.filterProp].add(val);
+        } else {
+          filters[cfg.filterProp].delete(val);
+        }
+        ensureCurrentMovieValid();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.multi-select')) {
+        closeAllMultiSelects();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllMultiSelects();
+      }
+    });
+  }
+
   function bindEvents() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
@@ -1290,32 +1492,26 @@
 
     el.filterIncludeRentBuy.addEventListener('change', () => {
       filters.includeRentBuy = el.filterIncludeRentBuy.checked;
-      updateFiltersUI();
-      if (filters.provider && !Array.from(el.filterProvider.options).some((opt) => opt.value === filters.provider)) {
-        filters.provider = '';
+      // Remove streamings selecionados que só existiam em aluguel/compra quando o checkbox é desligado
+      const validProviders = new Set();
+      for (const m of getPendingPool()) {
+        for (const p of getMovieProviders(m, filters.includeRentBuy)) {
+          validProviders.add(p);
+        }
+      }
+      for (const p of Array.from(filters.providers)) {
+        if (!validProviders.has(p)) filters.providers.delete(p);
       }
       ensureCurrentMovieValid();
     });
 
-    el.filterProvider.addEventListener('change', () => {
-      filters.provider = el.filterProvider.value;
-      ensureCurrentMovieValid();
-    });
-
-    el.filterGenre.addEventListener('change', () => {
-      filters.genre = el.filterGenre.value;
-      ensureCurrentMovieValid();
-    });
-
-    el.filterCountry.addEventListener('change', () => {
-      filters.country = el.filterCountry.value;
-      ensureCurrentMovieValid();
-    });
+    bindMultiSelectEvents();
 
     el.clearFiltersBtn.addEventListener('click', resetFilters);
 
     el.toggleFiltersBtn.addEventListener('click', () => {
       const collapsed = el.filtersBody.classList.toggle('is-collapsed');
+      if (collapsed) closeAllMultiSelects();
       el.toggleFiltersBtn.setAttribute('aria-expanded', String(!collapsed));
       el.toggleFiltersBtn.textContent = collapsed ? 'Mostrar filtros' : 'Ocultar';
     });
@@ -1362,8 +1558,7 @@
       el.ratingModal.close();
     });
 
-    // Tela 3: Catálogo, Backup, Compartilhar
-    el.refreshCatalogBtn.addEventListener('click', refreshCatalogManually);
+    // Tela 3: Backup, Compartilhar
     el.exportBackupBtn.addEventListener('click', exportBackup);
     el.importBackupInput.addEventListener('change', (e) => handleImportFile(e.target.files?.[0]));
     el.importMergeBtn.addEventListener('click', () => applyImport('merge'));

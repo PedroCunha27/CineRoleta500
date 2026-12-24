@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinerolete-500-shell-v1';
+const CACHE_NAME = 'cinerolete-500-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d253f">
-  <meta name="description" content="Sorteie filmes pendentes entre os 500 melhores do ranking da TMDB, com filtros por gênero, país e onde assistir no Brasil.">
+  <meta name="description" content="Sorteie filmes entre os 500 melhores do ranking da TMDB, com filtros por gênero, país, década e onde assistir no Brasil.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CineRoleta">
@@ -91,25 +91,104 @@
               </label>
             </div>
 
-              <div class="filter-group">
-                <span class="filter-label">Streaming no Brasil</span>
-                <div id="providerChips" class="chip-group" role="group" aria-label="Filtrar por streamings"></div>
+            <div class="filters-grid">
+              <!-- Streaming no Brasil (multi-seleção) -->
+              <div class="field">
+                <span class="field-label" id="msLabel-provider">Streaming no Brasil</span>
+                <div class="multi-select" id="ms-provider" data-filter="provider">
+                  <button type="button" class="multi-trigger" id="msTrigger-provider" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-provider" aria-labelledby="msLabel-provider msValue-provider">
+                    <span class="multi-trigger-text" id="msValue-provider">Todos</span>
+                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
+                    </svg>
+                  </button>
+                  <div class="multi-panel" id="msPanel-provider" role="group" aria-labelledby="msLabel-provider" hidden>
+                    <div class="multi-panel-head">
+                      <span class="multi-panel-info" id="msCount-provider">0 selecionados</span>
+                      <button type="button" class="multi-panel-clear" id="msClear-provider" hidden>Limpar</button>
+                    </div>
+                    <input type="search" class="multi-search" id="msSearch-provider" placeholder="Buscar streaming…" aria-label="Buscar streaming">
+                    <div class="multi-options" id="msOptions-provider"></div>
+                    <div class="multi-panel-foot">
+                      <button type="button" class="multi-done-btn" id="msDone-provider">Concluir</button>
+                    </div>
+                  </div>
+                </div>
               </div>
 
+              <!-- Gênero (multi-seleção) -->
               <div class="field">
-                <label for="filterGenre">Gênero</label>
-                <select id="filterGenre">
-                  <option value="">Todos</option>
-                </select>
+                <span class="field-label" id="msLabel-genre">Gênero</span>
+                <div class="multi-select" id="ms-genre" data-filter="genre">
+                  <button type="button" class="multi-trigger" id="msTrigger-genre" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-genre" aria-labelledby="msLabel-genre msValue-genre">
+                    <span class="multi-trigger-text" id="msValue-genre">Todos</span>
+                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
+                    </svg>
+                  </button>
+                  <div class="multi-panel" id="msPanel-genre" role="group" aria-labelledby="msLabel-genre" hidden>
+                    <div class="multi-panel-head">
+                      <span class="multi-panel-info" id="msCount-genre">0 selecionados</span>
+                      <button type="button" class="multi-panel-clear" id="msClear-genre" hidden>Limpar</button>
+                    </div>
+                    <div class="multi-options" id="msOptions-genre"></div>
+                    <div class="multi-panel-foot">
+                      <button type="button" class="multi-done-btn" id="msDone-genre">Concluir</button>
+                    </div>
+                  </div>
+                </div>
               </div>
 
+              <!-- País de origem (multi-seleção) -->
               <div class="field">
-                <label for="filterCountry">País de origem</label>
-                <select id="filterCountry">
-                  <option value="">Todos</option>
-                </select>
+                <span class="field-label" id="msLabel-country">País de origem</span>
+                <div class="multi-select" id="ms-country" data-filter="country">
+                  <button type="button" class="multi-trigger" id="msTrigger-country" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-country" aria-labelledby="msLabel-country msValue-country">
+                    <span class="multi-trigger-text" id="msValue-country">Todos</span>
+                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
+                    </svg>
+                  </button>
+                  <div class="multi-panel" id="msPanel-country" role="group" aria-labelledby="msLabel-country" hidden>
+                    <div class="multi-panel-head">
+                      <span class="multi-panel-info" id="msCount-country">0 selecionados</span>
+                      <button type="button" class="multi-panel-clear" id="msClear-country" hidden>Limpar</button>
+                    </div>
+                    <input type="search" class="multi-search" id="msSearch-country" placeholder="Buscar país…" aria-label="Buscar país">
+                    <div class="multi-options" id="msOptions-country"></div>
+                    <div class="multi-panel-foot">
+                      <button type="button" class="multi-done-btn" id="msDone-country">Concluir</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Década (multi-seleção) -->
+              <div class="field">
+                <span class="field-label" id="msLabel-decade">Década</span>
+                <div class="multi-select" id="ms-decade" data-filter="decade">
+                  <button type="button" class="multi-trigger" id="msTrigger-decade" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-decade" aria-labelledby="msLabel-decade msValue-decade">
+                    <span class="multi-trigger-text" id="msValue-decade">Todas</span>
+                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
+                    </svg>
+                  </button>
+                  <div class="multi-panel" id="msPanel-decade" role="group" aria-labelledby="msLabel-decade" hidden>
+                    <div class="multi-panel-head">
+                      <span class="multi-panel-info" id="msCount-decade">0 selecionadas</span>
+                      <button type="button" class="multi-panel-clear" id="msClear-decade" hidden>Limpar</button>
+                    </div>
+                    <div class="multi-options" id="msOptions-decade"></div>
+                    <div class="multi-panel-foot">
+                      <button type="button" class="multi-done-btn" id="msDone-decade">Concluir</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <!-- Resumo visual das seleções ativas (toque no × para remover) -->
+            <div id="activeFilterChips" class="active-filter-chips" aria-label="Filtros selecionados" hidden></div>
           </div>
         </section>
 
@@ -185,14 +264,11 @@
               <div><dt>Fonte</dt><dd id="catalogSource">—</dd></div>
               <div><dt>Atualizado em</dt><dd id="catalogUpdated">—</dd></div>
               <div><dt>Total no catálogo</dt><dd id="catalogTotal">0</dd></div>
-              <div><dt>Pendentes na roleta</dt><dd id="catalogPending">0</dd></div>
+              <div><dt>Na roleta</dt><dd id="catalogPending">0</dd></div>
               <div><dt>Países / Gêneros</dt><dd id="catalogCoverage">—</dd></div>
               <div><dt>Com assinatura no BR</dt><dd id="catalogFlatrateCount">0</dd></div>
             </dl>
-            <div class="panel-actions">
-              <button type="button" class="btn-primary" id="refreshCatalogBtn">Atualizar catálogo</button>
-            </div>
-            <p class="panel-feedback" id="catalogFeedback" aria-live="polite"></p>
+            <p class="panel-note">Atualização automática semanal via GitHub Actions. Novos dados aparecem automaticamente ao abrir o app.</p>
           </article>
 
           <!-- Backup local -->

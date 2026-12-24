@@ -808,7 +808,7 @@
     const firstCard = el.rouletteTrack.querySelector('.reel-card');
     const style = window.getComputedStyle(el.rouletteTrack);
     const gap = parseFloat(style.columnGap || style.gap) || 12;
-    const cardW = firstCard ? firstcard.offsetWidth : 96;
+    const cardW = firstCard ? firstCard.offsetWidth : 96;
     const viewportW = el.rouletteViewport.clientWidth;
     return {
       cardW,

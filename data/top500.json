@@ -2,16 +2,18 @@
   "schemaVersion": 1,
   "isDemo": false,
   "source": "tmdb_top_rated",
-  "updatedAt": "2026-12-24T17:31:36.666Z",
-  "totalMovies": 495,
+  "updatedAt": "2026-12-24T18:51:50.867Z",
+  "totalMovies": 500,
   "stats": {
     "totalCountries": 33,
     "totalGenres": 18,
     "withFlatrateBr": 314,
-    "withAnyOptionBr": 383,
-    "withoutOptionBr": 112,
+    "withAnyOptionBr": 386,
+    "withoutOptionBr": 114,
+    "pagesFetched": 26,
+    "duplicatesSkipped": 4,
     "providerCleanup": {
-      "channelsRemoved": 255,
+      "channelsRemoved": 259,
       "renamed": 213,
       "deduped": 148
     }
@@ -1768,7 +1770,7 @@
       "year": 1994,
       "runtime": 154,
       "vote_average": 8.5,
-      "vote_count": 31650,
+      "vote_count": 31655,
       "origin_country": [
         "US"
       ],
@@ -3998,7 +4000,7 @@
       "year": 2025,
       "runtime": 141,
       "vote_average": 8.4,
-      "vote_count": 1660,
+      "vote_count": 1661,
       "origin_country": [
         "CN",
         "HK"
@@ -4413,7 +4415,7 @@
       "year": 1985,
       "runtime": 115,
       "vote_average": 8.3,
-      "vote_count": 23031,
+      "vote_count": 23032,
       "origin_country": [
         "US"
       ],
@@ -4490,7 +4492,7 @@
       "year": 1997,
       "runtime": 134,
       "vote_average": 8.3,
-      "vote_count": 9605,
+      "vote_count": 9606,
       "origin_country": [
         "JP"
       ],
@@ -4799,7 +4801,7 @@
       "year": 2026,
       "runtime": 114,
       "vote_average": 8.3,
-      "vote_count": 1072,
+      "vote_count": 1073,
       "origin_country": [
         "US"
       ],
@@ -6355,7 +6357,7 @@
       "year": 1994,
       "runtime": 89,
       "vote_average": 8.2,
-      "vote_count": 20605,
+      "vote_count": 20606,
       "origin_country": [
         "US"
       ],
@@ -6984,7 +6986,7 @@
       "year": 1998,
       "runtime": 170,
       "vote_average": 8.2,
-      "vote_count": 18292,
+      "vote_count": 18295,
       "origin_country": [
         "US"
       ],
@@ -8031,7 +8033,7 @@
       "year": 2021,
       "runtime": 155,
       "vote_average": 8.2,
-      "vote_count": 1030,
+      "vote_count": 1031,
       "origin_country": [
         "JP"
       ],
@@ -8283,7 +8285,7 @@
       "year": 2019,
       "runtime": 97,
       "vote_average": 8.2,
-      "vote_count": 5036,
+      "vote_count": 5042,
       "origin_country": [
         "ES"
       ],
@@ -9528,7 +9530,7 @@
       "year": 1991,
       "runtime": 136,
       "vote_average": 8.2,
-      "vote_count": 15418,
+      "vote_count": 15421,
       "origin_country": [
         "US",
         "FR"
@@ -10630,7 +10632,7 @@
       "year": 1995,
       "runtime": 106,
       "vote_average": 8.2,
-      "vote_count": 12104,
+      "vote_count": 12106,
       "origin_country": [
         "US"
       ],
@@ -10900,8 +10902,8 @@
       "release_date": "2022-05-21",
       "year": 2022,
       "runtime": 131,
-      "vote_average": 8.2,
-      "vote_count": 12110,
+      "vote_average": 8.1,
+      "vote_count": 12113,
       "origin_country": [
         "US"
       ],
@@ -13222,7 +13224,7 @@
       "year": 2013,
       "runtime": 153,
       "vote_average": 8.1,
-      "vote_count": 13956,
+      "vote_count": 13958,
       "origin_country": [
         "US"
       ],
@@ -14010,7 +14012,7 @@
       "year": 2026,
       "runtime": 105,
       "vote_average": 8.1,
-      "vote_count": 2639,
+      "vote_count": 2640,
       "origin_country": [
         "US"
       ],
@@ -14067,7 +14069,7 @@
       "year": 2012,
       "runtime": 143,
       "vote_average": 8.1,
-      "vote_count": 40825,
+      "vote_count": 40830,
       "origin_country": [
         "US"
       ],
@@ -14122,7 +14124,7 @@
       "year": 2013,
       "runtime": 137,
       "vote_average": 8.1,
-      "vote_count": 2115,
+      "vote_count": 2116,
       "origin_country": [
         "JP"
       ],
@@ -15338,7 +15340,7 @@
       "year": 2026,
       "runtime": 102,
       "vote_average": 8.1,
-      "vote_count": 1760,
+      "vote_count": 1763,
       "origin_country": [
         "US"
       ],
@@ -17298,7 +17300,7 @@
       "year": 2026,
       "runtime": 172,
       "vote_average": 8,
-      "vote_count": 6283,
+      "vote_count": 6290,
       "origin_country": [
         "GB",
         "US"
@@ -18066,7 +18068,7 @@
       "year": 1984,
       "runtime": 180,
       "vote_average": 8,
-      "vote_count": 5100,
+      "vote_count": 5102,
       "origin_country": [
         "US"
       ],
@@ -19551,7 +19553,7 @@
       "year": 2000,
       "runtime": 102,
       "vote_average": 8,
-      "vote_count": 11633,
+      "vote_count": 11635,
       "origin_country": [
         "US"
       ],
@@ -21389,7 +21391,7 @@
       "year": 1962,
       "runtime": 130,
       "vote_average": 8,
-      "vote_count": 3069,
+      "vote_count": 3070,
       "origin_country": [
         "US"
       ],
@@ -22576,7 +22578,7 @@
       "year": 1995,
       "runtime": 100,
       "vote_average": 8,
-      "vote_count": 5052,
+      "vote_count": 5053,
       "origin_country": [
         "US"
       ],
@@ -24381,7 +24383,7 @@
       "year": 2007,
       "runtime": 122,
       "vote_average": 8,
-      "vote_count": 14292,
+      "vote_count": 14294,
       "origin_country": [
         "US"
       ],
@@ -26505,7 +26507,7 @@
       "year": 2013,
       "runtime": 134,
       "vote_average": 7.9,
-      "vote_count": 12475,
+      "vote_count": 12476,
       "origin_country": [
         "US"
       ],
@@ -27725,6 +27727,55 @@
       }
     },
     {
+      "id": 17295,
+      "imdb_id": "tt0058946",
+      "title": "A Batalha de Argel",
+      "original_title": "La battaglia di Algeri",
+      "release_date": "1966-09-08",
+      "year": 1966,
+      "runtime": 121,
+      "vote_average": 7.9,
+      "vote_count": 974,
+      "origin_country": [
+        "IT"
+      ],
+      "genres": [
+        "Drama",
+        "Guerra",
+        "História"
+      ],
+      "overview": "Os eventos decisivos da guerra pela independência da Argélia, marco do processo de libertação das colônias européias na África. Entre 1954 e 1957 é mostrado o modo de agir dos dois lados do conflito, a Frente de Libertação Nacional e o exército francês. Enquanto que o exército usava técnicas de tortura e eliminava o maior número possível de rebeldes, a FLN desenvolvia técnicas não-convencionais de combate, baseadas na guerrilha e no terrorismo.",
+      "poster_path": "/egAZJTyIBDWeI9xlmx4sZwvZ2I.jpg",
+      "backdrop_path": "/ze7GsNSv418o7pzqc9fb00LWWDk.jpg",
+      "cast": [
+        {
+          "id": 140996,
+          "name": "Brahim Hadjadj",
+          "character": "Ali La Pointe",
+          "profile_path": "/84w4StAMYafVsw2Ci2sE70fyPpy.jpg"
+        },
+        {
+          "id": 39953,
+          "name": "Jean Martin",
+          "character": "Colonel Philippe Mathieu",
+          "profile_path": "/f7J7ItHt6AHz8z2PQuWpdH0lCHz.jpg"
+        },
+        {
+          "id": 557864,
+          "name": "Saadi Yacef",
+          "character": "El-Hadi Jaffar",
+          "profile_path": "/hUjX6OaPx3xn0eTrbQjLSb1M79z.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.justwatch.com/br",
+        "flatrate": [],
+        "free": [],
+        "rent": [],
+        "buy": []
+      }
+    },
+    {
       "id": 726684,
       "imdb_id": "tt12816634",
       "title": "Miraculous World: Xangai, a Lenda de Ladydragon",
@@ -27839,7 +27890,7 @@
       "year": 2025,
       "runtime": 125,
       "vote_average": 7.9,
-      "vote_count": 3340,
+      "vote_count": 3342,
       "origin_country": [
         "US"
       ],
@@ -27906,6 +27957,55 @@
             "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
           }
         ]
+      }
+    },
+    {
+      "id": 891621,
+      "imdb_id": "tt15799564",
+      "title": "Cavalo Selvagem Nove",
+      "original_title": "Wild Horse Nine",
+      "release_date": "2026-10-30",
+      "year": 2026,
+      "runtime": 120,
+      "vote_average": 7.9,
+      "vote_count": 443,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Comédia",
+        "Crime",
+        "Thriller"
+      ],
+      "overview": "Pouco antes do golpe de Estado no Chile em 1973, dois agentes da CIA são enviados de Santiago para a Ilha de Páscoa em uma missão de teste de confiança. Entre as famosas estátuas que são o marco da ilha, conhecidas como muais, eles enfrentam passados sombrios e conspirações, enquanto o envolvimento de um dos agentes com estudantes rebeldes ameaça arruinar a viagem.",
+      "poster_path": "/xqxE6qkEKuBeXInpfLtp6WYZlZA.jpg",
+      "backdrop_path": "/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
+      "cast": [
+        {
+          "id": 6807,
+          "name": "Sam Rockwell",
+          "character": "Lee",
+          "profile_path": "/afYhNpLwpa65Yy0Q0g00FNFhzx5.jpg"
+        },
+        {
+          "id": 6949,
+          "name": "John Malkovich",
+          "character": "Chris",
+          "profile_path": "/7GoOdGNc4ra1L0F5nJTkmIB37iu.jpg"
+        },
+        {
+          "id": 884,
+          "name": "Steve Buscemi",
+          "character": "MJ",
+          "profile_path": "/n0pZumkrcZrAPMoPq684RhYnjPV.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.justwatch.com/br",
+        "flatrate": [],
+        "free": [],
+        "rent": [],
+        "buy": []
       }
     },
     {
@@ -28034,82 +28134,6 @@
       }
     },
     {
-      "id": 1263337,
-      "imdb_id": "tt7526136",
-      "title": "Coração Selvagem",
-      "original_title": "Heart of the Beast",
-      "release_date": "2026-09-23",
-      "year": 2026,
-      "runtime": 104,
-      "vote_average": 7.9,
-      "vote_count": 1605,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Aventura",
-        "Thriller"
-      ],
-      "overview": "Um ex-soldado ferido e seu cão de guerra aposentado lutam para sobreviver na região do Alasca e encontrar o caminho de volta para casa após um acidente aéreo na mata.",
-      "poster_path": "/n4PJa4xVo4SjIsBvTA0yGMKjTBh.jpg",
-      "backdrop_path": "/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
-      "cast": [
-        {
-          "id": 287,
-          "name": "Brad Pitt",
-          "character": "James Belmont",
-          "profile_path": "/ajNaPmXVVMJFg9GWmu6MJzTaXdV.jpg"
-        },
-        {
-          "id": 18999,
-          "name": "J.K. Simmons",
-          "character": "Watkins",
-          "profile_path": "/ScmKoJ9eiSUOthAt1PDNLi8Fkw.jpg"
-        },
-        {
-          "id": 2307481,
-          "name": "Anna Lambe",
-          "character": "Amber",
-          "profile_path": "/cKm5ZnAOVc6nD8KAgSDMJdZclYH.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/1263337-heart-of-the-beast/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 484,
-            "provider_name": "Claro tv+",
-            "logo_path": "/olzQMHt2SX7iNy8WDMR299hVFcL.png"
-          }
-        ],
-        "free": [],
-        "rent": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
-          }
-        ],
-        "buy": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
-          }
-        ]
-      }
-    },
-    {
       "id": 1000837,
       "imdb_id": "tt14961016",
       "title": "Ainda Estou Aqui",
@@ -28169,55 +28193,6 @@
       }
     },
     {
-      "id": 891621,
-      "imdb_id": "tt15799564",
-      "title": "Cavalo Selvagem Nove",
-      "original_title": "Wild Horse Nine",
-      "release_date": "2026-10-30",
-      "year": 2026,
-      "runtime": 120,
-      "vote_average": 7.9,
-      "vote_count": 443,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Comédia",
-        "Crime",
-        "Thriller"
-      ],
-      "overview": "Pouco antes do golpe de Estado no Chile em 1973, dois agentes da CIA são enviados de Santiago para a Ilha de Páscoa em uma missão de teste de confiança. Entre as famosas estátuas que são o marco da ilha, conhecidas como muais, eles enfrentam passados sombrios e conspirações, enquanto o envolvimento de um dos agentes com estudantes rebeldes ameaça arruinar a viagem.",
-      "poster_path": "/xqxE6qkEKuBeXInpfLtp6WYZlZA.jpg",
-      "backdrop_path": "/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
-      "cast": [
-        {
-          "id": 6807,
-          "name": "Sam Rockwell",
-          "character": "Lee",
-          "profile_path": "/afYhNpLwpa65Yy0Q0g00FNFhzx5.jpg"
-        },
-        {
-          "id": 6949,
-          "name": "John Malkovich",
-          "character": "Chris",
-          "profile_path": "/7GoOdGNc4ra1L0F5nJTkmIB37iu.jpg"
-        },
-        {
-          "id": 884,
-          "name": "Steve Buscemi",
-          "character": "MJ",
-          "profile_path": "/n0pZumkrcZrAPMoPq684RhYnjPV.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.justwatch.com/br",
-        "flatrate": [],
-        "free": [],
-        "rent": [],
-        "buy": []
-      }
-    },
-    {
       "id": 118340,
       "imdb_id": "tt2015381",
       "title": "Guardiões da Galáxia",
@@ -28267,55 +28242,6 @@
             "logo_path": "/5eZ872CghnHFLB1j8grszbrx0dx.png"
           }
         ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      }
-    },
-    {
-      "id": 18438,
-      "imdb_id": "tt1499666",
-      "title": "Náufrago da Lua",
-      "original_title": "김씨 표류기",
-      "release_date": "2009-05-14",
-      "year": 2009,
-      "runtime": 119,
-      "vote_average": 7.9,
-      "vote_count": 779,
-      "origin_country": [
-        "KR"
-      ],
-      "genres": [
-        "Drama",
-        "Comédia",
-        "Romance"
-      ],
-      "overview": "Kim está desempregado, endividado e foi abandonado por sua namorada. Ele decide acabar com tudo pulando no rio Han, entretanto acaba acordando em uma pequena ilha no meio do rio. Ele desiste do suicídio e começa uma nova vida como um náufrago. Suas travessuras chamam a atenção de uma jovem cujo apartamento tem vista para o rio, essa descoberta muda suas vidas.",
-      "poster_path": "/jRrdzFcJUTz9yb6A5quSQrvhJDB.jpg",
-      "backdrop_path": "/t9T6jKk2TqDqzpWTCMSeMNjYcX7.jpg",
-      "cast": [
-        {
-          "id": 83682,
-          "name": "정재영",
-          "character": "Mr. Kim",
-          "profile_path": "/xeiFPl5GOHemLGGMpvzeiK0Nlpm.jpg"
-        },
-        {
-          "id": 108535,
-          "name": "정려원",
-          "character": "Kim Jung-yeon",
-          "profile_path": "/lwpxoITReDuadSr5beFZ3xmxuIQ.jpg"
-        },
-        {
-          "id": 1410299,
-          "name": "박영서",
-          "character": "Delivery Man",
-          "profile_path": "/yBRpXWDK32hPVNX7fvO4zNB2b5n.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.justwatch.com/br",
-        "flatrate": [],
         "free": [],
         "rent": [],
         "buy": []
@@ -28527,55 +28453,125 @@
       }
     },
     {
-      "id": 242828,
-      "imdb_id": "tt3398268",
-      "title": "As Memórias de Marnie",
-      "original_title": "思い出のマーニー",
-      "release_date": "2014-07-19",
-      "year": 2014,
+      "id": 1263337,
+      "imdb_id": "tt7526136",
+      "title": "Coração Selvagem",
+      "original_title": "Heart of the Beast",
+      "release_date": "2026-09-23",
+      "year": 2026,
       "runtime": 104,
       "vote_average": 7.9,
-      "vote_count": 2077,
+      "vote_count": 1608,
       "origin_country": [
-        "JP"
+        "US"
       ],
       "genres": [
-        "Animação",
-        "Drama",
-        "Família"
+        "Aventura",
+        "Thriller"
       ],
-      "overview": "Anna é uma menina de 12 anos, filha de pais adotivos, sempre muito solitária e não exatamente feliz. Um belo dia, em um castelo numa ilha isolada, ela conhece Marnie. A menina loira de vestido branco se torna a grande e única amiga de Anna, mas ela descobrirá que Marnie não é exatamente quem parece ser.",
-      "poster_path": "/q8dKK0OdBR91gEJWRdo9osvxvM6.jpg",
-      "backdrop_path": "/rVDOeOccg0K9tXuw6b9uOG6q4mf.jpg",
+      "overview": "Um ex-soldado ferido e seu cão de guerra aposentado lutam para sobreviver na região do Alasca e encontrar o caminho de volta para casa após um acidente aéreo na mata.",
+      "poster_path": "/n4PJa4xVo4SjIsBvTA0yGMKjTBh.jpg",
+      "backdrop_path": "/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
       "cast": [
         {
-          "id": 1168935,
-          "name": "高月彩良",
-          "character": "Anna Sasaki (voice)",
-          "profile_path": "/34QY7FS9cAizUOezKDiwSWGX0d4.jpg"
+          "id": 287,
+          "name": "Brad Pitt",
+          "character": "James Belmont",
+          "profile_path": "/ajNaPmXVVMJFg9GWmu6MJzTaXdV.jpg"
         },
         {
-          "id": 1039305,
-          "name": "Kasumi Arimura",
-          "character": "Marnie (voice)",
-          "profile_path": "/wgRmACLMYhZWmMOaGUmUUMYPDTG.jpg"
+          "id": 18999,
+          "name": "J.K. Simmons",
+          "character": "Watkins",
+          "profile_path": "/ScmKoJ9eiSUOthAt1PDNLi8Fkw.jpg"
         },
         {
-          "id": 27776,
-          "name": "松嶋菜々子",
-          "character": "Yoriko Sasaki (voice)",
-          "profile_path": "/s8fAUcWvIBsax1chMjvNBFHV7qG.jpg"
+          "id": 2307481,
+          "name": "Anna Lambe",
+          "character": "Amber",
+          "profile_path": "/cKm5ZnAOVc6nD8KAgSDMJdZclYH.jpg"
         }
       ],
       "watch_br": {
-        "link": "https://www.themoviedb.org/movie/242828-si-i-chu-nomani/watch?locale=BR",
+        "link": "https://www.themoviedb.org/movie/1263337-heart-of-the-beast/watch?locale=BR",
         "flatrate": [
           {
-            "provider_id": 8,
-            "provider_name": "Netflix",
-            "logo_path": "/rK1KljqmbvO9HQa1PBFLILWah72.png"
+            "provider_id": 484,
+            "provider_name": "Claro tv+",
+            "logo_path": "/olzQMHt2SX7iNy8WDMR299hVFcL.png"
           }
         ],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 18438,
+      "imdb_id": "tt1499666",
+      "title": "Náufrago da Lua",
+      "original_title": "김씨 표류기",
+      "release_date": "2009-05-14",
+      "year": 2009,
+      "runtime": 119,
+      "vote_average": 7.9,
+      "vote_count": 779,
+      "origin_country": [
+        "KR"
+      ],
+      "genres": [
+        "Drama",
+        "Comédia",
+        "Romance"
+      ],
+      "overview": "Kim está desempregado, endividado e foi abandonado por sua namorada. Ele decide acabar com tudo pulando no rio Han, entretanto acaba acordando em uma pequena ilha no meio do rio. Ele desiste do suicídio e começa uma nova vida como um náufrago. Suas travessuras chamam a atenção de uma jovem cujo apartamento tem vista para o rio, essa descoberta muda suas vidas.",
+      "poster_path": "/jRrdzFcJUTz9yb6A5quSQrvhJDB.jpg",
+      "backdrop_path": "/t9T6jKk2TqDqzpWTCMSeMNjYcX7.jpg",
+      "cast": [
+        {
+          "id": 83682,
+          "name": "정재영",
+          "character": "Mr. Kim",
+          "profile_path": "/xeiFPl5GOHemLGGMpvzeiK0Nlpm.jpg"
+        },
+        {
+          "id": 108535,
+          "name": "정려원",
+          "character": "Kim Jung-yeon",
+          "profile_path": "/lwpxoITReDuadSr5beFZ3xmxuIQ.jpg"
+        },
+        {
+          "id": 1410299,
+          "name": "박영서",
+          "character": "Delivery Man",
+          "profile_path": "/yBRpXWDK32hPVNX7fvO4zNB2b5n.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.justwatch.com/br",
+        "flatrate": [],
         "free": [],
         "rent": [],
         "buy": []
@@ -28857,6 +28853,55 @@
       }
     },
     {
+      "id": 28971,
+      "imdb_id": "tt0044837",
+      "title": "Luzes da Ribalta",
+      "original_title": "Limelight",
+      "release_date": "1952-10-16",
+      "year": 1952,
+      "runtime": 137,
+      "vote_average": 7.9,
+      "vote_count": 634,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Romance",
+        "Drama",
+        "Comédia"
+      ],
+      "overview": "Deprimida com a sua carreira de dançarina, Terry tenta se suicidar, mas é salva por Calvero, um homem pobre que era um famoso palhaço. Calvero ajuda Terry e, no processo, também recupera sua autoestima. Quando Terry propõe casamento, Calvero acha que a diferença de idade é grande demais e vai embora para se tornar um palhaço de rua. Terry então começa um relacionamento com um compositor jovem e promissor.",
+      "poster_path": "/xDwPUEyvrf6BJe8xgPxCP5jmHty.jpg",
+      "backdrop_path": "/q5vgDhmDS4EoYWrk9f9nqYZGDOw.jpg",
+      "cast": [
+        {
+          "id": 13848,
+          "name": "Charlie Chaplin",
+          "character": "Calvero",
+          "profile_path": "/lRI9Ky1SMOehn04OqhYJ5hQfgIK.jpg"
+        },
+        {
+          "id": 29545,
+          "name": "Claire Bloom",
+          "character": "Thereza 'Terry' Ambrose",
+          "profile_path": "/c6XvOci7glAR4RRWVRvRB5iMsnO.jpg"
+        },
+        {
+          "id": 3363,
+          "name": "Nigel Bruce",
+          "character": "Postant",
+          "profile_path": "/bJPnCDgMQmEx6Ti1NFtz6Uhaupf.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/28971-limelight/watch?locale=BR",
+        "flatrate": [],
+        "free": [],
+        "rent": [],
+        "buy": []
+      }
+    },
+    {
       "id": 11010,
       "imdb_id": "tt0110877",
       "title": "O Carteiro e o Poeta",
@@ -28958,6 +29003,61 @@
             "provider_id": 337,
             "provider_name": "Disney+",
             "logo_path": "/5eZ872CghnHFLB1j8grszbrx0dx.png"
+          }
+        ],
+        "free": [],
+        "rent": [],
+        "buy": []
+      }
+    },
+    {
+      "id": 242828,
+      "imdb_id": "tt3398268",
+      "title": "As Memórias de Marnie",
+      "original_title": "思い出のマーニー",
+      "release_date": "2014-07-19",
+      "year": 2014,
+      "runtime": 104,
+      "vote_average": 7.9,
+      "vote_count": 2077,
+      "origin_country": [
+        "JP"
+      ],
+      "genres": [
+        "Animação",
+        "Drama",
+        "Família"
+      ],
+      "overview": "Anna é uma menina de 12 anos, filha de pais adotivos, sempre muito solitária e não exatamente feliz. Um belo dia, em um castelo numa ilha isolada, ela conhece Marnie. A menina loira de vestido branco se torna a grande e única amiga de Anna, mas ela descobrirá que Marnie não é exatamente quem parece ser.",
+      "poster_path": "/q8dKK0OdBR91gEJWRdo9osvxvM6.jpg",
+      "backdrop_path": "/rVDOeOccg0K9tXuw6b9uOG6q4mf.jpg",
+      "cast": [
+        {
+          "id": 1168935,
+          "name": "高月彩良",
+          "character": "Anna Sasaki (voice)",
+          "profile_path": "/34QY7FS9cAizUOezKDiwSWGX0d4.jpg"
+        },
+        {
+          "id": 1039305,
+          "name": "Kasumi Arimura",
+          "character": "Marnie (voice)",
+          "profile_path": "/wgRmACLMYhZWmMOaGUmUUMYPDTG.jpg"
+        },
+        {
+          "id": 27776,
+          "name": "松嶋菜々子",
+          "character": "Yoriko Sasaki (voice)",
+          "profile_path": "/s8fAUcWvIBsax1chMjvNBFHV7qG.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/242828-si-i-chu-nomani/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 8,
+            "provider_name": "Netflix",
+            "logo_path": "/rK1KljqmbvO9HQa1PBFLILWah72.png"
           }
         ],
         "free": [],
@@ -31334,6 +31434,217 @@
         "free": [],
         "rent": [],
         "buy": []
+      }
+    },
+    {
+      "id": 7984,
+      "imdb_id": "tt0107207",
+      "title": "Em Nome do Pai",
+      "original_title": "In the Name of the Father",
+      "release_date": "1993-12-27",
+      "year": 1993,
+      "runtime": 132,
+      "vote_average": 7.9,
+      "vote_count": 2126,
+      "origin_country": [
+        "IE"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "overview": "Em 1974, um atentado a bomba do IRA mata cinco pessoas em um pub de Guilford, próximo de Londres. O jovem rebelde irlandês Gerry Conlon e três amigos são acusados pelo crime, presos e condenados. Giuseppe Conlon, pai de Gerry, tenta ajudar o filho e também é condenado, mas pede ajuda à advogada Gareth Peirce, que passa a investigar as irregularidades do caso.",
+      "poster_path": "/g3WR2hCZ4vl5m4HW18gpoJF0CxE.jpg",
+      "backdrop_path": "/gUIVD0rFWVB8Okk8wU8dQxjOYnZ.jpg",
+      "cast": [
+        {
+          "id": 11856,
+          "name": "Daniel Day-Lewis",
+          "character": "Gerry Conlon",
+          "profile_path": "/3kNA9VcmymoEwT0btQ4bvMYxzcP.jpg"
+        },
+        {
+          "id": 4935,
+          "name": "Pete Postlethwaite",
+          "character": "Giuseppe Conlon",
+          "profile_path": "/2gpa75Ci4y2OKmOc8WXnaeGgyKF.jpg"
+        },
+        {
+          "id": 7056,
+          "name": "Emma Thompson",
+          "character": "Gareth Peirce",
+          "profile_path": "/zQ0hWHh3tzaOOziPbABQI8s9WCu.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/7984-in-the-name-of-the-father/watch?locale=BR",
+        "flatrate": [],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 167,
+            "provider_name": "Claro video",
+            "logo_path": "/zTJg0WVErBkcJv4S9FkQRUyXjnq.png"
+          },
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 110,
+      "imdb_id": "tt0111495",
+      "title": "A Fraternidade é Vermelha",
+      "original_title": "Trois couleurs : Rouge",
+      "release_date": "1994-05-18",
+      "year": 1994,
+      "runtime": 99,
+      "vote_average": 7.9,
+      "vote_count": 1662,
+      "origin_country": [
+        "FR"
+      ],
+      "genres": [
+        "Drama",
+        "Mistério",
+        "Romance"
+      ],
+      "overview": "A modelo Valentine atropela um cachorro e sem saber o que fazer leva o animal para a casa do dono seguindo o endereço na coleira. O dono do animal é Joseph, um velho juiz que passa seus dias escutando as conversas telefônicas dos vizinhos. A princípio a moça sente repulsa do senhor, mas aos poucos começa a entendê-lo e uma amizade que vai fazer Valentine refletir sobre sua própria vida se inicia.",
+      "poster_path": "/qG66JY51RN6JX4c6C7PdfSJ9NJb.jpg",
+      "backdrop_path": "/xkk7cqXFzY4aCCG5AYWZCFQFbIX.jpg",
+      "cast": [
+        {
+          "id": 1350,
+          "name": "Irène Jacob",
+          "character": "Valentine",
+          "profile_path": "/yDpLjFtglSDlq3pvITr7O5AQfvg.jpg"
+        },
+        {
+          "id": 1352,
+          "name": "Jean-Louis Trintignant",
+          "character": "The Judge",
+          "profile_path": "/wn6owr4wvkeaEvlsPtwXSldFGEW.jpg"
+        },
+        {
+          "id": 1354,
+          "name": "Frédérique Feder",
+          "character": "Karin",
+          "profile_path": "/vHCAJPYuFb2JJeX18yVo8hJmQeY.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/110-trois-couleurs-rouge/watch?locale=BR",
+        "flatrate": [],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 426618,
+      "imdb_id": "tt1235187",
+      "title": "Amor em Tempos de Ódio",
+      "original_title": "Where Hands Touch",
+      "release_date": "2018-09-14",
+      "year": 2018,
+      "runtime": 122,
+      "vote_average": 7.9,
+      "vote_count": 545,
+      "origin_country": [
+        "GB"
+      ],
+      "genres": [
+        "Guerra",
+        "Drama",
+        "Romance"
+      ],
+      "overview": "Leyna (Amandla Stenberg) é uma adolescente filha de uma mãe branca alemã e um pai negro. Morando na Alemanha em 1944, ela vive em constante medo por conta da cor de sua pele. Quando ela conhece Lutz (George MacKay), o filho de um oficial da SS e membro da Juventude Hitlerista, os dois acabam se apaixonando, colocando suas vidas em risco.",
+      "poster_path": "/7ZGqze3H7kNIIKZxWYf60Eng5jX.jpg",
+      "backdrop_path": "/2reDfi3bl3givTawULOVvjEF1rR.jpg",
+      "cast": [
+        {
+          "id": 561869,
+          "name": "Amandla Stenberg",
+          "character": "Leyna",
+          "profile_path": "/r6aPdJnGV2ZZkg6G55WOCicR39f.jpg"
+        },
+        {
+          "id": 146750,
+          "name": "George MacKay",
+          "character": "Lutz",
+          "profile_path": "/wnDAg1CyCbBCklQAZ9I1dj5X6QY.jpg"
+        },
+        {
+          "id": 37260,
+          "name": "Abbie Cornish",
+          "character": "Kerstin",
+          "profile_path": "/AgIA8uPnwySIbqaPjr5jEXwZbS.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/426618-where-hands-touch/watch?locale=BR",
+        "flatrate": [],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 167,
+            "provider_name": "Claro video",
+            "logo_path": "/zTJg0WVErBkcJv4S9FkQRUyXjnq.png"
+          },
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png"
+          }
+        ]
       }
     }
   ]

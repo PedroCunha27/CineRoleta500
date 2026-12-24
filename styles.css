@@ -842,6 +842,35 @@ a {
   min-width: 0;
 }
 
+.movie-rank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -6px;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--tmdb-green), var(--tmdb-cyan));
+  color: var(--tmdb-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .movie-title {
   margin: 0;
   font-size: clamp(1.6rem, 3.2vw, 2.3rem);
@@ -867,6 +896,26 @@ a {
 
 .movie-original {
   font-style: italic;
+}
+
+.movie-director-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: -6px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.director-label {
+  font-weight: 600;
+  color: var(--tmdb-green);
+}
+
+.director-name {
+  color: var(--text-main);
+  font-weight: 700;
 }
 
 .country-chips {
@@ -976,7 +1025,7 @@ a {
   max-width: 72ch;
 }
 
-/* Cast (3 main actors — compact circular photos) */
+/* Cast (4 main actors — compact circular photos) */
 .block-label {
   margin: 0 0 8px;
   font-size: 0.8rem;
@@ -987,8 +1036,8 @@ a {
 }
 
 .cast-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 12px 18px;
 }
 
@@ -997,7 +1046,6 @@ a {
   align-items: center;
   gap: 10px;
   min-width: 0;
-  max-width: 220px;
 }
 
 .cast-avatar {
@@ -1368,6 +1416,20 @@ a {
   line-height: 1.25;
 }
 
+.rank-pill-sm {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(1, 180, 228, 0.16);
+  border: 1px solid rgba(1, 180, 228, 0.36);
+  color: var(--tmdb-cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
 .list-item-meta {
   font-size: 0.84rem;
   color: var(--text-muted);
@@ -1722,6 +1784,10 @@ a {
 @media (min-width: 600px) {
   .filters-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cast-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .multi-panel {

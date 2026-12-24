@@ -24,7 +24,7 @@
     LB: 'Líbano', ZA: 'África do Sul', CZ: 'República Tcheca', HU: 'Hungria'
   };
 
-  const DEMO_CATALOG = {"schemaVersion": 1, "isDemo": true, "source": "demo_seed", "updatedAt": "2026-12-24T17:00:00Z", "note": "Catálogo inicial de demonstração (12 filmes reais verificados). Os streamings abaixo servem como exemplo da limpeza não-destrutiva. Execute o GitHub Action ou admin.html com sua chave TMDB para gerar o arquivo completo com os 500 filmes e disponibilidade real atualizada.", "totalMovies": 12, "movies": [{"id": 278, "imdb_id": "tt0111161", "title": "Um Sonho de Liberdade", "original_title": "The Shawshank Redemption", "release_date": "1994-09-23", "year": 1994, "runtime": 142, "vote_average": 8.7, "vote_count": 31870, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "Em 1946, o banqueiro Andy Dufresne é condenado injustamente pela morte da esposa e do amante dela. Na prisão de Shawshank, constrói uma amizade duradoura com Red e mantém viva a esperança de reconquistar a liberdade.", "poster_path": null, "backdrop_path": null, "accent": "#2d5a7b", "cast": [{"id": 504, "name": "Tim Robbins", "character": "Andy Dufresne", "profile_path": null}, {"id": 192, "name": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding", "profile_path": null}, {"id": 4029, "name": "Bob Gunton", "character": "Warden Norton", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}, {"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 238, "imdb_id": "tt0068646", "title": "O Poderoso Chefão", "original_title": "The Godfather", "release_date": "1972-03-14", "year": 1972, "runtime": 175, "vote_average": 8.7, "vote_count": 20500, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "O patriarca de uma dinastia mafiosa em Nova York transfere o controle de seu império clandestino para o filho relutante em meio a rivalidades sangrentas.", "poster_path": null, "backdrop_path": null, "accent": "#5a3228", "cast": [{"id": 3084, "name": "Marlon Brando", "character": "Vito Corleone", "profile_path": null}, {"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 3085, "name": "James Caan", "character": "Sonny Corleone", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix Standard with Ads", "logo_path": null}, {"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video with Ads", "logo_path": null}, {"provider_id": 582, "provider_name": "Paramount+ Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 240, "imdb_id": "tt0071562", "title": "O Poderoso Chefão: Parte II", "original_title": "The Godfather Part II", "release_date": "1974-12-20", "year": 1974, "runtime": 202, "vote_average": 8.6, "vote_count": 12400, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "A ascensão de Michael Corleone no comando dos negócios da família é contada em paralelo à juventude de Vito Corleone na Sicília e sua chegada aos Estados Unidos.", "poster_path": null, "backdrop_path": null, "accent": "#4d3a2c", "cast": [{"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 380, "name": "Robert De Niro", "character": "Vito Corleone", "profile_path": null}, {"id": 3087, "name": "Robert Duvall", "character": "Tom Hagen", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 424, "imdb_id": "tt0108052", "title": "A Lista de Schindler", "original_title": "Schindler's List", "release_date": "1993-12-15", "year": 1993, "runtime": 195, "vote_average": 8.6, "vote_count": 15800, "origin_country": ["US"], "genres": ["Drama", "História", "Guerra"], "overview": "Na Polônia ocupada durante a Segunda Guerra Mundial, o industrial Oskar Schindler passa a proteger seus trabalhadores judeus da perseguição nazista.", "poster_path": null, "backdrop_path": null, "accent": "#3a3f47", "cast": [{"id": 3896, "name": "Liam Neeson", "character": "Oskar Schindler", "profile_path": null}, {"id": 2282, "name": "Ben Kingsley", "character": "Itzhak Stern", "profile_path": null}, {"id": 5469, "name": "Ralph Fiennes", "character": "Amon Göth", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 389, "imdb_id": "tt0050083", "title": "12 Homens e uma Sentença", "original_title": "12 Angry Men", "release_date": "1957-04-10", "year": 1957, "runtime": 96, "vote_average": 8.5, "vote_count": 8600, "origin_country": ["US"], "genres": ["Drama"], "overview": "Durante a deliberação de um julgamento por homicídio, um único jurado tenta convencer os outros onze a revisarem as provas antes de condenar o réu.", "poster_path": null, "backdrop_path": null, "accent": "#46515e", "cast": [{"id": 4958, "name": "Henry Fonda", "character": "Jurado nº 8", "profile_path": null}, {"id": 4961, "name": "Lee J. Cobb", "character": "Jurado nº 3", "profile_path": null}, {"id": 4959, "name": "Martin Balsam", "character": "Jurado nº 1", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [], "buy": []}}, {"id": 129, "imdb_id": "tt0245429", "title": "A Viagem de Chihiro", "original_title": "千と千尋の神隠し", "release_date": "2001-07-20", "year": 2001, "runtime": 125, "vote_average": 8.5, "vote_count": 16500, "origin_country": ["JP"], "genres": ["Animação", "Família", "Fantasia"], "overview": "A jovem Chihiro entra em um mundo habitado por espíritos e deuses. Depois que seus pais são transformados em porcos, ela precisa encontrar coragem e trabalho para libertá-los.", "poster_path": null, "backdrop_path": null, "accent": "#1e6e78", "cast": [{"id": 19587, "name": "Rumi Hiiragi", "character": "Chihiro Ogino (voz)", "profile_path": null}, {"id": 19588, "name": "Miyu Irino", "character": "Haku (voz)", "profile_path": null}, {"id": 19589, "name": "Mari Natsuki", "character": "Yubaba (voz)", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 175, "provider_name": "Netflix Kids", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 155, "imdb_id": "tt0468569", "title": "Batman: O Cavaleiro das Trevas", "original_title": "The Dark Knight", "release_date": "2008-07-16", "year": 2008, "runtime": 152, "vote_average": 8.5, "vote_count": 32800, "origin_country": ["US", "GB"], "genres": ["Drama", "Ação", "Crime", "Thriller"], "overview": "Com a ajuda de Jim Gordon e Harvey Dent, Batman enfrenta o caos espalhado por Gotham pelo imprevisível Coringa.", "poster_path": null, "backdrop_path": null, "accent": "#1b334b", "cast": [{"id": 3894, "name": "Christian Bale", "character": "Bruce Wayne / Batman", "profile_path": null}, {"id": 1810, "name": "Heath Ledger", "character": "Coringa", "profile_path": null}, {"id": 6383, "name": "Aaron Eckhart", "character": "Harvey Dent", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 496243, "imdb_id": "tt6751668", "title": "Parasita", "original_title": "기생충", "release_date": "2019-05-30", "year": 2019, "runtime": 132, "vote_average": 8.5, "vote_count": 18200, "origin_country": ["KR"], "genres": ["Comédia", "Thriller", "Drama"], "overview": "Desempregada, a família Ki-taek se infiltra aos poucos na rotina da rica família Park até que um incidente inesperado coloca os dois mundos em rota de colisão.", "poster_path": null, "backdrop_path": null, "accent": "#2d5241", "cast": [{"id": 20738, "name": "Song Kang-ho", "character": "Kim Ki-taek", "profile_path": null}, {"id": 115290, "name": "Lee Sun-kyun", "character": "Park Dong-ik", "profile_path": null}, {"id": 556435, "name": "Cho Yeo-jeong", "character": "Choi Yeon-gyo", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "MUBI Amazon Channel", "logo_path": null}, {"provider_id": 11, "provider_name": "MUBI", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": []}}, {"id": 598, "imdb_id": "tt0317248", "title": "Cidade de Deus", "original_title": "Cidade de Deus", "release_date": "2002-08-30", "year": 2002, "runtime": 130, "vote_average": 8.4, "vote_count": 7300, "origin_country": ["BR"], "genres": ["Drama", "Crime"], "overview": "Do final dos anos 1960 ao início dos anos 1980, Buscapé cresce na Cidade de Deus e observa a escalada do crime organizado no Rio de Janeiro enquanto sonha em se tornar fotógrafo.", "poster_path": null, "backdrop_path": null, "accent": "#7c5321", "cast": [{"id": 8588, "name": "Alexandre Rodrigues", "character": "Buscapé", "profile_path": null}, {"id": 8589, "name": "Leandro Firmino", "character": "Zé Pequeno", "profile_path": null}, {"id": 8590, "name": "Phellipe Haagensen", "character": "Bené", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 497, "imdb_id": "tt0120689", "title": "À Espera de um Milagre", "original_title": "The Green Mile", "release_date": "1999-12-10", "year": 1999, "runtime": 189, "vote_average": 8.5, "vote_count": 17400, "origin_country": ["US"], "genres": ["Fantasia", "Drama", "Crime"], "overview": "Nos anos 1930, o chefe dos guardas de um corredor da morte descobre que um dos prisioneiros condenados possui um dom extraordinário e misterioso.", "poster_path": null, "backdrop_path": null, "accent": "#2d4c3b", "cast": [{"id": 31, "name": "Tom Hanks", "character": "Paul Edgecomb", "profile_path": null}, {"id": 61981, "name": "Michael Clarke Duncan", "character": "John Coffey", "profile_path": null}, {"id": 4038, "name": "David Morse", "character": "Brutus 'Brutal' Howell", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 337, "provider_name": "Disney Plus", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 122, "imdb_id": "tt0167260", "title": "O Senhor dos Anéis: O Retorno do Rei", "original_title": "The Lord of the Rings: The Return of the King", "release_date": "2003-12-17", "year": 2003, "runtime": 201, "vote_average": 8.5, "vote_count": 24100, "origin_country": ["NZ", "US"], "genres": ["Aventura", "Fantasia", "Ação"], "overview": "Enquanto Frodo e Sam se aproximam da Montanha da Perdição para destruir o Um Anel, Aragorn reúne as forças da Terra-média na batalha decisiva em Gondor.", "poster_path": null, "backdrop_path": null, "accent": "#5f4926", "cast": [{"id": 109, "name": "Elijah Wood", "character": "Frodo Bolseiro", "profile_path": null}, {"id": 1327, "name": "Ian McKellen", "character": "Gandalf", "profile_path": null}, {"id": 110, "name": "Viggo Mortensen", "character": "Aragorn", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "HBO Max", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": []}}, {"id": 680, "imdb_id": "tt0110912", "title": "Pulp Fiction: Tempo de Violência", "original_title": "Pulp Fiction", "release_date": "1994-09-10", "year": 1994, "runtime": 154, "vote_average": 8.5, "vote_count": 27800, "origin_country": ["US"], "genres": ["Thriller", "Crime"], "overview": "As vidas de dois matadores, um boxeador, a esposa de um mafioso e dois assaltantes se entrelaçam em histórias marcadas por humor ácido e reviravoltas.", "poster_path": null, "backdrop_path": null, "accent": "#762a34", "cast": [{"id": 8891, "name": "John Travolta", "character": "Vincent Vega", "profile_path": null}, {"id": 2231, "name": "Samuel L. Jackson", "character": "Jules Winnfield", "profile_path": null}, {"id": 139, "name": "Uma Thurman", "character": "Mia Wallace", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 350, "provider_name": "Apple TV Plus", "logo_path": null}], "free": [{"provider_id": 1999, "provider_name": "Mercado Play", "logo_path": null}], "rent": [], "buy": []}}]};
+  const DEMO_CATALOG = {"schemaVersion": 1, "isDemo": true, "source": "demo_seed", "updatedAt": "2026-12-24T17:00:00Z", "note": "Catálogo inicial de demonstração (12 filmes reais verificados). Os streamings abaixo servem como exemplo da limpeza não-destrutiva. Execute o GitHub Action ou admin.html com sua chave TMDB para gerar o arquivo completo com os 500 filmes e disponibilidade real atualizada.", "totalMovies": 12, "movies": [{"id": 278, "rank": 1, "director": "Frank Darabont", "imdb_id": "tt0111161", "title": "Um Sonho de Liberdade", "original_title": "The Shawshank Redemption", "release_date": "1994-09-23", "year": 1994, "runtime": 142, "vote_average": 8.7, "vote_count": 31870, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "Em 1946, o banqueiro Andy Dufresne é condenado injustamente pela morte da esposa e do amante dela. Na prisão de Shawshank, constrói uma amizade duradoura com Red e mantém viva a esperança de reconquistar a liberdade.", "poster_path": null, "backdrop_path": null, "accent": "#2d5a7b", "cast": [{"id": 504, "name": "Tim Robbins", "character": "Andy Dufresne", "profile_path": null}, {"id": 192, "name": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding", "profile_path": null}, {"id": 4029, "name": "Bob Gunton", "character": "Warden Norton", "profile_path": null}, {"id": null, "name": "William Sadler", "character": "Heywood", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}, {"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 238, "rank": 2, "director": "Francis Ford Coppola", "imdb_id": "tt0068646", "title": "O Poderoso Chefão", "original_title": "The Godfather", "release_date": "1972-03-14", "year": 1972, "runtime": 175, "vote_average": 8.7, "vote_count": 20500, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "O patriarca de uma dinastia mafiosa em Nova York transfere o controle de seu império clandestino para o filho relutante em meio a rivalidades sangrentas.", "poster_path": null, "backdrop_path": null, "accent": "#5a3228", "cast": [{"id": 3084, "name": "Marlon Brando", "character": "Vito Corleone", "profile_path": null}, {"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 3085, "name": "James Caan", "character": "Sonny Corleone", "profile_path": null}, {"id": null, "name": "Richard Castellano", "character": "Peter Clemenza", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix Standard with Ads", "logo_path": null}, {"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video with Ads", "logo_path": null}, {"provider_id": 582, "provider_name": "Paramount+ Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 240, "rank": 3, "director": "Francis Ford Coppola", "imdb_id": "tt0071562", "title": "O Poderoso Chefão: Parte II", "original_title": "The Godfather Part II", "release_date": "1974-12-20", "year": 1974, "runtime": 202, "vote_average": 8.6, "vote_count": 12400, "origin_country": ["US"], "genres": ["Drama", "Crime"], "overview": "A ascensão de Michael Corleone no comando dos negócios da família é contada em paralelo à juventude de Vito Corleone na Sicília e sua chegada aos Estados Unidos.", "poster_path": null, "backdrop_path": null, "accent": "#4d3a2c", "cast": [{"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 380, "name": "Robert De Niro", "character": "Vito Corleone", "profile_path": null}, {"id": 3087, "name": "Robert Duvall", "character": "Tom Hagen", "profile_path": null}, {"id": null, "name": "Diane Keaton", "character": "Kay Adams Corleone", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 424, "rank": 4, "director": "Steven Spielberg", "imdb_id": "tt0108052", "title": "A Lista de Schindler", "original_title": "Schindler's List", "release_date": "1993-12-15", "year": 1993, "runtime": 195, "vote_average": 8.6, "vote_count": 15800, "origin_country": ["US"], "genres": ["Drama", "História", "Guerra"], "overview": "Na Polônia ocupada durante a Segunda Guerra Mundial, o industrial Oskar Schindler passa a proteger seus trabalhadores judeus da perseguição nazista.", "poster_path": null, "backdrop_path": null, "accent": "#3a3f47", "cast": [{"id": 3896, "name": "Liam Neeson", "character": "Oskar Schindler", "profile_path": null}, {"id": 2282, "name": "Ben Kingsley", "character": "Itzhak Stern", "profile_path": null}, {"id": 5469, "name": "Ralph Fiennes", "character": "Amon Göth", "profile_path": null}, {"id": null, "name": "Caroline Goodall", "character": "Emilie Schindler", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 389, "rank": 5, "director": "Sidney Lumet", "imdb_id": "tt0050083", "title": "12 Homens e uma Sentença", "original_title": "12 Angry Men", "release_date": "1957-04-10", "year": 1957, "runtime": 96, "vote_average": 8.5, "vote_count": 8600, "origin_country": ["US"], "genres": ["Drama"], "overview": "Durante a deliberação de um julgamento por homicídio, um único jurado tenta convencer os outros onze a revisarem as provas antes de condenar o réu.", "poster_path": null, "backdrop_path": null, "accent": "#46515e", "cast": [{"id": 4958, "name": "Henry Fonda", "character": "Jurado nº 8", "profile_path": null}, {"id": 4961, "name": "Lee J. Cobb", "character": "Jurado nº 3", "profile_path": null}, {"id": 4959, "name": "Martin Balsam", "character": "Jurado nº 1", "profile_path": null}, {"id": null, "name": "John Fiedler", "character": "Jurado nº 2", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [], "buy": []}}, {"id": 129, "rank": 6, "director": "Hayao Miyazaki", "imdb_id": "tt0245429", "title": "A Viagem de Chihiro", "original_title": "千と千尋の神隠し", "release_date": "2001-07-20", "year": 2001, "runtime": 125, "vote_average": 8.5, "vote_count": 16500, "origin_country": ["JP"], "genres": ["Animação", "Família", "Fantasia"], "overview": "A jovem Chihiro entra em um mundo habitado por espíritos e deuses. Depois que seus pais são transformados em porcos, ela precisa encontrar coragem e trabalho para libertá-los.", "poster_path": null, "backdrop_path": null, "accent": "#1e6e78", "cast": [{"id": 19587, "name": "Rumi Hiiragi", "character": "Chihiro Ogino (voz)", "profile_path": null}, {"id": 19588, "name": "Miyu Irino", "character": "Haku (voz)", "profile_path": null}, {"id": 19589, "name": "Mari Natsuki", "character": "Yubaba (voz)", "profile_path": null}, {"id": null, "name": "Takashi Naitō", "character": "Akio Ogino (voz)", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 175, "provider_name": "Netflix Kids", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 155, "rank": 7, "director": "Christopher Nolan", "imdb_id": "tt0468569", "title": "Batman: O Cavaleiro das Trevas", "original_title": "The Dark Knight", "release_date": "2008-07-16", "year": 2008, "runtime": 152, "vote_average": 8.5, "vote_count": 32800, "origin_country": ["US", "GB"], "genres": ["Drama", "Ação", "Crime", "Thriller"], "overview": "Com a ajuda de Jim Gordon e Harvey Dent, Batman enfrenta o caos espalhado por Gotham pelo imprevisível Coringa.", "poster_path": null, "backdrop_path": null, "accent": "#1b334b", "cast": [{"id": 3894, "name": "Christian Bale", "character": "Bruce Wayne / Batman", "profile_path": null}, {"id": 1810, "name": "Heath Ledger", "character": "Coringa", "profile_path": null}, {"id": 6383, "name": "Aaron Eckhart", "character": "Harvey Dent", "profile_path": null}, {"id": null, "name": "Michael Caine", "character": "Alfred Pennyworth", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 496243, "rank": 8, "director": "Bong Joon Ho", "imdb_id": "tt6751668", "title": "Parasita", "original_title": "기생충", "release_date": "2019-05-30", "year": 2019, "runtime": 132, "vote_average": 8.5, "vote_count": 18200, "origin_country": ["KR"], "genres": ["Comédia", "Thriller", "Drama"], "overview": "Desempregada, a família Ki-taek se infiltra aos poucos na rotina da rica família Park até que um incidente inesperado coloca os dois mundos em rota de colisão.", "poster_path": null, "backdrop_path": null, "accent": "#2d5241", "cast": [{"id": 20738, "name": "Song Kang-ho", "character": "Kim Ki-taek", "profile_path": null}, {"id": 115290, "name": "Lee Sun-kyun", "character": "Park Dong-ik", "profile_path": null}, {"id": 556435, "name": "Cho Yeo-jeong", "character": "Choi Yeon-gyo", "profile_path": null}, {"id": null, "name": "Choi Woo-shik", "character": "Kim Ki-woo", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "MUBI Amazon Channel", "logo_path": null}, {"provider_id": 11, "provider_name": "MUBI", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": []}}, {"id": 598, "rank": 9, "director": "Fernando Meirelles, Kátia Lund", "imdb_id": "tt0317248", "title": "Cidade de Deus", "original_title": "Cidade de Deus", "release_date": "2002-08-30", "year": 2002, "runtime": 130, "vote_average": 8.4, "vote_count": 7300, "origin_country": ["BR"], "genres": ["Drama", "Crime"], "overview": "Do final dos anos 1960 ao início dos anos 1980, Buscapé cresce na Cidade de Deus e observa a escalada do crime organizado no Rio de Janeiro enquanto sonha em se tornar fotógrafo.", "poster_path": null, "backdrop_path": null, "accent": "#7c5321", "cast": [{"id": 8588, "name": "Alexandre Rodrigues", "character": "Buscapé", "profile_path": null}, {"id": 8589, "name": "Leandro Firmino", "character": "Zé Pequeno", "profile_path": null}, {"id": 8590, "name": "Phellipe Haagensen", "character": "Bené", "profile_path": null}, {"id": null, "name": "Alice Braga", "character": "Angélica", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 497, "rank": 10, "director": "Frank Darabont", "imdb_id": "tt0120689", "title": "À Espera de um Milagre", "original_title": "The Green Mile", "release_date": "1999-12-10", "year": 1999, "runtime": 189, "vote_average": 8.5, "vote_count": 17400, "origin_country": ["US"], "genres": ["Fantasia", "Drama", "Crime"], "overview": "Nos anos 1930, o chefe dos guardas de um corredor da morte descobre que um dos prisioneiros condenados possui um dom extraordinário e misterioso.", "poster_path": null, "backdrop_path": null, "accent": "#2d4c3b", "cast": [{"id": 31, "name": "Tom Hanks", "character": "Paul Edgecomb", "profile_path": null}, {"id": 61981, "name": "Michael Clarke Duncan", "character": "John Coffey", "profile_path": null}, {"id": 4038, "name": "David Morse", "character": "Brutus 'Brutal' Howell", "profile_path": null}, {"id": null, "name": "Bonnie Hunt", "character": "Jan Edgecomb", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 337, "provider_name": "Disney Plus", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 122, "rank": 11, "director": "Peter Jackson", "imdb_id": "tt0167260", "title": "O Senhor dos Anéis: O Retorno do Rei", "original_title": "The Lord of the Rings: The Return of the King", "release_date": "2003-12-17", "year": 2003, "runtime": 201, "vote_average": 8.5, "vote_count": 24100, "origin_country": ["NZ", "US"], "genres": ["Aventura", "Fantasia", "Ação"], "overview": "Enquanto Frodo e Sam se aproximam da Montanha da Perdição para destruir o Um Anel, Aragorn reúne as forças da Terra-média na batalha decisiva em Gondor.", "poster_path": null, "backdrop_path": null, "accent": "#5f4926", "cast": [{"id": 109, "name": "Elijah Wood", "character": "Frodo Bolseiro", "profile_path": null}, {"id": 1327, "name": "Ian McKellen", "character": "Gandalf", "profile_path": null}, {"id": 110, "name": "Viggo Mortensen", "character": "Aragorn", "profile_path": null}, {"id": null, "name": "Sean Astin", "character": "Samwise Gamgee", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "HBO Max", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": []}}, {"id": 680, "rank": 12, "director": "Quentin Tarantino", "imdb_id": "tt0110912", "title": "Pulp Fiction: Tempo de Violência", "original_title": "Pulp Fiction", "release_date": "1994-09-10", "year": 1994, "runtime": 154, "vote_average": 8.5, "vote_count": 27800, "origin_country": ["US"], "genres": ["Thriller", "Crime"], "overview": "As vidas de dois matadores, um boxeador, a esposa de um mafioso e dois assaltantes se entrelaçam em histórias marcadas por humor ácido e reviravoltas.", "poster_path": null, "backdrop_path": null, "accent": "#762a34", "cast": [{"id": 8891, "name": "John Travolta", "character": "Vincent Vega", "profile_path": null}, {"id": 2231, "name": "Samuel L. Jackson", "character": "Jules Winnfield", "profile_path": null}, {"id": 139, "name": "Uma Thurman", "character": "Mia Wallace", "profile_path": null}, {"id": null, "name": "Bruce Willis", "character": "Butch Coolidge", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 350, "provider_name": "Apple TV Plus", "logo_path": null}], "free": [{"provider_id": 1999, "provider_name": "Mercado Play", "logo_path": null}], "rent": [], "buy": []}}]};
 
   // ==================== UTILITÁRIOS DE PAÍS E TEXTO ====================
   let regionDisplay = null;
@@ -101,6 +101,58 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
+  function extractDirector(movie) {
+    if (!movie) return null;
+    if (typeof movie.director === 'string' && movie.director.trim()) {
+      return movie.director.trim();
+    }
+    if (Array.isArray(movie.director)) {
+      const names = movie.director
+        .map((d) => (typeof d === 'string' ? d : d?.name))
+        .map((s) => String(s || '').trim())
+        .filter(Boolean);
+      if (names.length > 0) return Array.from(new Set(names)).join(', ');
+    }
+    if (movie.director && typeof movie.director === 'object' && movie.director.name) {
+      return String(movie.director.name).trim() || null;
+    }
+    if (Array.isArray(movie.directors)) {
+      const names = movie.directors
+        .map((d) => (typeof d === 'string' ? d : d?.name))
+        .map((s) => String(s || '').trim())
+        .filter(Boolean);
+      if (names.length > 0) return Array.from(new Set(names)).join(', ');
+    }
+    if (Array.isArray(movie.crew)) {
+      const names = movie.crew
+        .filter((c) => String(c?.job || '').toLowerCase() === 'director')
+        .map((c) => String(c?.name || '').trim())
+        .filter(Boolean);
+      if (names.length > 0) return Array.from(new Set(names)).join(', ');
+    }
+    if (Array.isArray(movie.credits?.crew)) {
+      const names = movie.credits.crew
+        .filter((c) => String(c?.job || '').toLowerCase() === 'director')
+        .map((c) => String(c?.name || '').trim())
+        .filter(Boolean);
+      if (names.length > 0) return Array.from(new Set(names)).join(', ');
+    }
+    return null;
+  }
+
+  function resolveCatalogMovie(item) {
+    if (!item || item.id == null) return null;
+    return catalog.movies.find((m) => String(m.id) === String(item.id)) || null;
+  }
+
+  function getImdbUrl(item) {
+    const imdbId = item?.imdb_id || resolveCatalogMovie(item)?.imdb_id || null;
+    if (imdbId) {
+      return `https://www.imdb.com/title/${encodeURIComponent(imdbId)}/`;
+    }
+    return `https://www.imdb.com/find/?q=${encodeURIComponent(item?.original_title || item?.title || '')}`;
+  }
+
   // ==================== LIMPEZA NÃO-DESTRUTIVA DE STREAMINGS ====================
   const CHANNEL_REGEX = /\b(channel|canal|canais)\b/i;
 
@@ -169,7 +221,7 @@
     return Array.from(seen.values());
   }
 
-  function normalizeMovie(movie) {
+  function normalizeMovie(movie, index = null) {
     const watch = movie.watch_br || {};
     const freeMerged = [
       ...(Array.isArray(watch.free) ? watch.free : []),
@@ -193,13 +245,22 @@
 
     const year = movie.year || (movie.release_date ? Number(String(movie.release_date).slice(0, 4)) : null);
 
+    const rawRank = Number(movie.rank ?? movie.ranking ?? movie.position);
+    const rank = Number.isInteger(rawRank) && rawRank > 0
+      ? rawRank
+      : (Number.isInteger(index) && index >= 0 ? index + 1 : null);
+
+    const director = extractDirector(movie);
+
     // IMPORTANTE: nunca descartar o filme mesmo se watch_br ficar completamente vazio!
     return {
       ...movie,
+      rank,
+      director,
       year,
       origin_country: Array.from(new Set(originCountries)),
       genres: Array.from(new Set(genres)),
-      cast: Array.isArray(movie.cast) ? movie.cast.slice(0, 3) : [],
+      cast: Array.isArray(movie.cast) ? movie.cast.slice(0, 4) : [],
       watch_br: cleanWatch
     };
   }
@@ -251,6 +312,8 @@
   function buildSnapshot(movie, extra = {}) {
     return {
       id: movie.id,
+      rank: movie.rank ?? null,
+      director: movie.director || null,
       imdb_id: movie.imdb_id || null,
       title: movie.title,
       original_title: movie.original_title || movie.title,
@@ -271,7 +334,7 @@
     isDemo: true,
     source: 'demo_seed',
     updatedAt: DEMO_CATALOG.updatedAt,
-    movies: DEMO_CATALOG.movies.map(normalizeMovie)
+    movies: DEMO_CATALOG.movies.map((m, i) => normalizeMovie(m, i))
   };
   let currentMovie = null;
   let activeView = 'sortear';
@@ -437,7 +500,7 @@
       isDemo: Boolean(data.isDemo),
       source: sourceLabel || data.source || (data.isDemo ? 'demo_seed' : 'top500.json'),
       updatedAt: data.updatedAt || null,
-      movies: data.movies.map(normalizeMovie)
+      movies: data.movies.map((m, i) => normalizeMovie(m, i))
     };
   }
 
@@ -780,7 +843,7 @@
 
   function renderCastSection(cast) {
     if (!cast || cast.length === 0) return '';
-    const items = cast.slice(0, 3).map((person) => {
+    const items = cast.slice(0, 4).map((person) => {
       const avatar = person.profile_path
         ? `<img src="${TMDB_IMG.profile}${escapeHtml(person.profile_path)}" alt="${escapeHtml(person.name)}" class="cast-avatar" loading="lazy" data-fallback-initials="${escapeHtml(getInitials(person.name))}">`
         : `<div class="cast-initials" aria-hidden="true">${escapeHtml(getInitials(person.name))}</div>`;
@@ -840,6 +903,20 @@
            <span class="poster-fallback-year">${movie.year || ''}</span>
          </div>`;
 
+    const rankBadgeHtml = movie.rank
+      ? `<div class="movie-rank-row">
+           <span class="rank-badge" title="Posição no ranking TMDB">#${escapeHtml(movie.rank)}</span>
+           <span class="rank-label">no ranking da TMDB${catalog.movies.length ? ` (de ${escapeHtml(catalog.movies.length)})` : ''}</span>
+         </div>`
+      : '';
+
+    const directorHtml = movie.director
+      ? `<div class="movie-director-line">
+           <span class="director-label">Direção:</span>
+           <strong class="director-name">${escapeHtml(movie.director)}</strong>
+         </div>`
+      : '';
+
     const countriesHtml = (movie.origin_country || []).map((code) => `
       <span class="country-chip">${countryCodeToFlag(code)} ${escapeHtml(getCountryNamePt(code))}</span>
     `).join('');
@@ -862,10 +939,7 @@
 
     const watchLink = w.link || 'https://www.justwatch.com/br';
     const watchDemoNote = catalog.isDemo ? ' (exemplo)' : '';
-
-    const imdbUrl = movie.imdb_id
-      ? `https://www.imdb.com/title/${encodeURIComponent(movie.imdb_id)}/`
-      : `https://www.imdb.com/find/?q=${encodeURIComponent(movie.original_title || movie.title)}`;
+    const imdbUrl = getImdbUrl(movie);
 
     el.movieStage.innerHTML = `
       <article class="movie-hero" data-movie-id="${escapeHtml(movie.id)}">
@@ -876,6 +950,7 @@
           </div>
 
           <div class="hero-details">
+            ${rankBadgeHtml}
             <h2 class="movie-title">
               ${escapeHtml(movie.title)}
               ${movie.year ? `<span class="movie-year">(${movie.year})</span>` : ''}
@@ -885,6 +960,8 @@
               ${showOriginal ? `<span class="movie-original">Título original: <strong>${escapeHtml(movie.original_title)}</strong></span>` : ''}
               ${countriesHtml ? `<div class="country-chips">${countriesHtml}</div>` : ''}
             </div>
+
+            ${directorHtml}
 
             <div class="score-meta-row">
               ${renderUserScoreSvg(movie.vote_average)}
@@ -1118,9 +1195,21 @@
     }
 
     el.myListContainer.innerHTML = items.map((item) => {
+      const live = resolveCatalogMovie(item);
+      const rank = item.rank ?? live?.rank ?? null;
+      const director = item.director || live?.director || null;
+
       const thumb = item.poster_path
         ? `<img src="${TMDB_IMG.posterSm}${escapeHtml(item.poster_path)}" alt="" loading="lazy">`
         : `<div class="list-thumb-fallback">${escapeHtml(item.title)}</div>`;
+
+      const rankBadge = rank
+        ? `<span class="rank-pill-sm" title="Posição no ranking TMDB">#${escapeHtml(rank)}</span> `
+        : '';
+
+      const directorMeta = director
+        ? `<span>Dir.: ${escapeHtml(director)}</span>`
+        : '';
 
       const scoreBadge = isWatched
         ? (item.userRating !== null && item.userRating !== undefined
@@ -1132,6 +1221,7 @@
         ? `
           <button type="button" class="btn-primary btn-sm" data-rate-id="${escapeHtml(item.id)}">${item.userRating != null ? 'Editar nota' : 'Dar nota'}</button>
           <button type="button" class="btn-secondary btn-sm" data-unwatch-id="${escapeHtml(item.id)}">Desfazer</button>
+          <a href="${escapeHtml(getImdbUrl(item))}" target="_blank" rel="noopener noreferrer" class="btn-imdb btn-sm">IMDb ↗</a>
         `
         : `
           <button type="button" class="btn-accent btn-sm" data-restore-id="${escapeHtml(item.id)}">Restaurar para a roleta</button>
@@ -1141,8 +1231,9 @@
         <article class="list-item-card">
           <div class="list-thumb">${thumb}</div>
           <div class="list-item-main">
-            <h3 class="list-item-title">${escapeHtml(item.title)} ${item.year ? `<span style="color:var(--text-muted);font-weight:400;">(${item.year})</span>` : ''}</h3>
+            <h3 class="list-item-title">${rankBadge}${escapeHtml(item.title)} ${item.year ? `<span style="color:var(--text-muted);font-weight:400;">(${item.year})</span>` : ''}</h3>
             <div class="list-item-meta">
+              ${directorMeta}
               <span>${isWatched ? 'Assistido' : 'Ignorado'} em ${formatDatePt(item.markedAt)}</span>
               ${item.vote_average ? `<span>TMDB ${Number(item.vote_average).toFixed(1)}</span>` : ''}
               ${scoreBadge}

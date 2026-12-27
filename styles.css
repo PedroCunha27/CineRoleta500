@@ -1388,6 +1388,50 @@ a {
   color: var(--tmdb-green);
 }
 
+/* Premiações (Oscar, Cannes Competição Oficial, Golden Globe cinema) */
+.awards-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-badge svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.award-badge.is-oscar {
+  background: rgba(245, 197, 24, 0.14);
+  border: 1px solid rgba(245, 197, 24, 0.44);
+  color: #ffe58f;
+}
+
+.award-badge.is-cannes {
+  background: rgba(144, 206, 161, 0.12);
+  border: 1px solid rgba(144, 206, 161, 0.46);
+  color: #e2f6d8;
+}
+
+.award-badge.is-globe {
+  background: rgba(1, 180, 228, 0.14);
+  border: 1px solid rgba(1, 180, 228, 0.45);
+  color: #bfefff;
+}
+
 .synopsis {
   margin: 0;
   font-size: 1rem;

@@ -1322,7 +1322,7 @@ function renderAwardsSection(awards) {
       const { wins, noms } = a.oscar;
       let text = '';
       if (wins > 0 && noms > 0) {
-        text = `Oscar: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} · ${noms} ind.`;
+        text = `Oscar: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} · ${noms === 1 ? 'indicação' : 'indicações'}`;
       } else if (wins > 0) {
         text = `Oscar: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'}`;
       } else {
@@ -1359,7 +1359,7 @@ function renderAwardsSection(awards) {
       const { wins, noms } = a.golden_globe;
       let text = '';
       if (wins > 0 && noms > 0) {
-        text = `Golden Globe: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} · ${noms} ind.`;
+        text = `Golden Globe: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} · ${noms === 1 ? 'indicação' : 'indicações'}`;
       } else if (wins > 0) {
         text = `Golden Globe: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'}`;
       } else {

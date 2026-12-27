@@ -1624,6 +1624,22 @@ function cancelPendingSpin() {
       );
     }
 
+    const catalogById = new Map(
+      catalog.movies.map((m) => [String(m.id), m])
+    );
+    const getItemRank = (item) => {
+      const catalogMatch = catalogById.get(String(item.id));
+      const raw = item.rank || catalogMatch?.rank || null;
+      const numeric = Number(raw);
+      return Number.isFinite(numeric) && numeric > 0 ? numeric : Number.POSITIVE_INFINITY;
+    };
+    const compareByRank = (a, b) => {
+      const rankA = getItemRank(a);
+      const rankB = getItemRank(b);
+      if (rankA !== rankB) return rankA - rankB;
+      return new Date(b.markedAt || 0) - new Date(a.markedAt || 0);
+    };
+
     items.sort((a, b) => {
       if (!isWatched || sortBy === 'date_desc') {
         return new Date(b.markedAt || 0) - new Date(a.markedAt || 0);
@@ -1635,16 +1651,16 @@ function cancelPendingSpin() {
         const ra = a.userRating ?? -1;
         const rb = b.userRating ?? -1;
         if (rb !== ra) return rb - ra;
-        return new Date(b.markedAt || 0) - new Date(a.markedAt || 0);
+        return compareByRank(a, b);
       }
       if (sortBy === 'rating_asc') {
         const ra = a.userRating ?? 99;
         const rb = b.userRating ?? 99;
         if (ra !== rb) return ra - rb;
-        return new Date(b.markedAt || 0) - new Date(a.markedAt || 0);
+        return compareByRank(a, b);
       }
-      if (sortBy === 'tmdb_desc') {
-        return (b.vote_average || 0) - (a.vote_average || 0);
+      if (sortBy === 'rank_asc') {
+        return compareByRank(a, b);
       }
       return (a.title || '').localeCompare(b.title || '', 'pt-BR');
     });
@@ -1664,7 +1680,7 @@ function cancelPendingSpin() {
     }
 
     el.myListContainer.innerHTML = items.map((item) => {
-      const catalogMatch = catalog.movies.find((m) => String(m.id) === String(item.id));
+      const catalogMatch = catalogById.get(String(item.id));
       const rankNum = item.rank || catalogMatch?.rank || null;
       const rankPill = rankNum ? `<span class="list-rank-pill">#${escapeHtml(rankNum)}</span>` : '';
 

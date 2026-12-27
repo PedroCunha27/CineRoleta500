@@ -1342,9 +1342,9 @@ function renderAwardsSection(awards) {
     if (a.cannes) {
       const { wins, noms } = a.cannes;
       const text = wins > 0
-        ? `Cannes: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} (Comp. Oficial)`
-        : `Cannes: ${noms} ${noms === 1 ? 'seleção' : 'seleções'} (Comp. Oficial)`;
-      const title = `Festival de Cannes (Competição Oficial) — ${wins} ${wins === 1 ? 'prêmio oficial' : 'prêmios oficiais'}, ${noms} ${noms === 1 ? 'participação' : 'participações'}`;
+        ? `Cannes: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'}`
+        : `Cannes: ${noms} ${noms === 1 ? 'seleção' : 'seleções'}`;
+      const title = `Festival de Cannes — ${wins} ${wins === 1 ? 'prêmio oficial' : 'prêmios oficiais'}, ${noms} ${noms === 1 ? 'participação' : 'participações'}`;
       badges.push(`
         <span class="award-badge is-cannes" title="${escapeHtml(title)}">
           <svg viewBox="0 0 24 24" aria-hidden="true">

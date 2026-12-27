@@ -12,7 +12,8 @@ import path from 'node:path';
 
 const API_BASE = 'https://api.themoviedb.org/3';
 const TARGET_COUNT = 500;
-const MAX_PAGES = 35; // margem de segurança para compensar duplicatas entre páginas
+const MIN_VOTE_COUNT = 400; // mínimo de avaliações na TMDB para entrar no Top 500
+const MAX_PAGES = 50; // margem de segurança para compensar duplicatas e filtro de votos mínimos
 const BATCH_SIZE = 5;
 const BATCH_DELAY_MS = 250;
 const OUT_FILE = path.resolve(process.cwd(), 'data', 'top500.json');
@@ -143,6 +144,7 @@ async function main() {
   let page = 1;
   let pagesFetched = 0;
   let duplicatesSkipped = 0;
+  let lowVotesSkipped = 0;
 
   while (orderedIds.length < TARGET_COUNT && page <= MAX_PAGES) {
     const data = await fetchJson('/movie/top_rated', { language: 'pt-BR', page });
@@ -151,13 +153,19 @@ async function main() {
     if (results.length === 0) break;
 
     for (const item of results) {
-      if (!idSet.has(item.id)) {
-        idSet.add(item.id);
-        orderedIds.push(item.id);
-        if (orderedIds.length >= TARGET_COUNT) break;
-      } else {
+      if (idSet.has(item.id)) {
         duplicatesSkipped += 1;
+        continue;
       }
+      idSet.add(item.id);
+
+      if (Number(item.vote_count ?? 0) < MIN_VOTE_COUNT) {
+        lowVotesSkipped += 1;
+        continue;
+      }
+
+      orderedIds.push(item.id);
+      if (orderedIds.length >= TARGET_COUNT) break;
     }
 
     if (data.total_pages && page >= data.total_pages) break;
@@ -166,7 +174,7 @@ async function main() {
   }
 
   const targetIds = orderedIds.slice(0, TARGET_COUNT);
-  console.log(`Encontrados ${targetIds.length} filmes únicos em ${pagesFetched} páginas (${duplicatesSkipped} duplicatas entre páginas puladas). Buscando detalhes completos...`);
+  console.log(`Encontrados ${targetIds.length} filmes únicos (com >= ${MIN_VOTE_COUNT} votos) em ${pagesFetched} páginas (${duplicatesSkipped} duplicatas e ${lowVotesSkipped} com menos de ${MIN_VOTE_COUNT} votos pulados). Buscando detalhes completos...`);
 
   const movies = [];
   const metrics = { channelsRemoved: 0, renamed: 0, deduped: 0 };
@@ -285,8 +293,10 @@ async function main() {
       withFlatrateBr: withFlatrate,
       withAnyOptionBr: withAnyStream,
       withoutOptionBr: withoutAnyStream,
+      minVoteCount: MIN_VOTE_COUNT,
       pagesFetched,
       duplicatesSkipped,
+      lowVotesSkipped,
       providerCleanup: metrics
     },
     movies

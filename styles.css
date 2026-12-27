@@ -1095,14 +1095,21 @@ a {
   pointer-events: none;
 }
 
+.action-stamp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
 .action-stamp {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  z-index: 10;
-  padding: 8px 18px;
-  border-radius: 10px;
-  font-size: clamp(1rem, 3vw, 1.35rem);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: clamp(1.25rem, 4.5vw, 1.85rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1115,15 +1122,15 @@ a {
 .action-stamp.is-watched {
   color: var(--score-high);
   border: 3px solid var(--score-high);
-  background: rgba(6, 33, 21, 0.88);
-  box-shadow: 0 8px 26px rgba(33, 208, 122, 0.35);
+  background: rgba(6, 33, 21, 0.94);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(33, 208, 122, 0.35);
 }
 
 .action-stamp.is-ignored {
   color: #ff9cb0;
   border: 3px solid var(--danger);
-  background: rgba(45, 12, 22, 0.88);
-  box-shadow: 0 8px 26px rgba(228, 75, 105, 0.35);
+  background: rgba(45, 12, 22, 0.94);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(228, 75, 105, 0.35);
 }
 
 @keyframes stampSlam {

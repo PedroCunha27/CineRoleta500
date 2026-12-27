@@ -331,6 +331,7 @@
   let spinFinishCallback = null;
   let spinTickTimer = null;
   let actionExitTimer = null;
+  let activeActionStamp = null;
   let activeReelIndex = 0;
   let activeReelItems = [];
   let resizeTimer = null;
@@ -974,6 +975,7 @@ function cancelPendingSpin() {
       clearTimeout(spinTickTimer);
       spinTickTimer = null;
     }
+    clearActionStamp();
     clearToastCountdown();
     isSpinning = false;
     isActionTransitioning = false;
@@ -1506,10 +1508,16 @@ function cancelPendingSpin() {
       isActionTransitioning = true;
       syncSpinButtonState(remaining);
 
+      clearActionStamp();
+      const overlay = document.createElement('div');
+      overlay.className = 'action-stamp-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
       const stamp = document.createElement('div');
       stamp.className = `action-stamp ${actionType === 'watched' ? 'is-watched' : 'is-ignored'}`;
       stamp.textContent = actionType === 'watched' ? '✓ Assistido' : 'Ignorado';
-      hero.appendChild(stamp);
+      overlay.appendChild(stamp);
+      document.body.appendChild(overlay);
+      activeActionStamp = overlay;
       hero.classList.remove('is-revealing');
       hero.classList.add('is-stamped');
 
@@ -1526,6 +1534,7 @@ function cancelPendingSpin() {
 
       actionExitTimer = setTimeout(() => {
         actionExitTimer = null;
+        clearActionStamp();
         clearToastCountdown();
         hideToast();
         isActionTransitioning = false;
@@ -1564,6 +1573,13 @@ function cancelPendingSpin() {
     el.filterIncludeRentBuy.checked = false;
     closeAllMultiSelects();
     handleFilterChange();
+  }
+
+  function clearActionStamp() {
+    if (activeActionStamp) {
+      activeActionStamp.remove();
+      activeActionStamp = null;
+    }
   }
 
 // ==================== TOAST ====================
@@ -2016,6 +2032,7 @@ function cancelPendingSpin() {
     if (isSpinning) finishSpinImmediately();
     activeView = view;
     closeAllMultiSelects();
+    if (view !== 'sortear') clearActionStamp();
 
     document.querySelectorAll('.view').forEach((sec) => {
       const active = sec.id === `view-${view}`;
@@ -2165,6 +2182,7 @@ function cancelPendingSpin() {
     el.ratingModal.addEventListener('close', () => {
       if (!spinAfterRatingClose) return;
       spinAfterRatingClose = false;
+      clearActionStamp();
       const hero = el.movieStage.querySelector('.movie-hero');
       if (hero) hero.classList.remove('is-stamped');
       currentMovie = null;

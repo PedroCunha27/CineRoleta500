@@ -188,7 +188,11 @@ a {
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 16px 16px 28px;
+  padding: 16px 16px calc(28px + var(--nav-mobile-h) + env(safe-area-inset-bottom));
+}
+
+body.is-dados-view .main-content {
+  padding-bottom: 28px;
 }
 
 .demo-banner {
@@ -629,6 +633,36 @@ a {
   min-width: 0;
 }
 
+.multi-trigger-flag-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+.multi-trigger-flag-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.country-flag {
+  width: 19px;
+  height: 13px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.country-flag[hidden] {
+  display: none;
+}
+
 .multi-chevron {
   flex-shrink: 0;
   color: var(--text-muted);
@@ -997,6 +1031,7 @@ a {
 }
 
 .roulette-track {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--reel-gap);
@@ -1008,6 +1043,7 @@ a {
   position: relative;
   flex: 0 0 var(--reel-card-w);
   width: var(--reel-card-w);
+  min-width: 0;
   aspect-ratio: 2 / 3;
   border-radius: 9px;
   overflow: hidden;
@@ -1522,7 +1558,7 @@ a {
 .country-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-main);
@@ -1996,10 +2032,24 @@ a {
 
 /* Movie Actions */
 .movie-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   padding-top: 2px;
+}
+
+.movie-actions .btn-watched {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.movie-actions .btn-ignore,
+.movie-actions .btn-imdb {
+  width: 100%;
+}
+
+.movie-actions .btn-ignore:last-child {
+  grid-column: 1 / -1;
 }
 
 .btn-watched,
@@ -2381,6 +2431,10 @@ a {
   padding: 18px 16px calc(22px + var(--nav-mobile-h) + env(safe-area-inset-bottom));
 }
 
+.tmdb-footer[hidden] {
+  display: none;
+}
+
 .footer-inner {
   max-width: 1180px;
   margin: 0 auto;
@@ -2659,6 +2713,10 @@ a {
 
   .nav-mobile {
     display: none;
+  }
+
+  .main-content {
+    padding-bottom: 28px;
   }
 
   .tmdb-footer {

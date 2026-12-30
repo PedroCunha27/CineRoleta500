@@ -597,6 +597,8 @@
     importCancelBtn: document.getElementById('importCancelBtn'),
     closeImportModal: document.getElementById('closeImportModal'),
 
+    tmdbFooter: document.getElementById('tmdbFooter'),
+
     toast: document.getElementById('toast'),
     toastMessage: document.getElementById('toastMessage'),
     toastAction: document.getElementById('toastAction')
@@ -688,6 +690,33 @@
       }
     }
     return raw;
+  }
+
+  const FLAG_CODE_ALIASES = {
+    XC: 'cz'
+  };
+
+  const HISTORIC_FLAG_SVGS = {
+    SU: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%23cc0000'/%3E%3Cpolygon points='5,2.2 5.7,4.2 7.8,4.2 6.1,5.4 6.7,7.4 5,6.2 3.3,7.4 3.9,5.4 2.2,4.2 4.3,4.2' fill='%23ffd700'/%3E%3C/svg%3E",
+    YU: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Crect width='24' height='6' y='0' fill='%23003893'/%3E%3Crect width='24' height='6' y='6' fill='%23ffffff'/%3E%3Crect width='24' height='6' y='12' fill='%23de0000'/%3E%3Cpolygon points='12,4.6 13.1,7.7 16.4,7.7 13.7,9.6 14.7,12.7 12,10.8 9.3,12.7 10.3,9.6 7.6,7.7 10.9,7.7' fill='%23de0000' stroke='%23fcd116' stroke-width='0.7'/%3E%3C/svg%3E",
+    DD: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Crect width='24' height='6' y='0' fill='%23000000'/%3E%3Crect width='24' height='6' y='6' fill='%23dd0000'/%3E%3Crect width='24' height='6' y='12' fill='%23ffce00'/%3E%3C/svg%3E",
+    XG: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Crect width='24' height='6' y='0' fill='%23000000'/%3E%3Crect width='24' height='6' y='6' fill='%23dd0000'/%3E%3Crect width='24' height='6' y='12' fill='%23ffce00'/%3E%3C/svg%3E",
+    CS: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Crect width='24' height='6' y='0' fill='%23003893'/%3E%3Crect width='24' height='6' y='6' fill='%23ffffff'/%3E%3Crect width='24' height='6' y='12' fill='%23de0000'/%3E%3C/svg%3E"
+  };
+
+  function getCountryFlagUrl(code) {
+    const raw = sanitizeText(code).toUpperCase();
+    if (!raw) return '';
+    if (HISTORIC_FLAG_SVGS[raw]) return HISTORIC_FLAG_SVGS[raw];
+    const mapped = FLAG_CODE_ALIASES[raw] || raw.toLowerCase();
+    if (!/^[a-z]{2}$/.test(mapped)) return '';
+    return `https://flagcdn.com/${mapped}.svg`;
+  }
+
+  function renderCountryFlagHtml(code) {
+    const url = getCountryFlagUrl(code);
+    if (!url) return '';
+    return `<img class="country-flag" src="${escapeHtml(url)}" alt="" width="19" height="13" loading="lazy" decoding="async">`;
   }
 
   function getInitials(name) {
@@ -1108,7 +1137,7 @@
   function hasActiveNonCollectionFilters() {
     const f = state.filters;
     return (
-      !f.onlyStreaming ||
+      f.onlyStreaming ||
       f.includeRentBuy ||
       f.providers.length > 0 ||
       f.genres.length > 0 ||
@@ -1135,7 +1164,12 @@
       valEl.textContent = meta.allText;
     } else if (selected.length === 1) {
       const single = items.find((i) => i.value === selected[0]);
-      valEl.textContent = single ? single.label : selected[0];
+      const label = single ? single.label : (dim === 'country' ? getCountryNamePt(selected[0]) : selected[0]);
+      if (dim === 'country') {
+        valEl.innerHTML = `<span class="multi-trigger-flag-wrap">${renderCountryFlagHtml(selected[0])}<span class="multi-trigger-flag-label">${escapeHtml(label)}</span></span>`;
+      } else {
+        valEl.textContent = label;
+      }
     } else {
       valEl.textContent = meta.plural(selected.length);
     }
@@ -1153,9 +1187,11 @@
     optionsEl.innerHTML = visible.map((item) => {
       const disabled = !item.selected && item.match === 0;
       const countText = showFullRatio ? `${item.match}/${item.total}` : String(item.total);
+      const flagHtml = dim === 'country' ? renderCountryFlagHtml(item.value) : '';
       return `
         <label class="multi-option ${item.selected ? 'is-checked' : ''} ${disabled ? 'is-disabled' : ''}">
           <input type="checkbox" value="${escapeHtml(item.value)}" data-dim="${dim}" ${item.selected ? 'checked' : ''} ${disabled ? 'disabled' : ''}>
+          ${flagHtml}
           <span class="multi-option-label">${escapeHtml(item.label)}</span>
           <span class="multi-option-count">${escapeHtml(countText)}</span>
         </label>`;
@@ -1171,9 +1207,11 @@
         const label = dim === 'country'
           ? getCountryNamePt(val)
           : (dim === 'decade' ? `Anos ${val}` : val);
+        const flagHtml = dim === 'country' ? renderCountryFlagHtml(val) : '';
         chips.push(`
           <span class="active-chip ${dim === 'oscar' ? 'is-oscar' : ''}">
             <span class="active-chip-group">${escapeHtml(meta.chipLabel)}:</span>
+            ${flagHtml}
             <span>${escapeHtml(label)}</span>
             <button type="button" class="active-chip-remove" data-dim="${dim}" data-value="${escapeHtml(val)}" aria-label="Remover ${escapeHtml(label)}">✕</button>
           </span>`);
@@ -1298,28 +1336,26 @@
   }
 
   /* -------------------- ROULETTE REEL -------------------- */
-  function reelStepPx() {
-    const sample = el.rouletteTrack.querySelector('.reel-card');
-    const style = getComputedStyle(el.rouletteTrack);
-    const gap = parseFloat(style.columnGap || style.gap) || 10;
-    const w = sample ? sample.getBoundingClientRect().width : 84;
-    return w + gap;
-  }
-
   function reelOffsetForIndex(idx) {
-    const vpW = el.rouletteViewport.getBoundingClientRect().width;
-    const step = reelStepPx();
-    const cardW = step - (parseFloat(getComputedStyle(el.rouletteTrack).columnGap || getComputedStyle(el.rouletteTrack).gap) || 10);
-    return vpW / 2 - (idx * step + cardW / 2);
+    const vpW = el.rouletteViewport.clientWidth;
+    const card = el.rouletteTrack.children[idx];
+    if (card) {
+      // offsetLeft/offsetWidth ignoram transform: scale() aplicado nos cartões
+      return vpW / 2 - (card.offsetLeft + card.offsetWidth / 2);
+    }
+    const rootStyle = getComputedStyle(document.documentElement);
+    const cardW = parseFloat(rootStyle.getPropertyValue('--reel-card-w')) || 84;
+    const gap = parseFloat(rootStyle.getPropertyValue('--reel-gap')) || 10;
+    return vpW / 2 - (idx * (cardW + gap) + cardW / 2);
   }
 
-  function renderReelCardHtml(movie, isWinner = false) {
+  function renderReelCardHtml(movie, isWinner = false, eager = false) {
     const poster = tmdbImg(movie.poster_path, 'w185');
     const liveRank = getLiveTop500Rank(movie);
     if (poster) {
       return `
         <div class="reel-card ${isWinner ? 'is-winner' : ''}" data-id="${escapeHtml(movie.id)}">
-          <img class="reel-poster" src="${escapeHtml(poster)}" alt="" loading="lazy" decoding="async">
+          <img class="reel-poster" src="${escapeHtml(poster)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
         </div>`;
     }
     return `
@@ -1368,13 +1404,15 @@
     const winnerInPool = highlightMovie && pool.some((m) => String(m.id) === String(highlightMovie.id));
     if (winnerInPool) items[centerIdx] = highlightMovie;
 
-    el.rouletteTrack.innerHTML = items.map((m, idx) => renderReelCardHtml(m, winnerInPool && idx === centerIdx)).join('');
+    el.rouletteTrack.innerHTML = items
+      .map((m, idx) => renderReelCardHtml(m, winnerInPool && idx === centerIdx, Math.abs(idx - centerIdx) <= 4))
+      .join('');
     el.rouletteViewport.classList.toggle('is-winner', Boolean(winnerInPool));
 
-    requestAnimationFrame(() => {
+    if (el.rouletteViewport.clientWidth > 0) {
       const x = reelOffsetForIndex(centerIdx);
       el.rouletteTrack.style.transform = `translate3d(${x}px, 0, 0)`;
-    });
+    }
   }
 
   function spinRoulette({ instant = false } = {}) {
@@ -1414,13 +1452,13 @@
 
     const strip = pickShuffledSample(pool, REEL_TOTAL_CARDS);
     strip[REEL_WINNER_INDEX] = winner;
-    el.rouletteTrack.innerHTML = strip.map((m) => renderReelCardHtml(m, false)).join('');
+    el.rouletteTrack.innerHTML = strip
+      .map((m, idx) => renderReelCardHtml(m, false, Math.abs(idx - REEL_WINNER_INDEX) <= 4))
+      .join('');
 
     const startIdx = 2;
     const startX = reelOffsetForIndex(startIdx);
-    const jitter = (Math.random() - 0.5) * 14;
-    const endX = reelOffsetForIndex(REEL_WINNER_INDEX) + jitter;
-    const exactEndX = reelOffsetForIndex(REEL_WINNER_INDEX);
+    const endX = reelOffsetForIndex(REEL_WINNER_INDEX);
     const totalDist = endX - startX;
     const startTime = performance.now();
     let lastPassedIdx = startIdx;
@@ -1430,16 +1468,21 @@
       if (rafId) cancelAnimationFrame(rafId);
       isSpinning = false;
       spinCancelFn = null;
-      el.rouletteTrack.style.transform = `translate3d(${exactEndX}px, 0, 0)`;
       el.rouletteViewport.classList.remove('is-spinning');
       el.rouletteViewport.classList.add('is-winner');
       el.rouletteSkipHint.hidden = true;
       el.rouletteMarker.classList.remove('is-tick');
       const cards = el.rouletteTrack.querySelectorAll('.reel-card');
       cards[REEL_WINNER_INDEX]?.classList.add('is-winner');
+      el.rouletteTrack.style.transform = `translate3d(${reelOffsetForIndex(REEL_WINNER_INDEX)}px, 0, 0)`;
       currentMovie = winner;
       renderMovieCard(winner, { reveal: true });
       updateSpinButtonState(buildPool());
+      requestAnimationFrame(() => {
+        if (!isSpinning && el.rouletteViewport.clientWidth > 0) {
+          el.rouletteTrack.style.transform = `translate3d(${reelOffsetForIndex(REEL_WINNER_INDEX)}px, 0, 0)`;
+        }
+      });
       vibrate([18, 28, 35]);
     };
 
@@ -1674,7 +1717,7 @@
     const originalDiff = movie.original_title && normalizeSearch(movie.original_title) !== normalizeSearch(movie.title);
 
     const countryChips = movie.origin_countries.map(
-      (c) => `<span class="country-chip">${escapeHtml(getCountryNamePt(c))}</span>`
+      (c) => `<span class="country-chip">${renderCountryFlagHtml(c)}<span>${escapeHtml(getCountryNamePt(c))}</span></span>`
     ).join('');
 
     const genres = movie.genres.map((g) => `<span class="meta-pill">${escapeHtml(g)}</span>`).join('');
@@ -2060,7 +2103,7 @@
   }
 
   function clearNonCollectionFilters() {
-    state.filters.onlyStreaming = true;
+    state.filters.onlyStreaming = false;
     state.filters.includeRentBuy = false;
     state.filters.providers = [];
     state.filters.genres = [];
@@ -2253,6 +2296,8 @@
       if (act) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
+    if (el.tmdbFooter) el.tmdbFooter.hidden = valid !== 'dados';
+    document.body.classList.toggle('is-dados-view', valid === 'dados');
     if (valid === 'lista') renderMyList();
     if (valid === 'dados') renderDataStats();
     if (valid === 'sortear') {
@@ -2385,6 +2430,14 @@
       saveState();
       refreshFilterUI({ markDirty: true });
     });
+
+    // Hide broken country flag images gracefully (offline or unknown code)
+    document.addEventListener('error', (e) => {
+      const target = e.target;
+      if (target instanceof HTMLImageElement && target.classList.contains('country-flag')) {
+        target.hidden = true;
+      }
+    }, true);
 
     // Close multi-selects on outside click / Escape
     document.addEventListener('click', (e) => {
@@ -2543,6 +2596,8 @@
   }
 
   async function init() {
+    if (el.tmdbFooter) el.tmdbFooter.hidden = true;
+    document.body.classList.remove('is-dados-view');
     bindEvents();
     registerServiceWorker();
     await loadCatalog();

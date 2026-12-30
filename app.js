@@ -1674,10 +1674,6 @@ function cancelPendingSpin() {
          </div>`
       : '';
 
-    const rankBadgeHtml = movie.rank
-      ? `<span class="rank-badge" title="Posição atual no ranking Top 500 da TMDB">#${escapeHtml(movie.rank)} no ranking TMDB</span>`
-      : '';
-
     const w = movie.watch_br || {};
     const watchContent = [
       renderProviderGroup('Assinatura', w.flatrate, movie),

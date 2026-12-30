@@ -253,6 +253,11 @@
 
     const year = movie.year || (movie.release_date ? Number(String(movie.release_date).slice(0, 4)) : null);
 
+    const book1001Raw = Number(movie.book_1001_num);
+    const book1001Num = Number.isFinite(book1001Raw) && book1001Raw > 0
+      ? Math.round(book1001Raw)
+      : null;
+
     // IMPORTANTE: nunca descartar o filme mesmo se watch_br ficar completamente vazio!
     return {
       ...movie,
@@ -262,6 +267,8 @@
       origin_country: Array.from(new Set(originCountries)),
       genres: Array.from(new Set(genres)),
       awards: normalizeAwards(movie.awards),
+      in_1001_2026: Boolean(movie.in_1001_2026),
+      book_1001_num: book1001Num,
       cast: Array.isArray(movie.cast) ? movie.cast.slice(0, 4) : [],
       watch_br: cleanWatch
     };
@@ -327,6 +334,8 @@
       genres: movie.genres || [],
       markedAt: new Date().toISOString(),
       awards: normalizeAwards(movie.awards),
+      in_1001_2026: Boolean(movie.in_1001_2026),
+      book_1001_num: movie.book_1001_num || null,
       ...extra
     };
   }
@@ -368,6 +377,7 @@
   const filters = {
     onlyStreaming: false,
     includeRentBuy: false,
+    only1001: false,
     providers: new Set(),
     genres: new Set(),
     countries: new Set(),
@@ -435,6 +445,9 @@
     filtersBody: document.getElementById('filtersBody'),
     filterOnlyStreaming: document.getElementById('filterOnlyStreaming'),
     filterIncludeRentBuy: document.getElementById('filterIncludeRentBuy'),
+    filterOnly1001: document.getElementById('filterOnly1001'),
+    filterOnly1001Count: document.getElementById('filterOnly1001Count'),
+    catalog1001Count: document.getElementById('catalog1001Count'),
     activeFilterChips: document.getElementById('activeFilterChips'),
     rouletteViewport: document.getElementById('rouletteViewport'),
     rouletteMarker: document.getElementById('rouletteMarker'),
@@ -528,10 +541,103 @@
     };
   }
 
+  function normalizeTitleFor1001(str) {
+    return String(str || '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function normalizeTitleNoArticle1001(str) {
+    return normalizeTitleFor1001(str)
+      .replace(/^(the|a|an|o|os|as|um|uma|le|la|les|der|die|das|il|lo|el|los|las)\s+/, '')
+      .trim();
+  }
+
   async function fetchStaticCatalog() {
     const res = await fetch(`./data/top500.json?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
+  }
+
+  async function fetch1001Lookup() {
+    if (window.location.protocol === 'file:') return null;
+    try {
+      const res = await fetch(`./data/1001-2026.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function apply1001Lookup(raw) {
+    if (!raw) return;
+
+    const tmdbIds = new Set();
+    const imdbIds = new Set();
+    const byExact = new Map();
+    const byNoArt = new Map();
+
+    const addMap = (map, key, entry) => {
+      if (!key) return;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(entry);
+    };
+
+    const items = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : []);
+    if (!Array.isArray(raw)) {
+      if (Array.isArray(raw.tmdb_ids)) raw.tmdb_ids.forEach((id) => tmdbIds.add(String(id)));
+      if (Array.isArray(raw.imdb_ids)) raw.imdb_ids.forEach((id) => imdbIds.add(String(id).toLowerCase()));
+    }
+
+    for (const row of items) {
+      if (!row || typeof row !== 'object') continue;
+      if (row.tmdb_id != null) tmdbIds.add(String(row.tmdb_id));
+      if (row.imdb_id) imdbIds.add(String(row.imdb_id).toLowerCase());
+      const ano = Number(row.ano ?? row.year);
+      const numero = Number(row.numero ?? row.rank);
+      const titulo = row.titulo ?? row.title ?? '';
+      if (!titulo) continue;
+      const entry = {
+        ano: Number.isFinite(ano) ? ano : null,
+        numero: Number.isFinite(numero) && numero > 0 ? Math.round(numero) : null
+      };
+      addMap(byExact, normalizeTitleFor1001(titulo), entry);
+      addMap(byNoArt, normalizeTitleNoArticle1001(titulo), entry);
+    }
+
+    const matchByTitleYear = (movie, map, normFn) => {
+      const yr = Number(movie.year);
+      if (!Number.isFinite(yr)) return null;
+      const cands = [movie.original_title, movie.title];
+      for (const c of cands) {
+        const key = normFn(c);
+        const list = map.get(key);
+        if (!list) continue;
+        const found = list.find((it) => it.ano !== null && Math.abs(it.ano - yr) <= 1);
+        if (found) return found;
+      }
+      return null;
+    };
+
+    for (const m of catalog.movies) {
+      if (m.in_1001_2026) continue;
+      if (tmdbIds.has(String(m.id)) || (m.imdb_id && imdbIds.has(String(m.imdb_id).toLowerCase()))) {
+        m.in_1001_2026 = true;
+        continue;
+      }
+      const hit = matchByTitleYear(m, byExact, normalizeTitleFor1001)
+        || matchByTitleYear(m, byNoArt, normalizeTitleNoArticle1001);
+      if (hit) {
+        m.in_1001_2026 = true;
+        if (!m.book_1001_num && hit.numero) m.book_1001_num = hit.numero;
+      }
+    }
   }
 
   async function initCatalog() {
@@ -541,26 +647,32 @@
       if (rawCache) cached = JSON.parse(rawCache);
     } catch (_) {}
 
+    let loaded = false;
     if (window.location.protocol !== 'file:') {
       try {
         const remote = await fetchStaticCatalog();
         applyCatalogData(remote, remote.isDemo ? 'demo_seed' : 'top500.json');
+        loaded = true;
         if (!remote.isDemo) {
           try {
             localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(remote));
           } catch (_) {}
         }
-        return;
       } catch (_) {
         // Silenciosamente usa fallback se top500.json ainda não existir
       }
     }
 
-    if (cached && Array.isArray(cached.movies) && cached.movies.length > 0) {
-      applyCatalogData(cached, 'cache_local');
-    } else {
-      applyCatalogData(DEMO_CATALOG, 'demo_seed');
+    if (!loaded) {
+      if (cached && Array.isArray(cached.movies) && cached.movies.length > 0) {
+        applyCatalogData(cached, 'cache_local');
+      } else {
+        applyCatalogData(DEMO_CATALOG, 'demo_seed');
+      }
     }
+
+    const lookup1001 = await fetch1001Lookup();
+    if (lookup1001) apply1001Lookup(lookup1001);
   }
 
   // ==================== FILTROS E POOL ====================
@@ -575,6 +687,9 @@
     if (skipKey !== 'onlyStreaming' && activeFilters.onlyStreaming) {
       const provs = getMovieProviders(movie, activeFilters.includeRentBuy);
       if (provs.size === 0) return false;
+    }
+    if (skipKey !== 'only1001' && activeFilters.only1001) {
+      if (!movie.in_1001_2026) return false;
     }
     if (skipKey !== 'provider' && activeFilters.providers.size > 0) {
       const provs = getMovieProviders(movie, activeFilters.includeRentBuy);
@@ -606,6 +721,7 @@
 
   function hasOtherFilterActive(targetKey) {
     if (targetKey !== 'onlyStreaming' && filters.onlyStreaming) return true;
+    if (targetKey !== 'only1001' && filters.only1001) return true;
     if (targetKey !== 'provider' && filters.providers.size > 0) return true;
     if (targetKey !== 'genre' && filters.genres.size > 0) return true;
     if (targetKey !== 'country' && filters.countries.size > 0) return true;
@@ -616,6 +732,7 @@
   function hasAnyFilterActive() {
     return Boolean(
       filters.onlyStreaming ||
+      filters.only1001 ||
       filters.providers.size > 0 ||
       filters.genres.size > 0 ||
       filters.countries.size > 0 ||
@@ -694,6 +811,27 @@
       }
     }
 
+    if (el.filterOnly1001 && el.filterOnly1001Count) {
+      const hasOther = hasOtherFilterActive('only1001');
+      el.filterOnly1001Count.hidden = book1001Total === 0;
+      el.filterOnly1001Count.textContent = hasOther
+        ? `(${book1001Match} de ${book1001Total})`
+        : `(${book1001Total})`;
+      const disable1001 = book1001Total === 0 && !filters.only1001;
+      el.filterOnly1001.disabled = disable1001;
+      el.filterOnly1001.closest('.checkbox-inline')?.classList.toggle('is-disabled', disable1001);
+    }
+    
+    if (filters.only1001) {
+      chips.push(`
+        <span class="active-chip active-chip-book">
+          <span class="active-chip-group">Lista:</span>
+          <span>1001 Filmes (2026)</span>
+          <button type="button" class="active-chip-remove" data-remove-bool="only1001" aria-label="Remover filtro 1001 Filmes (2026)">✕</button>
+        </span>
+      `);
+    }
+    
     if (chips.length === 0) {
       el.activeFilterChips.hidden = true;
       el.activeFilterChips.innerHTML = '';
@@ -710,6 +848,16 @@
         if (!cfg) return;
         filters[cfg.filterProp].delete(value);
         handleFilterChange();
+      });
+    });
+   
+    el.activeFilterChips.querySelectorAll('[data-remove-bool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.removeBool === 'only1001') {
+          filters.only1001 = false;
+          if (el.filterOnly1001) el.filterOnly1001.checked = false;
+          handleFilterChange();
+        }
       });
     });
   }
@@ -769,6 +917,10 @@
     for (const m of pending) {
       const provs = getMovieProviders(m, filters.includeRentBuy);
       const matchForProv = matchesFilters(m, filters, 'provider');
+        if (m.in_1001_2026) {
+        book1001Total += 1;
+        if (matchesFilters(m, filters, 'only1001')) book1001Match += 1;
+      }
       for (const p of provs) {
         providerTotals.set(p, (providerTotals.get(p) || 0) + 1);
         if (matchForProv) providerMatches.set(p, (providerMatches.get(p) || 0) + 1);
@@ -867,9 +1019,12 @@
            <strong class="reel-fallback-title">${escapeHtml(movie.title)}</strong>
            <span class="reel-fallback-year">${movie.year || ''}</span>
          </div>`;
-    return `<div class="reel-card" data-movie-id="${escapeHtml(movie.id)}">${media}</div>`;
+    const bookRibbon = movie.in_1001_2026
+      ? `<span class="reel-1001-badge" title="1001 Filmes (2026)" aria-label="1001 Filmes (2026)">1001</span>`
+      : '';
+    return `<div class="reel-card" data-movie-id="${escapeHtml(movie.id)}">${media}${bookRibbon}</div>`;
   }
-
+  
   function bindReelFallbacks() {
     el.rouletteTrack.querySelectorAll('.reel-poster').forEach((img) => {
       img.addEventListener('error', () => {
@@ -1543,6 +1698,19 @@ function cancelPendingSpin() {
       ? `<span class="stale-filter-pill">Fora dos novos filtros — gire a roleta para atualizar</span>`
       : '';
 
+    const rankBadgeHtml = movie.rank
+      ? `<span class="rank-badge" title="Posição atual no ranking Top 500 da TMDB">#${escapeHtml(movie.rank)} no ranking TMDB</span>`
+      : '';
+
+    const book1001BadgeHtml = movie.in_1001_2026
+      ? `<span class="book-1001-badge" title="Presente em 1001 Filmes para Ver Antes de Morrer (edição 2026)${movie.book_1001_num ? ` — nº ${escapeHtml(movie.book_1001_num)}` : ''}">
+           <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+             <path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a1 1 0 1 0 0-2H6a1 1 0 0 1 0-2h13a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H6Zm1 3h10v10H7V5Z"/>
+           </svg>
+           <span>1001 Filmes (2026)</span>
+         </span>`
+      : '';
+    
     el.movieStage.innerHTML = `
       ${singleBannerHtml}
       <article class="movie-hero${reveal ? ' is-revealing' : ''}" data-movie-id="${escapeHtml(movie.id)}">
@@ -1553,8 +1721,8 @@ function cancelPendingSpin() {
           </div>
 
           <div class="hero-details">
-            ${(rankBadgeHtml || stalePillHtml) ? `<div class="hero-eyebrow">${rankBadgeHtml}${stalePillHtml}</div>` : ''}
-
+            ${(rankBadgeHtml || book1001BadgeHtml || stalePillHtml) ? `<div class="hero-eyebrow">${rankBadgeHtml}${book1001BadgeHtml}${stalePillHtml}</div>` : ''}
+            
             <h2 class="movie-title">
               ${escapeHtml(movie.title)}
               ${movie.year ? `<span class="movie-year">(${movie.year})</span>` : ''}
@@ -1729,6 +1897,8 @@ function cancelPendingSpin() {
   function resetFilters() {
     filters.onlyStreaming = false;
     filters.includeRentBuy = false;
+    filters.only1001 = false;
+    if (el.filterOnly1001) el.filterOnly1001.checked = false;
     filters.providers.clear();
     filters.genres.clear();
     filters.countries.clear();
@@ -1797,6 +1967,13 @@ function cancelPendingSpin() {
     el.tabIgnored.setAttribute('aria-selected', String(!isWatched));
     el.listSortWrap.hidden = !isWatched;
 
+    const rankNum = item.rank || catalogMatch?.rank || null;
+      const rankPill = rankNum ? `<span class="list-rank-pill">#${escapeHtml(rankNum)}</span>` : '';
+      const isIn1001 = Boolean(item.in_1001_2026 || catalogMatch?.in_1001_2026);
+      const bookPill = isIn1001
+        ? `<span class="list-1001-pill" title="Presente em 1001 Filmes para Ver Antes de Morrer (2026)">1001 (2026)</span>`
+        : '';
+    
     const dict = isWatched ? state.watched : state.ignored;
     const query = (el.listSearch.value || '').trim().toLowerCase();
     const sortBy = el.listSort.value;
@@ -1902,6 +2079,7 @@ function cancelPendingSpin() {
             <h3 class="list-item-title">${escapeHtml(item.title)} ${item.year ? `<span style="color:var(--text-muted);font-weight:400;">(${item.year})</span>` : ''}</h3>
             <div class="list-item-meta">
               ${rankPill}
+              ${bookPill}
               <span>${isWatched ? 'Assistido' : 'Ignorado'} em ${formatDatePt(item.markedAt)}</span>
               ${item.vote_average ? `<span>TMDB ${Number(item.vote_average).toFixed(1)}</span>` : ''}
               ${scoreBadge}
@@ -1987,11 +2165,13 @@ function cancelPendingSpin() {
     const countries = new Set();
     const genres = new Set();
     let flatrateCount = 0;
+    let book1001Count = 0;
 
     for (const m of catalog.movies) {
       for (const c of m.origin_country) countries.add(c);
       for (const g of m.genres) genres.add(g);
       if ((m.watch_br?.flatrate || []).length > 0) flatrateCount++;
+      if (m.in_1001_2026) book1001Count++;
     }
 
     const sourceNames = {
@@ -2009,6 +2189,7 @@ function cancelPendingSpin() {
     el.catalogPending.textContent = `${getPendingPool().length}`;
     el.catalogCoverage.textContent = `${countries.size} países · ${genres.size} gêneros`;
     el.catalogFlatrateCount.textContent = `${flatrateCount}`;
+    if (el.catalog1001Count) el.catalog1001Count.textContent = `${book1001Count}`;
 
     el.backupWatched.textContent = `${watchedVals.length}`;
     el.backupRated.textContent = `${ratedCount}`;
@@ -2290,6 +2471,14 @@ function cancelPendingSpin() {
       filters.onlyStreaming = el.filterOnlyStreaming.checked;
       handleFilterChange();
     });
+
+    if (el.filterOnly1001) {
+      el.filterOnly1001.checked = false;
+      el.filterOnly1001.addEventListener('change', () => {
+        filters.only1001 = el.filterOnly1001.checked;
+        handleFilterChange();
+      });
+    }
 
     el.filterIncludeRentBuy.addEventListener('change', () => {
       filters.includeRentBuy = el.filterIncludeRentBuy.checked;

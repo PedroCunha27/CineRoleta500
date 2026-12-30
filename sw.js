@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinerolete-500-shell-v11';
+const CACHE_NAME = 'cinerolete-500-shell-v12';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -44,22 +44,6 @@ self.addEventListener('fetch', (event) => {
   // Never intercept TMDB API calls or external cross-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for top500.json so catalog updates appear immediately
-  if (url.pathname.endsWith('/data/top500.json') || url.pathname.endsWith('top500.json')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./data/top500.json', copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./data/top500.json'))
-    );
-    return;
-  }
-
   // Network-first for JSON catalogs so updates appear immediately
   if (
     url.pathname.endsWith('/data/top500.json') ||
@@ -83,7 +67,7 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  
+
   // Cache-first with background refresh for app shell
   event.respondWith(
     caches.match(request).then((cached) => {

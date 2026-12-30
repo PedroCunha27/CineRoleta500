@@ -479,6 +479,7 @@
   let filtersDirty = false;
   let lastPoolIdsKey = '';
   let toastTimer = null;
+  let toastInterval = null;
   let deferredInstallPrompt = null;
   let pendingImportPayload = null;
   let ratingTargetId = null;
@@ -602,6 +603,8 @@
     toast: document.getElementById('toast'),
     toastMessage: document.getElementById('toastMessage'),
     toastAction: document.getElementById('toastAction')
+    toastClose: document.getElementById('toastClose'),
+    toastProgress: document.getElementById('toastProgress')
   };
 
   /* -------------------- HELPERS -------------------- */
@@ -737,25 +740,80 @@
     return out.length > 0 ? out : ['tmdb'];
   }
 
+  const CHANNEL_REGEX = /\b(channel|canal|canais)\b/i;
+  const VARIANT_SUFFIX_REGEX = /\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad[-\s]?supported|padr[aã]o\s+com\s+an[uú]ncios|b[aá]sico\s+com\s+an[uú]ncios|com\s+an[uú]ncios|premium|standard|essential|basic|kids)\b/i;
+
+  function canonicalizeProviderName(rawName) {
+    const cleaned = sanitizeText(rawName).replace(/\s+/g, ' ');
+    if (!cleaned || CHANNEL_REGEX.test(cleaned)) return '';
+    const lower = cleaned.toLowerCase();
+
+    if (lower.includes('netflix')) return 'Netflix';
+    if (lower.includes('amazon prime video') || lower === 'prime video' || lower.startsWith('prime video ')) {
+      return 'Amazon Prime Video';
+    }
+    if (lower === 'disney plus' || lower.startsWith('disney+') || lower.startsWith('disney plus')) {
+      return 'Disney+';
+    }
+    if (/^(hbo\s+)?max(\b|\s|$)/i.test(cleaned) || lower === 'hbo go') {
+      return 'HBO Max';
+    }
+    if (lower.startsWith('apple tv+') || lower.startsWith('apple tv plus')) {
+      return 'Apple TV+';
+    }
+    if (/^paramount(\s*\+|\s+plus|\s+premium|\s+essential|\s+basic|\s+standard|$)/i.test(cleaned)) {
+      return 'Paramount+';
+    }
+    if (lower.startsWith('globoplay')) return 'Globoplay';
+    if (lower.startsWith('telecine')) return 'Telecine';
+    if (lower.includes('google play movies') || lower.includes('google play filmes')) {
+      return 'Google Play Filmes';
+    }
+    if (lower.startsWith('mercado play')) return 'Mercado Play';
+    if (lower.startsWith('mubi')) return 'MUBI';
+    if (lower.startsWith('looke')) return 'Looke';
+    if (lower.startsWith('crunchyroll')) return 'Crunchyroll';
+
+    return cleaned
+      .replace(/\s*[-–(]?\s*\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad[-\s]?supported|padr[aã]o\s+com\s+an[uú]ncios|b[aá]sico\s+com\s+an[uú]ncios|com\s+an[uú]ncios|premium|standard|essential|basic|kids)\b\s*\)?\s*$/gi, '')
+      .replace(/\s+[-–]\s*$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function cleanProviderList(list) {
     if (!Array.isArray(list)) return [];
-    const seen = new Set();
-    const out = [];
+    const byKey = new Map();
     for (const p of list) {
       if (!p) continue;
-      const name = sanitizeText(p.name || p.provider_name);
-      if (!name) continue;
-      if (/\b(channel|canal|amazon channel|apple tv channel)\b/i.test(name)) continue;
-      const key = normalizeSearch(name);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({
-        id: Number(p.id || p.provider_id) || 0,
-        name,
-        logo_path: p.logo_path || null
-      });
+      const raw = sanitizeText(p.name || p.provider_name);
+      if (!raw || CHANNEL_REGEX.test(raw)) continue;
+      const canonical = canonicalizeProviderName(raw);
+      if (!canonical) continue;
+      const key = normalizeSearch(canonical);
+      const score = raw.toLowerCase() === canonical.toLowerCase()
+        ? 3
+        : (!VARIANT_SUFFIX_REGEX.test(raw) ? 2 : 1);
+      const existing = byKey.get(key);
+      if (!existing) {
+        byKey.set(key, {
+          id: Number(p.id || p.provider_id) || 0,
+          name: canonical,
+          logo_path: p.logo_path || null,
+          _score: score
+        });
+      } else if (score > existing._score) {
+        byKey.set(key, {
+          id: Number(p.id || p.provider_id) || existing.id,
+          name: canonical,
+          logo_path: p.logo_path || existing.logo_path,
+          _score: score
+        });
+      } else if (!existing.logo_path && p.logo_path) {
+        existing.logo_path = p.logo_path;
+      }
     }
-    return out;
+    return Array.from(byKey.values()).map(({ _score, ...item }) => item);
   }
 
   function normalizeAwards(rawAwards) {
@@ -910,7 +968,9 @@
           collection: validCol,
           onlyStreaming: typeof f.onlyStreaming === 'boolean' ? f.onlyStreaming : true,
           includeRentBuy: typeof f.includeRentBuy === 'boolean' ? f.includeRentBuy : false,
-          providers: Array.isArray(f.providers) ? f.providers : [],
+          providers: Array.isArray(f.providers)
+          ? [...new Set(f.providers.map(canonicalizeProviderName).filter(Boolean))]
+          : [],
           genres: Array.isArray(f.genres) ? f.genres : [],
           countries: Array.isArray(f.countries) ? f.countries : [],
           decades: Array.isArray(f.decades) ? f.decades.map(String) : [],
@@ -1248,7 +1308,7 @@
 
     if (markDirty) {
       filtersDirty = true;
-      const newKey = pool.map((m) => m.id).sort((a, b) => a - b).join(',');
+      const newKey = pool.map((m) => String(m.id)).sort().join(',')
       if (newKey !== lastPoolIdsKey && !isSpinning) {
         lastPoolIdsKey = newKey;
         buildReelPreview(pool, currentMovie);
@@ -1425,7 +1485,7 @@
 
     filtersDirty = false;
     openAwardKey = null;
-    lastPoolIdsKey = pool.map((m) => m.id).sort((a, b) => a - b).join(',');
+    lastPoolIdsKey = pool.map((m) => String(m.id)).sort().join(',')
 
     // Pick winner avoiding repeating currentMovie when pool > 1
     let candidates = pool;
@@ -1743,7 +1803,7 @@
       </div>` : '';
 
     const bannerHtml = singleBanner
-      ? '<div class="single-movie-banner">Único filme pendente nesta combinação de filtros</div>'
+      ? '<div class="single-movie-banner">Único filme não assistido nesta combinação de filtros</div>'
       : '';
 
     el.movieStage.innerHTML = `
@@ -1865,10 +1925,28 @@
     vibrate(type === 'watched' ? [20, 30, 20] : 22);
 
     if (type === 'watched') {
-      markWatched(movie);
+      markWatched(movie, { silent: true });
     } else {
-      markIgnored(movie);
+      markIgnored(movie, { silent: true });
     }
+
+    const notify = () => {
+      if (type === 'watched') {
+        showToast(`"${movie.title}" adicionado aos Assistidos.`, {
+          actionLabel: 'Avaliar',
+          onAction: () => openRatingModal(movie.id),
+          duration: 5000,
+          countdown: true
+        });
+      } else {
+        showToast(`"${movie.title}" ignorado.`, {
+          actionLabel: 'Desfazer',
+          onAction: () => undoIgnored(movie.id),
+          duration: 5000,
+          countdown: true
+        });
+      }
+    };
 
     const doAdvance = () => {
       renderAll();
@@ -1880,6 +1958,7 @@
         buildReelPreview([]);
         renderEmptyStage();
       }
+      notify();
     };
 
     if (prefersReducedMotion() || !hero) {
@@ -1895,30 +1974,36 @@
     }, STAMP_HOLD_MS);
   }
 
-  function markWatched(movie) {
+  function markWatched(movie, { silent = false } = {}) {
     const idStr = String(movie.id);
     state.ignored = state.ignored.filter((i) => String(i.id) !== idStr);
     state.watched = state.watched.filter((i) => String(i.id) !== idStr);
     state.watched.unshift(buildSnapshot(movie, { rating: null }));
     saveState();
-    showToast(`"${movie.title}" adicionado aos Assistidos.`, {
-      actionLabel: 'Avaliar',
-      onAction: () => openRatingModal(movie.id),
-      duration: 5000
-    });
+    if (!silent) {
+      showToast(`"${movie.title}" adicionado aos Assistidos.`, {
+        actionLabel: 'Avaliar',
+        onAction: () => openRatingModal(movie.id),
+        duration: 5000,
+        countdown: true
+      });
+    }
   }
 
-  function markIgnored(movie) {
+  function markIgnored(movie, { silent = false } = {}) {
     const idStr = String(movie.id);
     state.watched = state.watched.filter((i) => String(i.id) !== idStr);
     state.ignored = state.ignored.filter((i) => String(i.id) !== idStr);
     state.ignored.unshift(buildSnapshot(movie));
     saveState();
-    showToast(`"${movie.title}" ignorado.`, {
-      actionLabel: 'Desfazer',
-      onAction: () => undoIgnored(movie.id),
-      duration: 5000
-    });
+    if (!silent) {
+      showToast(`"${movie.title}" ignorado.`, {
+        actionLabel: 'Desfazer',
+        onAction: () => undoIgnored(movie.id),
+        duration: 5000,
+        countdown: true
+      });
+    }
   }
 
   function undoWatched(movieId) {
@@ -2077,8 +2162,8 @@
     const pendingAll = getPendingMovies('all').length;
     el.navWatchedCount.textContent = String(state.watched.length);
     el.pendingSummary.textContent = pendingAll === 1
-      ? '1 filme pendente'
-      : `${pendingAll} pendentes`;
+      ? '1 filme não assistido'
+      : `${pendingAll} não assistidos`;
     el.demoBanner.hidden = !catalog.isDemo;
     if (catalog.isDemo) el.demoBannerCount.textContent = String(catalog.movies.length);
   }
@@ -2264,24 +2349,57 @@
   }
 
   /* -------------------- TOAST -------------------- */
-  function showToast(message, { actionLabel = null, onAction = null, duration = 3600 } = {}) {
+  function hideToast() {
     if (toastTimer) clearTimeout(toastTimer);
+    if (toastInterval) clearInterval(toastInterval);
+    toastTimer = null;
+    toastInterval = null;
+    el.toast.classList.remove('is-counting');
+    el.toast.hidden = true;
+  }
+
+  function showToast(message, { actionLabel = null, onAction = null, duration = 3600, countdown = false } = {}) {
+    hideToast();
     el.toastMessage.textContent = message;
+
+    const totalSec = Math.max(1, Math.round(duration / 1000));
+    let remaining = totalSec;
+
     if (actionLabel && typeof onAction === 'function') {
-      el.toastAction.textContent = actionLabel;
+      el.toastAction.textContent = countdown ? `${actionLabel} (${remaining}s)` : actionLabel;
       el.toastAction.hidden = false;
       el.toastAction.onclick = () => {
-        el.toast.hidden = true;
+        hideToast();
         onAction();
       };
     } else {
       el.toastAction.hidden = true;
       el.toastAction.onclick = null;
     }
+
+    if (el.toastClose) {
+      el.toastClose.onclick = hideToast;
+    }
+
+    el.toast.style.setProperty('--toast-duration', `${duration}ms`);
     el.toast.hidden = false;
-    toastTimer = setTimeout(() => {
-      el.toast.hidden = true;
-    }, duration);
+
+    if (el.toastProgress) {
+      el.toast.classList.remove('is-counting');
+      void el.toastProgress.offsetWidth;
+      el.toast.classList.add('is-counting');
+    }
+
+    if (countdown && actionLabel && typeof onAction === 'function') {
+      toastInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          el.toastAction.textContent = `${actionLabel} (${remaining}s)`;
+        }
+      }, 1000);
+    }
+
+    toastTimer = setTimeout(hideToast, duration);
   }
 
   /* -------------------- NAVIGATION -------------------- */
@@ -2604,7 +2722,7 @@
     renderAll();
 
     const pool = buildPool();
-    lastPoolIdsKey = pool.map((m) => m.id).sort((a, b) => a - b).join(',');
+    lastPoolIdsKey = pool.map((m) => String(m.id)).sort().join(',')
     if (pool.length > 0) {
       spinRoulette({ instant: true });
     } else {

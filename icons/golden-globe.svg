@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Globo dourado">
+  <defs>
+    <radialGradient id="gg-sphere" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff8cc" />
+      <stop offset="28%" stop-color="#f5d15e" />
+      <stop offset="68%" stop-color="#c38714" />
+      <stop offset="100%" stop-color="#5d3a04" />
+    </radialGradient>
+    <linearGradient id="gg-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e4606" />
+      <stop offset="28%" stop-color="#fae07c" />
+      <stop offset="52%" stop-color="#fff5c4" />
+      <stop offset="78%" stop-color="#cb921c" />
+      <stop offset="100%" stop-color="#5e3a04" />
+    </linearGradient>
+    <linearGradient id="gg-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090d14" />
+      <stop offset="30%" stop-color="#3c4654" />
+      <stop offset="60%" stop-color="#171f2a" />
+      <stop offset="100%" stop-color="#070a0f" />
+    </linearGradient>
+    <radialGradient id="gg-glow" cx="50%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#ffe78a" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#ffe78a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="32" cy="24" r="22" fill="url(#gg-glow)" />
+
+  
+  <ellipse cx="32" cy="58.5" rx="16.5" ry="2.7" fill="#000" fill-opacity="0.45" />
+  <path d="M18 51.5 h28 l1.8 5.8 c0 1.4-7.1 2.4-15.8 2.4 s-15.8-1-15.8-2.4 Z" fill="url(#gg-base)" stroke="#080b11" stroke-width="0.6" />
+  <ellipse cx="32" cy="51.5" rx="14" ry="2" fill="url(#gg-gold)" stroke="#5e3a04" stroke-width="0.45" />
+  <path d="M23.5 41.5 h17 l1.8 9.2 c0 1-4.6 1.7-10.3 1.7 s-10.3-0.7-10.3-1.7 Z" fill="url(#gg-gold)" stroke="#5e3a04" stroke-width="0.6" />
+  <ellipse cx="32" cy="41.5" rx="8.5" ry="1.4" fill="#fff2b3" stroke="#6d4706" stroke-width="0.45" />
+
+  
+  <circle cx="32" cy="23.5" r="16.8" fill="url(#gg-sphere)" stroke="#5a3804" stroke-width="0.9" />
+
+  
+  <g fill="none" stroke="#684206" stroke-width="1" stroke-opacity="0.62">
+    <ellipse cx="32" cy="23.5" rx="16.8" ry="5.8" transform="rotate(-12 32 23.5)" />
+    <ellipse cx="32" cy="23.5" rx="15.2" ry="3.2" transform="translate(0 -6.4) rotate(-12 32 23.5)" />
+    <ellipse cx="32" cy="23.5" rx="14.5" ry="3" transform="translate(0 6.4) rotate(-12 32 23.5)" />
+    <ellipse cx="32" cy="23.5" rx="7.6" ry="16.7" transform="rotate(-12 32 23.5)" />
+    <path d="M32 6.8 L32 40.2" transform="rotate(-12 32 23.5)" />
+  </g>
+
+  
+  <path d="M13.5 29.8 C19.5 34.8 43.2 29.2 49.8 18.2" fill="none" stroke="#5b3904" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M13.5 29.8 C19.5 34.8 43.2 29.2 49.8 18.2" fill="none" stroke="url(#gg-gold)" stroke-width="2.1" stroke-linecap="round" />
+  <path d="M14.2 29.5 C20 34.1 42.6 28.8 49.1 18.6" fill="none" stroke="#fffbe0" stroke-width="0.7" stroke-linecap="round" stroke-opacity="0.8" />
+
+  
+  <ellipse cx="25.5" cy="14.8" rx="4.2" ry="2.5" transform="rotate(-32 25.5 14.8)" fill="#ffffff" fill-opacity="0.58" />
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Palma dourada">
+  <defs>
+    <linearGradient id="can-leaf-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4bd" />
+      <stop offset="42%" stop-color="#e5b336" />
+      <stop offset="100%" stop-color="#7c5209" />
+    </linearGradient>
+    <linearGradient id="can-leaf-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="45%" stop-color="#cc921d" />
+      <stop offset="100%" stop-color="#694205" />
+    </linearGradient>
+    <linearGradient id="can-stem" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5e3a04" />
+      <stop offset="50%" stop-color="#f7da74" />
+      <stop offset="100%" stop-color="#fff4c4" />
+    </linearGradient>
+    <radialGradient id="can-glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#ffe785" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffe785" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="32" cy="30" r="24" fill="url(#can-glow)" />
+
+  
+  <g stroke="#5e3c05" stroke-width="0.6" stroke-linejoin="round">
+    <path d="M29 49 C20 48 12 44 8 39 C15 41 23 43 30 46 Z" fill="url(#can-leaf-b)" />
+    <path d="M31 43 C20 40 12 34 8 27 C16 30 24 34 32 40 Z" fill="url(#can-leaf-a)" />
+    <path d="M33 36 C21 31 13 24 10 16 C18 21 26 26 34 33 Z" fill="url(#can-leaf-b)" />
+    <path d="M36 29 C26 23 20 15 18 8 C25 14 31 20 37 26 Z" fill="url(#can-leaf-a)" />
+    <path d="M40 22 C33 15 29 9 28 4 C34 9 38 14 41 20 Z" fill="url(#can-leaf-b)" />
+
+    
+    <path d="M33 49 C43 49 52 46 57 41 C49 43 41 44 33 46 Z" fill="url(#can-leaf-a)" />
+    <path d="M34 42 C45 41 53 36 58 29 C49 32 41 35 34 39 Z" fill="url(#can-leaf-b)" />
+    <path d="M37 35 C47 32 54 25 57 18 C49 23 42 27 36 32 Z" fill="url(#can-leaf-a)" />
+    <path d="M40 27 C48 22 53 15 54 9 C48 15 43 20 39 24 Z" fill="url(#can-leaf-b)" />
+    <path d="M43 19 C48 13 50 8 49 4 C46 9 43 13 41 17 Z" fill="url(#can-leaf-a)" />
+  </g>
+
+  
+  <path d="M18 59 C23 53 29 45 34 34 C38 25 42 15 45 5" fill="none" stroke="#5b3904" stroke-width="4.2" stroke-linecap="round" />
+  <path d="M18 59 C23 53 29 45 34 34 C38 25 42 15 45 5" fill="none" stroke="url(#can-stem)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M18.6 58.2 C23.6 52.2 29.4 44.3 34.2 33.6 C38 25 41.8 15.6 44.6 6" fill="none" stroke="#fff9d6" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.75" />
+</svg>

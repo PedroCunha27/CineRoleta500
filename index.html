@@ -126,7 +126,9 @@
                       <span class="multi-panel-info" id="msCount-provider">0 selecionados</span>
                       <button type="button" class="multi-panel-clear" id="msClear-provider">Limpar</button>
                     </div>
-                    <input type="search" class="multi-search" id="msSearch-provider" placeholder="Buscar streaming…" aria-label="Buscar streaming">
+                    <div class="multi-search-wrap">
+                      <input type="search" class="multi-search" id="msSearch-provider" placeholder="Buscar streaming…" aria-label="Buscar streaming">
+                    </div>
                     <div class="multi-options" id="msOptions-provider" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-provider">Concluir</button>
@@ -148,7 +150,9 @@
                       <span class="multi-panel-info" id="msCount-genre">0 selecionados</span>
                       <button type="button" class="multi-panel-clear" id="msClear-genre">Limpar</button>
                     </div>
-                    <input type="search" class="multi-search" id="msSearch-genre" placeholder="Buscar gênero…" aria-label="Buscar gênero">
+                    <div class="multi-search-wrap">
+                      <input type="search" class="multi-search" id="msSearch-genre" placeholder="Buscar gênero…" aria-label="Buscar gênero">
+                    </div>
                     <div class="multi-options" id="msOptions-genre" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-genre">Concluir</button>
@@ -170,7 +174,9 @@
                       <span class="multi-panel-info" id="msCount-country">0 selecionados</span>
                       <button type="button" class="multi-panel-clear" id="msClear-country">Limpar</button>
                     </div>
-                    <input type="search" class="multi-search" id="msSearch-country" placeholder="Buscar país…" aria-label="Buscar país">
+                    <div class="multi-search-wrap">
+                      <input type="search" class="multi-search" id="msSearch-country" placeholder="Buscar país…" aria-label="Buscar país
+                    </div>
                     <div class="multi-options" id="msOptions-country" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-country">Concluir</button>
@@ -235,7 +241,7 @@
             <div class="roulette-marker" id="rouletteMarker" aria-hidden="true"></div>
             <div class="roulette-track" id="rouletteTrack"></div>
             <div class="roulette-empty" id="rouletteEmpty" hidden>
-              Nenhum filme pendente combina com os filtros atuais.
+              Nenhum filme não assistido combina com os filtros atuais.
             </div>
             <span class="roulette-skip-hint" id="rouletteSkipHint" hidden>Toque para parar</span>
           </div>
@@ -309,7 +315,7 @@
               <div><dt>Top 500 TMDB</dt><dd id="catalogTmdbCount">0</dd></div>
               <div><dt>1001 Filmes (2026)</dt><dd id="catalog1001Count">0</dd></div>
               <div><dt>Oscar (principais)</dt><dd id="catalogOscarCount">0</dd></div>
-              <div><dt>Pendentes (Todas)</dt><dd id="catalogPending">0</dd></div>
+              <div><dt>Não Assistidos (Todas)</dt><dd id="catalogPending">0</dd></div>
               <div><dt>Com assinatura no BR</dt><dd id="catalogFlatrateCount">0</dd></div>
               <div><dt>Países únicos</dt><dd id="catalogCoverage">0</dd></div>
             </dl>
@@ -426,10 +432,18 @@
     </div>
   </dialog>
 
-  <!-- ==================== TOAST ==================== -->
+<!-- ==================== TOAST ==================== -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
-    <span id="toastMessage"></span>
-    <button type="button" class="toast-action" id="toastAction" hidden>Desfazer</button>
+    <div class="toast-body">
+      <span class="toast-message" id="toastMessage"></span>
+      <div class="toast-controls">
+        <button type="button" class="toast-action" id="toastAction" hidden>Desfazer</button>
+        <button type="button" class="toast-close" id="toastClose" aria-label="Fechar aviso">✕</button>
+      </div>
+    </div>
+    <div class="toast-progress-track" aria-hidden="true">
+      <span class="toast-progress" id="toastProgress"></span>
+    </div>
   </div>
 
   <script src="./app.js" defer></script>

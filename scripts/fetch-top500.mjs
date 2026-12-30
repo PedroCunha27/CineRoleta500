@@ -33,7 +33,17 @@ const SPECIAL_1001_MAP = {
   'A BOUT DE SOUFFLE|1959': [{ title: 'Breathless', year: 1960 }],
   'LE VOYAGE DANS LA LUNE|1902': [{ title: 'A Trip to the Moon', year: 1902 }],
   'THE BICYCLE THIEF|1948': [{ title: 'Bicycle Thieves', year: 1948 }],
-  'OAKLAHOMA!|1955': [{ title: 'Oklahoma!', year: 1955 }]
+  'OAKLAHOMA!|1955': [{ title: 'Oklahoma!', year: 1955 }],
+  // 3 títulos que não resolviam automaticamente:
+  'JEANNE DIELMAN, 23, QUAI DU COMMERCE, 1080 BRUXELLES|1975': [
+    { title: 'Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles', year: 1975, tmdbId: 44012, mediaType: 'movie' }
+  ],
+  'LOVERS ROCK|2020': [
+    { title: 'Lovers Rock', year: 2020, imdbId: 'tt10551102', tmdbId: 1827571, mediaType: 'movie' }
+  ],
+  'THE SORROW AND THE PITY|1969': [
+    { title: 'The Sorrow and the Pity', year: 1969, imdbId: 'tt0066904', tmdbId: 128062, mediaType: 'tv' }
+  ]
 };
 
 const OSCAR_DETAIL_PT = {
@@ -98,19 +108,93 @@ function normText(s) {
     .toLowerCase();
 }
 
+// ==================== LIMPEZA E PADRONIZAÇÃO DE STREAMINGS ====================
+const CHANNEL_REGEX = /\b(channel|canal|canais)\b/i;
+const VARIANT_SUFFIX_REGEX = /\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad[-\s]?supported|padr[aã]o\s+com\s+an[uú]ncios|b[aá]sico\s+com\s+an[uú]ncios|com\s+an[uú]ncios|premium|standard|essential|basic|kids)\b/i;
+
+function canonicalizeProviderName(rawName) {
+  const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
+  if (!cleaned) return null;
+  if (CHANNEL_REGEX.test(cleaned)) return null;
+
+  const lower = cleaned.toLowerCase();
+
+  if (lower.includes('netflix')) return 'Netflix';
+  if (lower.includes('amazon prime video') || lower === 'prime video' || lower.startsWith('prime video ')) {
+    return 'Amazon Prime Video';
+  }
+  if (lower === 'disney plus' || lower.startsWith('disney+') || lower.startsWith('disney plus')) {
+    return 'Disney+';
+  }
+  if (/^(hbo\s+)?max(\b|\s|$)/i.test(cleaned) || lower === 'hbo go') {
+    return 'HBO Max';
+  }
+  if (lower.startsWith('apple tv+') || lower.startsWith('apple tv plus')) {
+    return 'Apple TV+';
+  }
+  if (/^paramount(\s*\+|\s+plus|\s+premium|\s+essential|\s+basic|\s+standard|$)/i.test(cleaned)) {
+    return 'Paramount+';
+  }
+  if (lower.startsWith('globoplay')) return 'Globoplay';
+  if (lower.startsWith('telecine')) return 'Telecine';
+  if (lower.includes('google play movies') || lower.includes('google play filmes')) {
+    return 'Google Play Filmes';
+  }
+  if (lower.startsWith('mercado play')) return 'Mercado Play';
+  if (lower.startsWith('mubi')) return 'MUBI';
+  if (lower.startsWith('looke')) return 'Looke';
+  if (lower.startsWith('crunchyroll')) return 'Crunchyroll';
+
+  const stripped = cleaned
+    .replace(/\s*[-–(]?\s*\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad[-\s]?supported|padr[aã]o\s+com\s+an[uú]ncios|b[aá]sico\s+com\s+an[uú]ncios|com\s+an[uú]ncios|premium|standard|essential|basic|kids)\b\s*\)?\s*$/gi, '')
+    .replace(/\s+[-–]\s*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return stripped || null;
+}
+
+function providerQualityScore(rawName, canonical) {
+  if (rawName.toLowerCase() === canonical.toLowerCase()) return 3;
+  if (!VARIANT_SUFFIX_REGEX.test(rawName)) return 2;
+  return 1;
+}
+
 function cleanProviders(list) {
   if (!Array.isArray(list)) return [];
-  const seen = new Set();
-  const out = [];
+  const byKey = new Map();
+
   for (const p of list) {
-    if (!p || !p.provider_name) continue;
-    if (/\b(channel|canal|amazon channel|apple tv channel)\b/i.test(p.provider_name)) continue;
-    const key = normText(p.provider_name);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push({ id: p.provider_id, name: p.provider_name.trim(), logo_path: p.logo_path || null });
+    const raw = String(p?.provider_name || '').trim();
+    if (!raw || CHANNEL_REGEX.test(raw)) continue;
+
+    const canonical = canonicalizeProviderName(raw);
+    if (!canonical) continue;
+
+    const key = normText(canonical);
+    const score = providerQualityScore(raw, canonical);
+    const existing = byKey.get(key);
+
+    if (!existing) {
+      byKey.set(key, {
+        id: p.provider_id ?? null,
+        name: canonical,
+        logo_path: p.logo_path || null,
+        _score: score
+      });
+    } else if (score > existing._score) {
+      byKey.set(key, {
+        id: p.provider_id ?? existing.id,
+        name: canonical,
+        logo_path: p.logo_path || existing.logo_path,
+        _score: score
+      });
+    } else if (!existing.logo_path && p.logo_path) {
+      existing.logo_path = p.logo_path;
+    }
   }
-  return out;
+
+  return Array.from(byKey.values()).map(({ _score, ...item }) => item);
 }
 
 function detectDelimiter(text) {
@@ -363,7 +447,13 @@ async function read1001FromCsv() {
       const k = `${normText(item.title)}|${item.year}`;
       if (!seen.has(k)) {
         seen.add(k);
-        entries.push({ title: item.title, year: item.year, tmdbId });
+        entries.push({
+          title: item.title,
+          year: item.year,
+          tmdbId: item.tmdbId || tmdbId || null,
+          imdbId: item.imdbId || null,
+          mediaType: item.mediaType || 'movie'
+        });
       }
     }
   }
@@ -424,14 +514,27 @@ async function resolveTmdbBySearch(title, year, cache) {
   return null;
 }
 
-async function resolveTmdbByImdb(imdbId, cache) {
-  const key = `imdb|${imdbId}`;
+async function resolveMediaByImdb(imdbId, cache) {
+  const key = `imdb_media|${imdbId}`;
   if (Object.prototype.hasOwnProperty.call(cache, key) && cache[key]) return cache[key];
   const data = await tmdbGet(`/find/${encodeURIComponent(imdbId)}`, { external_source: 'imdb_id' });
-  const id = data.movie_results?.[0]?.id || null;
-  if (id) cache[key] = id;
-  return id;
+  const movieId = data.movie_results?.[0]?.id || null;
+  if (movieId) {
+    const found = { tmdbId: movieId, mediaType: 'movie' };
+    cache[key] = found;
+    return found;
+  }
+  const tvId = data.tv_results?.[0]?.id || null;
+  if (tvId) {
+    const found = { tmdbId: tvId, mediaType: 'tv' };
+    cache[key] = found;
+    return found;
+  }
+  return null;
 }
+
+const makeCatalogKey = (tmdbId, mediaType = 'movie') =>
+  mediaType === 'tv' ? `tv-${tmdbId}` : tmdbId;
 
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
@@ -509,11 +612,30 @@ async function main() {
   try {
     const entries1001 = await read1001FromCsv();
     console.log(`Entradas carregadas do CSV 1001: ${entries1001.length}`);
+  const mediaByKey = new Map();
+  // ...dentro do try de 3/5:
     await runPool(entries1001, CONCURRENCY, async (item) => {
       try {
-        const id = item.tmdbId || await resolveTmdbBySearch(item.title, item.year, cache);
-        if (id) ids1001.add(id);
-        else unresolved1001.push(`${item.title} (${item.year})`);
+        let resolved = null;
+
+        if (item.imdbId) {
+          resolved = await resolveMediaByImdb(item.imdbId, cache);
+        }
+        if (!resolved && item.tmdbId) {
+          resolved = { tmdbId: item.tmdbId, mediaType: item.mediaType || 'movie' };
+        }
+        if (!resolved) {
+          const id = await resolveTmdbBySearch(item.title, item.year, cache);
+          if (id) resolved = { tmdbId: id, mediaType: 'movie' };
+        }
+
+        if (resolved) {
+          const key = makeCatalogKey(resolved.tmdbId, resolved.mediaType);
+          ids1001.add(key);
+          mediaByKey.set(key, resolved);
+        } else {
+          unresolved1001.push(`${item.title} (${item.year})`);
+        }
       } catch (err) {
         unresolved1001.push(`${item.title} (${item.year}) [erro: ${err.message}]`);
       }
@@ -611,20 +733,33 @@ async function main() {
   const allIds = Array.from(new Set([...top500Ids, ...ids1001, ...idsOscarMain]));
   console.log(`5/5 Buscando detalhes na TMDB para ${allIds.length} filmes únicos…`);
 
-  const detailsList = await runPool(allIds, CONCURRENCY, async (id, i) => {
+  const detailsList = await runPool(allIds, CONCURRENCY, async (catalogKey, i) => {
     if ((i + 1) % 100 === 0) console.log(`  Progresso TMDB: ${i + 1}/${allIds.length}`);
+    const meta = mediaByKey.get(catalogKey) || (
+      typeof catalogKey === 'string' && catalogKey.startsWith('tv-')
+        ? { tmdbId: Number(catalogKey.slice(3)), mediaType: 'tv' }
+        : { tmdbId: Number(catalogKey), mediaType: 'movie' }
+    );
+    const isTv = meta.mediaType === 'tv';
+    const endpoint = isTv ? `/tv/${meta.tmdbId}` : `/movie/${meta.tmdbId}`;
+
     try {
-      const d = await tmdbGet(`/movie/${id}`, {
+      const d = await tmdbGet(endpoint, {
         language: 'pt-BR',
         append_to_response: 'credits,watch/providers,external_ids'
       });
       let overview = (d.overview || '').trim();
       if (!overview) {
-        const en = await tmdbGet(`/movie/${id}`, { language: 'en-US' }).catch(() => null);
+        const en = await tmdbGet(endpoint, { language: 'en-US' }).catch(() => null);
         overview = (en?.overview || '').trim();
       }
       const br = d['watch/providers']?.results?.BR || {};
-      const directors = (d.credits?.crew || []).filter((c) => c.job === 'Director').map((c) => c.name);
+      const directors = isTv
+        ? Array.from(new Set([
+            ...(d.created_by || []).map((c) => c.name),
+            ...(d.credits?.crew || []).filter((c) => c.job === 'Director' || c.job === 'Series Director').map((c) => c.name)
+          ].filter(Boolean)))
+        : (d.credits?.crew || []).filter((c) => c.job === 'Director').map((c) => c.name);
       const cast = (d.credits?.cast || []).slice(0, 4).map((c) => ({
         name: c.name,
         character: c.character || '',
@@ -634,11 +769,17 @@ async function main() {
         ? d.origin_country
         : (d.production_countries || []).map((c) => c.iso_3166_1);
       const imdbId = d.external_ids?.imdb_id || d.imdb_id || null;
+      const releaseDate = isTv ? (d.first_air_date || null) : (d.release_date || null);
+      const runtime = isTv
+        ? (Array.isArray(d.episode_run_time) && d.episode_run_time.length && d.number_of_episodes
+            ? d.episode_run_time[0] * d.number_of_episodes
+            : (d.episode_run_time?.[0] || null))
+        : (d.runtime || null);
 
       const sources = [];
-      if (top500Rank.has(id)) sources.push('tmdb');
-      if (ids1001.has(id)) sources.push('1001');
-      if (idsOscarMain.has(id)) sources.push('oscar');
+      if (!isTv && top500Rank.has(meta.tmdbId)) sources.push('tmdb');
+      if (ids1001.has(catalogKey)) sources.push('1001');
+      if (!isTv && idsOscarMain.has(meta.tmdbId)) sources.push('oscar');
 
       const awards = {};
       if (imdbId && oscarByImdb.has(imdbId)) {
@@ -646,30 +787,32 @@ async function main() {
         o.details.sort((a, b) => Number(b.winner) - Number(a.winner));
         awards.oscar = { wins: o.wins, noms: o.noms, details: o.details };
       }
-      const cannes = cannesByTmdb.get(String(id)) || (imdbId ? cannesByImdb.get(imdbId) : null);
+      const cannes = (!isTv ? cannesByTmdb.get(String(meta.tmdbId)) : null) || (imdbId ? cannesByImdb.get(imdbId) : null);
       if (cannes) {
         cannes.details.sort((a, b) => Number(b.winner) - Number(a.winner));
         awards.cannes = { wins: cannes.wins, noms: cannes.noms, details: cannes.details };
       }
-      const globe = globeByTmdb.get(String(id)) || (imdbId ? globeByImdb.get(imdbId) : null);
+      const globe = (!isTv ? globeByTmdb.get(String(meta.tmdbId)) : null) || (imdbId ? globeByImdb.get(imdbId) : null);
       if (globe) {
         globe.details.sort((a, b) => Number(b.winner) - Number(a.winner));
         awards.golden_globe = { wins: globe.wins, noms: globe.noms, details: globe.details };
       }
 
       return {
-        id: d.id,
-        rank: top500Rank.has(id) ? top500Rank.get(id) : null,
+        id: isTv ? `tv-${d.id}` : d.id,
+        tmdb_id: d.id,
+        media_type: isTv ? 'tv' : 'movie',
+        rank: !isTv && top500Rank.has(meta.tmdbId) ? top500Rank.get(meta.tmdbId) : null,
         sources,
-        oscar_categories: Array.from(oscarCatsByTmdb.get(id) || []),
+        oscar_categories: !isTv ? Array.from(oscarCatsByTmdb.get(meta.tmdbId) || []) : [],
         imdb_id: imdbId,
-        title: d.title || d.original_title,
-        original_title: d.original_title || d.title,
-        year: d.release_date ? Number(d.release_date.slice(0, 4)) : null,
-        release_date: d.release_date || null,
+        title: (isTv ? d.name : d.title) || (isTv ? d.original_name : d.original_title),
+        original_title: (isTv ? d.original_name : d.original_title) || (isTv ? d.name : d.title),
+        year: releaseDate ? Number(releaseDate.slice(0, 4)) : null,
+        release_date: releaseDate,
         vote_average: d.vote_average || 0,
         vote_count: d.vote_count || 0,
-        runtime: d.runtime || null,
+        runtime,
         genres: (d.genres || []).map((g) => g.name),
         origin_countries: countries,
         overview,
@@ -687,7 +830,7 @@ async function main() {
         awards
       };
     } catch (err) {
-      console.warn(`Erro no filme ${id}:`, err.message);
+      console.warn(`Erro no item ${catalogKey}:`, err.message);
       return null;
     }
   });

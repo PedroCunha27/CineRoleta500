@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" role="img" aria-label="Palma dourada estilo Cannes">
+  <defs>
+    <linearGradient id="cg-gold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a5e07" />
+      <stop offset="28%" stop-color="#e5b324" />
+      <stop offset="52%" stop-color="#fff4b5" />
+      <stop offset="76%" stop-color="#cf960f" />
+      <stop offset="100%" stop-color="#9e6d08" />
+    </linearGradient>
+    <linearGradient id="cg-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2ad" />
+      <stop offset="55%" stop-color="#dfb020" />
+      <stop offset="100%" stop-color="#8a5c06" />
+    </linearGradient>
+    <linearGradient id="cg-stem" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c5206" />
+      <stop offset="40%" stop-color="#ffe888" />
+      <stop offset="100%" stop-color="#a8750b" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#cg-leaf)" stroke="#7c5305" stroke-width="0.28">
+    <path d="M18 39 C13 33 10 27 11 21 C15 26 18 31 20 37 Z" />
+    <path d="M22 35 C17 28 15 21 16 14 C20 20 23 27 24 33 Z" />
+    <path d="M26 31 C22 23 21 15 23 9 C26 15 28 22 28 29 Z" />
+    <path d="M31 27 C28 19 28 12 31 6 C33 13 34 19 33 25 Z" />
+    <path d="M36 24 C34 16 36 10 39 5 C40 11 39 17 38 22 Z" />
+    <path d="M41 21 C40 14 43 9 47 5 C46 11 45 16 43 20 Z" />
+    <path d="M46 19 C47 13 50 9 54 7 C52 12 50 16 48 18 Z" />
+    <path d="M51 17 C53 13 56 10 60 9 C57 14 54 17 52 18 Z" />
+  </g>
+  <g fill="url(#cg-gold)" stroke="#7a5104" stroke-width="0.28">
+    <path d="M21 40 C28 42 35 41 42 38 C35 37 28 37 23 38 Z" />
+    <path d="M25 36 C33 38 41 36 48 32 C41 32 33 33 27 34 Z" />
+    <path d="M29 32 C37 33 45 31 52 26 C45 27 37 28 31 30 Z" />
+    <path d="M34 28 C41 28 49 26 55 21 C49 22 41 24 36 26 Z" />
+    <path d="M39 24 C45 24 52 21 58 17 C52 18 46 20 41 22 Z" />
+    <path d="M44 21 C49 20 55 18 60 14 C55 15 50 17 46 19 Z" />
+    <path d="M49 18 C53 17 57 15 61 12 C57 13 53 15 50 16 Z" />
+  </g>
+  <path d="M5 49 C12 44 19 38 27 31 C36 23 47 16 59 11" fill="none" stroke="url(#cg-stem)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M6 48.2 C13 43.2 20 37.2 28 30.2 C37 22.3 48 15.5 58 11.2" fill="none" stroke="#fff8cc" stroke-width="0.7" stroke-linecap="round" opacity="0.8" />
+  <ellipse cx="7.5" cy="47.5" rx="2.2" ry="1.2" transform="rotate(-38 7.5 47.5)" fill="#d49e15" opacity="0.7" />
+</svg>

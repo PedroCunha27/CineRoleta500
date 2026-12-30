@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" role="img" aria-label="Troféu dourado estilo Oscar">
+  <defs>
+    <linearGradient id="og-main" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5e08" />
+      <stop offset="22%" stop-color="#e5b82e" />
+      <stop offset="44%" stop-color="#fff4b8" />
+      <stop offset="68%" stop-color="#d49e15" />
+      <stop offset="100%" stop-color="#6f4704" />
+    </linearGradient>
+    <linearGradient id="og-vert" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="45%" stop-color="#d9a51c" />
+      <stop offset="100%" stop-color="#7c5206" />
+    </linearGradient>
+    <radialGradient id="og-head" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#fff9d2" />
+      <stop offset="42%" stop-color="#f2c437" />
+      <stop offset="78%" stop-color="#b47f0a" />
+      <stop offset="100%" stop-color="#694302" />
+    </radialGradient>
+    <linearGradient id="og-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090b10" />
+      <stop offset="30%" stop-color="#2c3340" />
+      <stop offset="50%" stop-color="#3e4757" />
+      <stop offset="75%" stop-color="#1b2029" />
+      <stop offset="100%" stop-color="#07080c" />
+    </linearGradient>
+    <linearGradient id="og-plaque" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9e6d09" />
+      <stop offset="50%" stop-color="#ffe785" />
+      <stop offset="100%" stop-color="#8c5f07" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="24" cy="8.5" rx="3.7" ry="4.4" fill="url(#og-head)" />
+  <rect x="22.1" y="12.2" width="3.8" height="2.4" rx="1" fill="url(#og-main)" />
+  <path d="M16.5 16.5 C16.5 14.8 19.5 13.8 24 13.8 C28.5 13.8 31.5 14.8 31.5 16.5 L30.7 23.2 C30.4 25.0 28.8 25.6 28.2 26.8 L27.7 31.8 C27.5 33.4 28.2 35.8 28.0 38.2 L27.2 44.6 L20.8 44.6 L20.0 38.2 C19.8 35.8 20.5 33.4 20.3 31.8 L19.8 26.8 C19.2 25.6 17.6 25.0 17.3 23.2 Z" fill="url(#og-main)" />
+  <path d="M23.1 14.6 L24.9 14.6 L24.6 43.8 L23.4 43.8 Z" fill="rgba(255,252,224,0.42)" />
+  <path d="M18.2 19.8 Q24 22.8 29.8 19.8 Q28.2 23.2 24 23.5 Q19.8 23.2 18.2 19.8 Z" fill="#8f6007" opacity="0.45" />
+  <path d="M19.0 19.0 Q24 21.6 29.0 19.0" stroke="#fff3b5" stroke-width="0.9" fill="none" opacity="0.8" />
+  <line x1="24" y1="31.5" x2="24" y2="44.5" stroke="#7d5305" stroke-width="0.9" opacity="0.55" />
+  <ellipse cx="24" cy="45.2" rx="6.6" ry="1.8" fill="url(#og-main)" />
+  <path d="M17.4 45.2 L17.4 47.4 C17.4 48.6 20.3 49.5 24 49.5 C27.7 49.5 30.6 48.6 30.6 47.4 L30.6 45.2 Z" fill="url(#og-main)" />
+  <ellipse cx="24" cy="45.0" rx="6.2" ry="1.2" fill="#ffe999" opacity="0.65" />
+  <path d="M16.2 48.0 L16.2 50.0 C16.2 51.3 19.7 52.3 24 52.3 C28.3 52.3 31.8 51.3 31.8 50.0 L31.8 48.0 Z" fill="url(#og-vert)" />
+  <path d="M14.5 50.8 L14.5 58.8 C14.5 60.5 18.8 61.9 24 61.9 C29.2 61.9 33.5 60.5 33.5 58.8 L33.5 50.8 C33.5 52.1 29.2 53.1 24 53.1 C18.8 53.1 14.5 52.1 14.5 50.8 Z" fill="url(#og-base)" />
+  <ellipse cx="24" cy="50.8" rx="9.5" ry="2.2" fill="#202631" stroke="#b98b18" stroke-width="0.6" />
+  <path d="M14.5 58.4 C14.5 60.1 18.8 61.5 24 61.5 C29.2 61.5 33.5 60.1 33.5 58.4" stroke="url(#og-plaque)" stroke-width="1.3" fill="none" />
+  <rect x="20.4" y="54.8" width="7.2" height="2.4" rx="0.5" fill="url(#og-plaque)" opacity="0.9" />
+</svg>

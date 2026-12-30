@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 64" role="img" aria-label="Troféu globo dourado estilo Golden Globe">
+  <defs>
+    <radialGradient id="gg-sphere" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fff8d1" />
+      <stop offset="32%" stop-color="#f5c93d" />
+      <stop offset="68%" stop-color="#c48e11" />
+      <stop offset="100%" stop-color="#694302" />
+    </radialGradient>
+    <linearGradient id="gg-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c5206" />
+      <stop offset="28%" stop-color="#ebb92b" />
+      <stop offset="48%" stop-color="#fff4b8" />
+      <stop offset="72%" stop-color="#c9910e" />
+      <stop offset="100%" stop-color="#694303" />
+    </linearGradient>
+    <linearGradient id="gg-strip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5e08" />
+      <stop offset="45%" stop-color="#fff0a0" />
+      <stop offset="100%" stop-color="#9e6d09" />
+    </linearGradient>
+  </defs>
+  <path d="M12 53 L44 53 L47 59 C47 60.5 38.5 61.8 28 61.8 C17.5 61.8 9 60.5 9 59 Z" fill="url(#gg-gold)" />
+  <ellipse cx="28" cy="53" rx="16" ry="2.2" fill="#232933" stroke="#d9a51c" stroke-width="0.9" />
+  <path d="M22.2 38.5 L33.8 38.5 L36.6 52.8 L19.4 52.8 Z" fill="url(#gg-gold)" />
+  <rect x="20.6" y="45.2" width="14.8" height="2.4" rx="1" fill="#8b5e08" opacity="0.45" />
+  <ellipse cx="28" cy="38.2" rx="7.2" ry="1.8" fill="url(#gg-gold)" />
+  <circle cx="28" cy="22" r="15.2" fill="url(#gg-sphere)" stroke="#9e6e08" stroke-width="0.6" />
+  <g fill="none" stroke="#855a06" stroke-width="0.7" opacity="0.52">
+    <ellipse cx="28" cy="22" rx="6.2" ry="15" />
+    <ellipse cx="28" cy="22" rx="11.5" ry="14.5" />
+    <path d="M13.5 17 Q28 21.5 42.5 17" />
+    <path d="M12.9 22 Q28 26.8 43.1 22" />
+    <path d="M14.2 27.6 Q28 31.8 41.8 27.6" />
+    <path d="M16.5 11.8 Q28 15.6 39.5 11.8" />
+  </g>
+  <path d="M9.5 29.8 C17 34.8 36 25.5 47.2 13.8" fill="none" stroke="#6f4704" stroke-width="5.2" stroke-linecap="round" opacity="0.35" />
+  <path d="M9.5 29.0 C17 34.0 36 24.7 47.2 13.0" fill="none" stroke="url(#gg-strip)" stroke-width="4.4" stroke-linecap="round" />
+  <path d="M11 29.5 C18 33.8 35.5 25.2 46 14.0" fill="none" stroke="#4f3303" stroke-width="1.4" stroke-dasharray="1.8 2.2" opacity="0.7" />
+  <ellipse cx="21.8" cy="14.2" rx="4.2" ry="2.2" transform="rotate(-28 21.8 14.2)" fill="#ffffff" opacity="0.48" />
+</svg>

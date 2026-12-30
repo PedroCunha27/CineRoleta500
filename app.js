@@ -16,7 +16,7 @@
     all: {
       key: 'all',
       label: 'Todas',
-      stamp: 'Todas as coleções: reúne Top 500 TMDB, 1001 Filmes (ed. 2026) e vencedores do Oscar nas categorias principais, sem duplicatas.'
+      stamp: 'Todas as coleções: reúne Top 500 TMDB, 1001 Filmes (ed. 2026) e vencedores do Oscar nas categorias principais.'
     },
     tmdb: {
       key: 'tmdb',
@@ -31,7 +31,7 @@
     oscar: {
       key: 'oscar',
       label: 'Oscar',
-      stamp: 'Oscar: filmes vencedores do Oscar nas categorias principais, escolhidos pela Academia de Artes e Ciências Cinematográficas.'
+      stamp: 'Oscar: filmes vencedores do Oscar nas principais categorias, escolhidos pela Academia.'
     }
   };
 

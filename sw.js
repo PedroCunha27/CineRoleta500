@@ -60,6 +60,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network-first for JSON catalogs so updates appear immediately
+  if (
+    url.pathname.endsWith('/data/top500.json') ||
+    url.pathname.endsWith('top500.json') ||
+    url.pathname.endsWith('/data/1001-2026.json') ||
+    url.pathname.endsWith('1001-2026.json')
+  ) {
+    const cacheKey = url.pathname.endsWith('1001-2026.json')
+      ? './data/1001-2026.json'
+      : './data/top500.json';
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(cacheKey))
+    );
+    return;
+  }
+  
   // Cache-first with background refresh for app shell
   event.respondWith(
     caches.match(request).then((cached) => {

@@ -76,20 +76,17 @@
 
           <div id="filtersBody" class="filters-body">
             <!-- Toggle obrigatório: desligado por padrão e SEM texto auxiliar embaixo -->
-            <div class="toggle-row">
-              <label class="switch-label" for="filterOnlyStreaming">
-                <span>Apenas em algum streaming no Brasil</span>
-                <span class="switch">
-                  <input type="checkbox" id="filterOnlyStreaming">
-                  <span class="slider" aria-hidden="true"></span>
-                </span>
-              </label>
+            <div class="toggle-options-group">
+                <label class="checkbox-inline" for="filterOnly1001">
+                  <input type="checkbox" id="filterOnly1001">
+                  <span>1001 Filmes (2026) <span id="filterOnly1001Count" class="filter-inline-count" hidden></span></span>
+                </label>
 
-              <label class="checkbox-inline" for="filterIncludeRentBuy">
-                <input type="checkbox" id="filterIncludeRentBuy">
-                <span>Incluir aluguel e compra</span>
-              </label>
-            </div>
+                <label class="checkbox-inline" for="filterIncludeRentBuy">
+                  <input type="checkbox" id="filterIncludeRentBuy">
+                  <span>Incluir aluguel e compra</span>
+                </label>
+              </div>
 
             <div class="filters-grid">
               <!-- Streaming no Brasil (multi-seleção) -->
@@ -279,6 +276,7 @@
               <div><dt>Na roleta</dt><dd id="catalogPending">0</dd></div>
               <div><dt>Países / Gêneros</dt><dd id="catalogCoverage">—</dd></div>
               <div><dt>Com assinatura no BR</dt><dd id="catalogFlatrateCount">0</dd></div>
+              <div><dt>Na lista 1001 Filmes (2026)</dt><dd id="catalog1001Count">0</dd></div>
             </dl>
             <p class="panel-note">Atualização automática semanal via GitHub Actions. Novos dados aparecem automaticamente ao abrir o app.</p>
           </article>

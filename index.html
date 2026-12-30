@@ -4,116 +4,130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d253f">
-  <meta name="description" content="Sorteie filmes entre os 500 melhores do ranking da TMDB, com filtros por gênero, país, década e onde assistir no Brasil.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CineRoleta">
-  <title>CineRoleta 500 — Roleta dos 500 melhores filmes da TMDB</title>
-
+  <meta name="description" content="Sorteie seu próximo filme entre o Top 500 TMDB, 1001 Filmes para Ver Antes de Morrer (edição 2026) e vencedores do Oscar nas categorias principais.">
+  <title>CineRoleta 500</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="app-shell">
-    <!-- Cabeçalho principal -->
+    <!-- ==================== TOPBAR ==================== -->
     <header class="topbar">
       <div class="topbar-inner">
-        <a href="#sortear" class="brand" data-nav="sortear" aria-label="CineRoleta 500 — Ir para Sortear">
-          <img src="./icons/favicon.svg" alt="" width="34" height="34" class="brand-icon">
+        <a href="#sortear" class="brand" id="brandHomeLink" aria-label="CineRoleta 500 — Início">
+          <img class="brand-icon" src="./icons/favicon.svg" alt="" width="32" height="32">
           <span class="brand-text">
-            <strong>CineRoleta</strong>
-            <span class="brand-badge">500</span>
+            CineRoleta
+            <span class="brand-badge">500+</span>
           </span>
         </a>
 
         <nav class="nav-desktop" aria-label="Navegação principal">
-          <button type="button" class="nav-btn is-active" data-nav="sortear">Sortear</button>
-          <button type="button" class="nav-btn" data-nav="lista">
-            Minha Lista
+          <button type="button" class="nav-btn is-active" data-view="sortear" aria-current="page">
+            <span>Sortear</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="lista">
+            <span>Minha Lista</span>
             <span class="nav-count" id="navWatchedCount">0</span>
           </button>
-          <button type="button" class="nav-btn" data-nav="dados">Catálogo &amp; Dados</button>
+          <button type="button" class="nav-btn" data-view="dados">
+            <span>Dados</span>
+          </button>
         </nav>
 
-        <div class="topbar-status" id="pendingSummary" aria-live="polite">
-          Carregando…
-        </div>
+        <div class="topbar-status" id="pendingSummary" aria-live="polite">Carregando…</div>
       </div>
     </header>
 
-    <!-- Conteúdo principal -->
+    <!-- ==================== MAIN ==================== -->
     <main class="main-content">
-      <!-- ==================== TELA 1: SORTEAR ==================== -->
-      <section id="view-sortear" class="view is-active" aria-labelledby="heading-sortear">
-        <h1 id="heading-sortear" class="sr-only">Sortear filme</h1>
+      <div class="demo-banner" id="demoBanner" hidden>
+        <strong>Modo demonstração:</strong> exibindo uma prévia com <span id="demoBannerCount">12</span> filmes porque <code>data/top500.json</code> ainda não foi encontrado. Rode o workflow no GitHub Actions para carregar o catálogo completo.
+      </div>
 
-        <div id="demoBanner" class="demo-banner" hidden>
-          <span>Modo demonstração (<strong id="demoBannerCount">12</strong> filmes de exemplo). Atualize o arquivo <code>data/top500.json</code> para carregar os 500 filmes reais.</span>
+      <!-- ===== TELA 1: SORTEAR ===== -->
+      <section id="view-sortear" class="view-section" aria-label="Sortear filme">
+        <!-- Seletor de coleções logo no topo -->
+        <div class="collection-header">
+          <div class="collection-bar" id="collectionBar" role="tablist" aria-label="Escolher coleção de filmes">
+            <button type="button" class="collection-btn is-active" role="tab" aria-selected="true" data-collection="all">
+              <span class="collection-btn-label">Todas</span>
+              <span class="collection-count" id="colCount-all">0</span>
+            </button>
+            <button type="button" class="collection-btn" role="tab" aria-selected="false" data-collection="tmdb">
+              <span class="collection-btn-label">Top 500</span>
+              <span class="collection-count" id="colCount-tmdb">0</span>
+            </button>
+            <button type="button" class="collection-btn" role="tab" aria-selected="false" data-collection="1001">
+              <span class="collection-btn-label">1001 Filmes</span>
+              <span class="collection-count" id="colCount-1001">0</span>
+            </button>
+            <button type="button" class="collection-btn" role="tab" aria-selected="false" data-collection="oscar">
+              <img class="collection-btn-icon" src="./icons/trophy-oscar.svg" alt="" width="12" height="16">
+              <span class="collection-btn-label">Oscar</span>
+              <span class="collection-count" id="colCount-oscar">0</span>
+            </button>
+          </div>
+
+          <div class="collection-stamp-wrap">
+            <p class="collection-stamp is-all" id="collectionDescription" aria-live="polite"></p>
+          </div>
         </div>
 
-        <!-- Barra de filtros -->
-        <section class="filters-card" aria-label="Filtros do sorteio">
+        <!-- Filtros -->
+        <section class="filters-card" aria-label="Filtros da roleta">
           <div class="filters-header">
             <div class="filters-title-group">
-              <h2 class="filters-title">Filtros do sorteio</h2>
-              <span class="pool-pill" id="poolMatchPill">0 disponíveis</span>
+              <h2 class="filters-title">Filtros</h2>
+              <span class="pool-pill" id="poolMatchPill">0 filmes na roleta</span>
             </div>
-
             <div class="filters-actions">
-              <button type="button" class="btn-link" id="clearFiltersBtn" hidden>Limpar filtros</button>
+              <button type="button" class="btn-link" id="clearFiltersBtn">Limpar filtros</button>
               <button type="button" class="btn-toggle-filters" id="toggleFiltersBtn" aria-expanded="true" aria-controls="filtersBody">
-                Ocultar
+                Recolher
               </button>
             </div>
           </div>
 
+          <div class="filters-body" id="filtersBody">
             <div class="toggle-row">
               <label class="switch-label" for="filterOnlyStreaming">
-                <span>Apenas em algum streaming no Brasil</span>
                 <span class="switch">
-                  <input type="checkbox" id="filterOnlyStreaming">
-                  <span class="slider" aria-hidden="true"></span>
+                  <input type="checkbox" id="filterOnlyStreaming" checked>
+                  <span class="slider"></span>
                 </span>
+                <span>Disponível em streaming no Brasil</span>
               </label>
 
-              <div class="toggle-options-group">
-                <label class="checkbox-inline" for="filterOnly1001">
-                  <input type="checkbox" id="filterOnly1001">
-                  <span>1001 Filmes (2026) <span id="filterOnly1001Count" class="filter-inline-count" hidden></span></span>
-                </label>
-
-                <label class="checkbox-inline" for="filterIncludeRentBuy">
-                  <input type="checkbox" id="filterIncludeRentBuy">
-                  <span>Incluir aluguel e compra</span>
-                </label>
-              </div>
+              <label class="checkbox-inline" for="filterIncludeRentBuy">
+                <input type="checkbox" id="filterIncludeRentBuy">
+                <span>Incluir aluguel e compra</span>
+              </label>
             </div>
 
-            <div class="filters-grid">
-              <!-- Streaming no Brasil (multi-seleção) -->
+            <div class="filters-grid" id="filtersGrid">
+              <!-- Streaming (ordenado por quantidade) -->
               <div class="field">
-                <span class="field-label" id="msLabel-provider">Streaming no Brasil</span>
+                <span class="field-label">Streaming</span>
                 <div class="multi-select" id="ms-provider" data-filter="provider">
-                  <button type="button" class="multi-trigger" id="msTrigger-provider" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-provider" aria-labelledby="msLabel-provider msValue-provider">
-                    <span class="multi-trigger-text" id="msValue-provider">Todos</span>
-                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
-                    </svg>
+                  <button type="button" class="multi-trigger" id="msTrigger-provider" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="multi-trigger-text" id="msValue-provider">Todos os streamings</span>
+                    <span class="multi-chevron" aria-hidden="true">▾</span>
                   </button>
-                  <div class="multi-panel" id="msPanel-provider" role="group" aria-labelledby="msLabel-provider" hidden>
+                  <div class="multi-panel" id="msPanel-provider" hidden>
                     <div class="multi-panel-head">
                       <span class="multi-panel-info" id="msCount-provider">0 selecionados</span>
-                      <button type="button" class="multi-panel-clear" id="msClear-provider" hidden>Limpar</button>
+                      <button type="button" class="multi-panel-clear" id="msClear-provider">Limpar</button>
                     </div>
                     <input type="search" class="multi-search" id="msSearch-provider" placeholder="Buscar streaming…" aria-label="Buscar streaming">
-                    <div class="multi-options" id="msOptions-provider"></div>
+                    <div class="multi-options" id="msOptions-provider" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-provider">Concluir</button>
                     </div>
@@ -121,22 +135,21 @@
                 </div>
               </div>
 
-              <!-- Gênero (multi-seleção) -->
+              <!-- Gênero (ordenado por quantidade) -->
               <div class="field">
-                <span class="field-label" id="msLabel-genre">Gênero</span>
+                <span class="field-label">Gênero</span>
                 <div class="multi-select" id="ms-genre" data-filter="genre">
-                  <button type="button" class="multi-trigger" id="msTrigger-genre" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-genre" aria-labelledby="msLabel-genre msValue-genre">
-                    <span class="multi-trigger-text" id="msValue-genre">Todos</span>
-                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
-                    </svg>
+                  <button type="button" class="multi-trigger" id="msTrigger-genre" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="multi-trigger-text" id="msValue-genre">Todos os gêneros</span>
+                    <span class="multi-chevron" aria-hidden="true">▾</span>
                   </button>
-                  <div class="multi-panel" id="msPanel-genre" role="group" aria-labelledby="msLabel-genre" hidden>
+                  <div class="multi-panel" id="msPanel-genre" hidden>
                     <div class="multi-panel-head">
                       <span class="multi-panel-info" id="msCount-genre">0 selecionados</span>
-                      <button type="button" class="multi-panel-clear" id="msClear-genre" hidden>Limpar</button>
+                      <button type="button" class="multi-panel-clear" id="msClear-genre">Limpar</button>
                     </div>
-                    <div class="multi-options" id="msOptions-genre"></div>
+                    <input type="search" class="multi-search" id="msSearch-genre" placeholder="Buscar gênero…" aria-label="Buscar gênero">
+                    <div class="multi-options" id="msOptions-genre" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-genre">Concluir</button>
                     </div>
@@ -144,23 +157,21 @@
                 </div>
               </div>
 
-              <!-- País de origem (multi-seleção) -->
+              <!-- País (ordenado em A–Z) -->
               <div class="field">
-                <span class="field-label" id="msLabel-country">País de origem</span>
+                <span class="field-label">País</span>
                 <div class="multi-select" id="ms-country" data-filter="country">
-                  <button type="button" class="multi-trigger" id="msTrigger-country" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-country" aria-labelledby="msLabel-country msValue-country">
-                    <span class="multi-trigger-text" id="msValue-country">Todos</span>
-                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
-                    </svg>
+                  <button type="button" class="multi-trigger" id="msTrigger-country" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="multi-trigger-text" id="msValue-country">Todos os países</span>
+                    <span class="multi-chevron" aria-hidden="true">▾</span>
                   </button>
-                  <div class="multi-panel" id="msPanel-country" role="group" aria-labelledby="msLabel-country" hidden>
+                  <div class="multi-panel" id="msPanel-country" hidden>
                     <div class="multi-panel-head">
                       <span class="multi-panel-info" id="msCount-country">0 selecionados</span>
-                      <button type="button" class="multi-panel-clear" id="msClear-country" hidden>Limpar</button>
+                      <button type="button" class="multi-panel-clear" id="msClear-country">Limpar</button>
                     </div>
                     <input type="search" class="multi-search" id="msSearch-country" placeholder="Buscar país…" aria-label="Buscar país">
-                    <div class="multi-options" id="msOptions-country"></div>
+                    <div class="multi-options" id="msOptions-country" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-country">Concluir</button>
                     </div>
@@ -168,155 +179,169 @@
                 </div>
               </div>
 
-              <!-- Década (multi-seleção) -->
+              <!-- Década (decrescente) -->
               <div class="field">
-                <span class="field-label" id="msLabel-decade">Década</span>
+                <span class="field-label">Década</span>
                 <div class="multi-select" id="ms-decade" data-filter="decade">
-                  <button type="button" class="multi-trigger" id="msTrigger-decade" aria-haspopup="true" aria-expanded="false" aria-controls="msPanel-decade" aria-labelledby="msLabel-decade msValue-decade">
-                    <span class="multi-trigger-text" id="msValue-decade">Todas</span>
-                    <svg class="multi-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                      <path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z"/>
-                    </svg>
+                  <button type="button" class="multi-trigger" id="msTrigger-decade" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="multi-trigger-text" id="msValue-decade">Todas as décadas</span>
+                    <span class="multi-chevron" aria-hidden="true">▾</span>
                   </button>
-                  <div class="multi-panel" id="msPanel-decade" role="group" aria-labelledby="msLabel-decade" hidden>
+                  <div class="multi-panel" id="msPanel-decade" hidden>
                     <div class="multi-panel-head">
                       <span class="multi-panel-info" id="msCount-decade">0 selecionadas</span>
-                      <button type="button" class="multi-panel-clear" id="msClear-decade" hidden>Limpar</button>
+                      <button type="button" class="multi-panel-clear" id="msClear-decade">Limpar</button>
                     </div>
-                    <div class="multi-options" id="msOptions-decade"></div>
+                    <div class="multi-options" id="msOptions-decade" role="listbox" aria-multiselectable="true"></div>
                     <div class="multi-panel-foot">
                       <button type="button" class="multi-done-btn" id="msDone-decade">Concluir</button>
                     </div>
                   </div>
                 </div>
               </div>
+
+              <!-- Condicional: Categoria do Oscar (apenas quando coleção Oscar estiver ativa) -->
+              <div class="field field-oscar" id="oscarFilterField" hidden>
+                <span class="field-label field-label-oscar">
+                  <img src="./icons/trophy-oscar.svg" alt="" width="11" height="15">
+                  Categoria vencida no Oscar
+                </span>
+                <div class="multi-select" id="ms-oscar" data-filter="oscar">
+                  <button type="button" class="multi-trigger" id="msTrigger-oscar" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="multi-trigger-text" id="msValue-oscar">Todas as categorias</span>
+                    <span class="multi-chevron" aria-hidden="true">▾</span>
+                  </button>
+                  <div class="multi-panel" id="msPanel-oscar" hidden>
+                    <div class="multi-panel-head">
+                      <span class="multi-panel-info" id="msCount-oscar">0 selecionadas</span>
+                      <button type="button" class="multi-panel-clear" id="msClear-oscar">Limpar</button>
+                    </div>
+                    <div class="multi-options" id="msOptions-oscar" role="listbox" aria-multiselectable="true"></div>
+                    <div class="multi-panel-foot">
+                      <button type="button" class="multi-done-btn" id="msDone-oscar">Concluir</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Resumo visual das seleções ativas (toque no × para remover) -->
-            <div id="activeFilterChips" class="active-filter-chips" aria-label="Filtros selecionados" hidden></div>
+            <div class="active-filter-chips" id="activeFilterChips" hidden></div>
           </div>
         </section>
 
-        <!-- Deck da Roleta Horizontal -->
-        <section class="roulette-deck" aria-label="Roleta visual de filmes">
-          <div id="rouletteViewport" class="roulette-viewport" role="region" aria-label="Esteira de pôsteres da roleta">
+        <!-- Roleta horizontal -->
+        <section class="roulette-deck" aria-label="Roleta de filmes">
+          <div class="roulette-viewport" id="rouletteViewport" role="region" aria-label="Esteira de pôsteres">
             <div class="roulette-marker" id="rouletteMarker" aria-hidden="true"></div>
             <div class="roulette-track" id="rouletteTrack"></div>
             <div class="roulette-empty" id="rouletteEmpty" hidden>
-              <span>Nenhum filme disponível com os filtros atuais.</span>
+              Nenhum filme pendente combina com os filtros atuais.
             </div>
-            <span class="roulette-skip-hint" id="rouletteSkipHint" hidden>Toque para pular</span>
+            <span class="roulette-skip-hint" id="rouletteSkipHint" hidden>Toque para parar</span>
           </div>
 
           <div class="roulette-cta-bar">
-            <button type="button" id="spinBtn" class="btn-spin">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="spin-icon">
-                <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7a5 5 0 1 1-4.54 7.09l-1.82.82A7 7 0 1 0 17.65 6.35Z"/>
+            <button type="button" class="btn-spin" id="spinBtn">
+              <svg class="spin-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <polyline points="21 3 21 9 15 9"/>
               </svg>
               <span id="spinBtnLabel">Girar roleta</span>
             </button>
-            <p id="rouletteHint" class="roulette-hint" aria-live="polite" hidden></p>
+            <p class="roulette-hint" id="rouletteHint" hidden></p>
           </div>
         </section>
 
-        <!-- Card cinematográfico do filme sorteado -->
-        <div id="movieStage" class="movie-stage" aria-live="polite">
-          <!-- Renderizado dinamicamente por app.js -->
-        </div>
+        <!-- Filme sorteado -->
+        <section class="movie-stage" id="movieStage" aria-live="polite"></section>
       </section>
 
-      <!-- ==================== TELA 2: MINHA LISTA ==================== -->
-      <section id="view-lista" class="view" aria-labelledby="heading-lista" hidden>
+      <!-- ===== TELA 2: MINHA LISTA ===== -->
+      <section id="view-lista" class="view-section" aria-label="Minha Lista" hidden>
         <div class="section-head">
-          <div>
-            <h1 id="heading-lista" class="page-title">Minha Lista</h1>
-            <p class="page-subtitle">Acompanhe filmes assistidos, edite suas notas pessoais ou restaure filmes ignorados.</p>
-          </div>
+          <h1 class="page-title">Minha Lista</h1>
+          <p class="page-subtitle">Seus filmes assistidos, notas pessoais e ignorados — com marcação da coleção de origem.</p>
         </div>
 
         <div class="subtabs" role="tablist" aria-label="Listas salvas">
-          <button type="button" class="subtab is-active" role="tab" aria-selected="true" data-list-tab="watched" id="tabWatched">
-            Já assisti <span class="badge-pill" id="countWatchedTab">0</span>
+          <button type="button" class="subtab is-active" id="tabWatched" role="tab" aria-selected="true" data-subtab="watched">
+            Assistidos <span class="badge-pill" id="countWatchedTab">0</span>
           </button>
-          <button type="button" class="subtab" role="tab" aria-selected="false" data-list-tab="ignored" id="tabIgnored">
+          <button type="button" class="subtab" id="tabIgnored" role="tab" aria-selected="false" data-subtab="ignored">
             Ignorados <span class="badge-pill" id="countIgnoredTab">0</span>
           </button>
         </div>
 
         <div class="list-toolbar">
-          <div class="field field-search">
-            <label for="listSearch" class="sr-only">Buscar na lista</label>
-            <input type="search" id="listSearch" placeholder="Buscar por título ou título original…">
+          <div class="field">
+            <label for="listSearch" class="sr-only">Buscar na minha lista</label>
+            <input type="search" id="listSearch" placeholder="Buscar por título, título original ou ano…">
           </div>
-          <div class="field field-sort" id="listSortWrap">
-            <label for="listSort" class="sr-only">Ordenar por</label>
+          <div class="field" id="listSortWrap">
+            <label for="listSort" class="sr-only">Ordenar assistidos</label>
             <select id="listSort">
-              <option value="date_desc">Data: mais recentes</option>
-              <option value="date_asc">Data: mais antigos</option>
-              <option value="rating_desc">Minha nota: maior → menor</option>
-              <option value="rating_asc">Minha nota: menor → maior</option>
-              <option value="rank_asc">Posição no Ranking: #1 → #500</option>
-              <option value="title_asc">Título: A → Z</option>
+              <option value="date_desc">Mais recentes primeiro</option>
+              <option value="score_desc">Maior nota pessoal</option>
+              <option value="score_asc">Menor nota pessoal</option>
+              <option value="rank_asc">Ranking Top 500</option>
+              <option value="title_asc">Título (A–Z)</option>
             </select>
           </div>
         </div>
 
-        <div id="myListContainer" class="list-grid"></div>
+        <div class="list-grid" id="myListContainer"></div>
       </section>
 
-      <!-- ==================== TELA 3: CATÁLOGO & DADOS ==================== -->
-      <section id="view-dados" class="view" aria-labelledby="heading-dados" hidden>
+      <!-- ===== TELA 3: DADOS ===== -->
+      <section id="view-dados" class="view-section" aria-label="Dados e backup" hidden>
         <div class="section-head">
-          <div>
-            <h1 id="heading-dados" class="page-title">Catálogo &amp; Dados</h1>
-            <p class="page-subtitle">Seu histórico e suas notas ficam salvos apenas neste aparelho. Faça backup sempre que quiser.</p>
-          </div>
+          <h1 class="page-title">Dados & Backup</h1>
+          <p class="page-subtitle">Tudo fica salvo localmente no seu navegador. Exporte um backup sempre que quiser levar sua lista para outro aparelho.</p>
         </div>
 
         <div class="cards-grid-3">
-          <!-- Catálogo -->
           <article class="panel-card">
-            <h2 class="panel-title">Catálogo</h2>
+            <h2 class="panel-title">Catálogo atual</h2>
             <dl class="stats-dl">
-              <div><dt>Fonte</dt><dd id="catalogSource">—</dd></div>
+              <div><dt>Origem</dt><dd id="catalogSource">—</dd></div>
               <div><dt>Atualizado em</dt><dd id="catalogUpdated">—</dd></div>
-              <div><dt>Total no catálogo</dt><dd id="catalogTotal">0</dd></div>
-              <div><dt>Na roleta</dt><dd id="catalogPending">0</dd></div>
-              <div><dt>Países / Gêneros</dt><dd id="catalogCoverage">—</dd></div>
+              <div><dt>Total único</dt><dd id="catalogTotal">0</dd></div>
+              <div><dt>Top 500 TMDB</dt><dd id="catalogTmdbCount">0</dd></div>
+              <div><dt>1001 Filmes (2026)</dt><dd id="catalog1001Count">0</dd></div>
+              <div><dt>Oscar (principais)</dt><dd id="catalogOscarCount">0</dd></div>
+              <div><dt>Pendentes (Todas)</dt><dd id="catalogPending">0</dd></div>
               <div><dt>Com assinatura no BR</dt><dd id="catalogFlatrateCount">0</dd></div>
-              <div><dt>Na lista 1001 Filmes (2026)</dt><dd id="catalog1001Count">0</dd></div>
+              <div><dt>Países únicos</dt><dd id="catalogCoverage">0</dd></div>
             </dl>
-            <p class="panel-note">Atualização automática semanal via GitHub Actions. Novos dados aparecem automaticamente ao abrir o app.</p>
+            <p class="panel-note">
+              Filmes presentes em mais de uma lista aparecem uma única vez no catálogo (deduplicação por ID da TMDB).
+            </p>
           </article>
 
-          <!-- Backup local -->
           <article class="panel-card">
-            <h2 class="panel-title">Backup do histórico (JSON)</h2>
-            <p class="panel-desc">Exporte seus filmes assistidos, ignorados, datas e notas pessoais para guardar ou levar para outro celular.</p>
+            <h2 class="panel-title">Seu progresso</h2>
+            <p class="panel-desc">Suas marcações e notas ficam salvas somente neste dispositivo.</p>
             <dl class="stats-dl">
-              <div><dt>Já assistidos</dt><dd id="backupWatched">0</dd></div>
-              <div><dt>Com nota pessoal</dt><dd id="backupRated">0</dd></div>
+              <div><dt>Assistidos</dt><dd id="backupWatched">0</dd></div>
+              <div><dt>Avaliados</dt><dd id="backupRated">0</dd></div>
               <div><dt>Ignorados</dt><dd id="backupIgnored">0</dd></div>
             </dl>
             <div class="panel-actions">
-              <button type="button" class="btn-primary" id="exportBackupBtn">Exportar backup</button>
-              <label class="btn-secondary file-btn" for="importBackupInput">
-                Importar backup
-                <input type="file" id="importBackupInput" accept="application/json,.json" hidden>
-              </label>
-              <button type="button" class="btn-danger-ghost" id="resetDataBtn">Zerar histórico local</button>
+              <button type="button" class="btn-primary" id="exportBackupBtn">Exportar backup (JSON)</button>
+              <label class="btn-secondary file-btn" for="importBackupInput">Importar backup</label>
+              <input type="file" id="importBackupInput" accept="application/json,.json" hidden>
+              <button type="button" class="btn-danger-ghost" id="resetDataBtn">Zerar todos os dados</button>
             </div>
             <p class="panel-feedback" id="backupFeedback" aria-live="polite"></p>
           </article>
 
-          <!-- Compartilhar e instalar -->
           <article class="panel-card">
-            <h2 class="panel-title">Compartilhar e instalar</h2>
-            <p class="panel-desc">Cada amigo que abrir o link terá sua própria roleta e histórico independente no próprio aparelho.</p>
+            <h2 class="panel-title">Compartilhar & App</h2>
+            <p class="panel-desc">Instale o CineRoleta na tela inicial para abrir em tela cheia e consultar sua lista mesmo offline.</p>
             <div class="panel-actions">
-              <button type="button" class="btn-primary" id="shareAppBtn">Compartilhar link</button>
+              <button type="button" class="btn-accent" id="shareAppBtn">Compartilhar app</button>
               <button type="button" class="btn-secondary" id="copyLinkBtn">Copiar link</button>
-              <button type="button" class="btn-accent" id="installAppBtn" hidden>Instalar app</button>
+              <button type="button" class="btn-primary" id="installAppBtn" hidden>Instalar aplicativo</button>
             </div>
             <div class="install-hint" id="iosInstallHint" hidden>
               No iPhone/iPad (Safari): toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.
@@ -327,89 +352,84 @@
       </section>
     </main>
 
-    <!-- Rodapé obrigatório de atribuição TMDB & JustWatch em todas as telas -->
-    <footer class="tmdb-footer" role="contentinfo">
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="tmdb-footer">
       <div class="footer-inner">
-        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" class="tmdb-brand-link" aria-label="The Movie Database (TMDB)">
+        <a class="tmdb-brand-link" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="TMDB">
           <span class="tmdb-wordmark">TMDB</span>
         </a>
         <div class="footer-copy">
-          <p class="footer-legal">
-            This product uses the TMDB API but is not endorsed or certified by TMDB.
-          </p>
-          <p class="footer-sub">
-            Este produto utiliza a API da TMDB, mas não é endossado ou certificado pela TMDB.
-            Dados de disponibilidade em streaming no Brasil fornecidos por
-            <a href="https://www.justwatch.com/br" target="_blank" rel="noopener noreferrer">JustWatch</a> via TMDB.
-          </p>
+          <p class="footer-legal">Este produto utiliza a API da TMDB, mas não é endossado ou certificado pela TMDB.</p>
+          <p class="footer-sub">Dados de streaming no Brasil fornecidos por JustWatch via TMDB. Listas editoriais: 1001 Filmes para Ver Antes de Morrer (ed. 2026) e premiações de cinema (Oscar, Cannes e Globo de Ouro).</p>
         </div>
       </div>
     </footer>
 
-    <!-- Navegação inferior (mobile) -->
-    <nav class="nav-mobile" aria-label="Navegação móvel">
-      <button type="button" class="nav-m-btn is-active" data-nav="sortear">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7a5 5 0 1 1-4.54 7.09l-1.82.82A7 7 0 1 0 17.65 6.35Z"/>
+    <!-- ==================== MOBILE NAV ==================== -->
+    <nav class="nav-mobile" aria-label="Navegação inferior">
+      <button type="button" class="nav-m-btn is-active" data-view="sortear" aria-current="page">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
         </svg>
         <span>Sortear</span>
       </button>
-      <button type="button" class="nav-m-btn" data-nav="lista">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm13.3 2.5L21 15l1.4 1.4-5.1 5.1-3-3 1.4-1.4z"/>
+      <button type="button" class="nav-m-btn" data-view="lista">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
         </svg>
         <span>Minha Lista</span>
       </button>
-      <button type="button" class="nav-m-btn" data-nav="dados">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path fill="currentColor" d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4Zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2Zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17Zm0-5c0 .5-2.13 2-6 2s-6-1.5-6-2V9.77C7.61 10.55 9.72 11 12 11s4.39-.45 6-1.23V12Z"/>
+      <button type="button" class="nav-m-btn" data-view="dados">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
         </svg>
         <span>Dados</span>
       </button>
     </nav>
   </div>
 
-  <!-- Modal de nota pessoal -->
-  <dialog id="ratingModal" class="modal" aria-labelledby="ratingModalTitle">
-    <form method="dialog" class="modal-card" id="ratingForm">
+  <!-- ==================== MODAL: AVALIAÇÃO ==================== -->
+  <dialog class="modal" id="ratingModal" aria-labelledby="ratingModalTitle">
+    <form class="modal-card" id="ratingForm" method="dialog">
       <div class="modal-header">
         <h3 id="ratingModalTitle">Sua nota</h3>
         <button type="button" class="icon-close" id="closeRatingModal" aria-label="Fechar">✕</button>
       </div>
-      <p id="ratingMovieLabel" class="modal-subtitle"></p>
+      <p class="modal-subtitle" id="ratingMovieLabel"></p>
       <div class="rating-display">
-        <span id="ratingValueBadge" class="rating-big">—</span>
+        <span class="rating-big" id="ratingValueBadge">8</span>
         <span class="rating-denom">/ 10</span>
       </div>
-      <input type="range" id="ratingSlider" min="1" max="10" step="0.5" value="8" class="rating-slider" aria-label="Nota de 1 a 10">
-      <div class="rating-quick-grid" id="ratingQuickGrid" aria-label="Notas rápidas"></div>
+      <input type="range" class="rating-slider" id="ratingSlider" min="1" max="10" step="1" value="8" aria-label="Selecionar nota de 1 a 10">
+      <div class="rating-quick-grid" id="ratingQuickGrid"></div>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="clearRatingBtn">Sem nota</button>
-        <button type="submit" class="btn-primary" id="saveRatingBtn">Salvar nota</button>
+        <button type="button" class="btn-danger-ghost" id="clearRatingBtn">Remover nota</button>
+        <button type="submit" class="btn-primary">Salvar nota</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Modal de importação de backup -->
-  <dialog id="importModal" class="modal" aria-labelledby="importModalTitle">
+  <!-- ==================== MODAL: IMPORTAÇÃO ==================== -->
+  <dialog class="modal" id="importModal" aria-labelledby="importModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="importModalTitle">Importar backup</h3>
         <button type="button" class="icon-close" id="closeImportModal" aria-label="Fechar">✕</button>
       </div>
-      <p id="importSummaryText" class="modal-subtitle"></p>
+      <p class="modal-subtitle" id="importSummaryText"></p>
       <div class="modal-actions modal-actions-stack">
-        <button type="button" class="btn-primary" id="importMergeBtn">Mesclar com o histórico atual</button>
+        <button type="button" class="btn-primary" id="importMergeBtn">Mesclar com os dados atuais</button>
         <button type="button" class="btn-danger-ghost" id="importReplaceBtn">Substituir tudo pelo backup</button>
         <button type="button" class="btn-secondary" id="importCancelBtn">Cancelar</button>
       </div>
     </div>
   </dialog>
 
-  <!-- Toast de notificações e Desfazer -->
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span id="toastMessage"></span>
-    <button type="button" id="toastAction" class="toast-action" hidden></button>
+    <button type="button" class="toast-action" id="toastAction" hidden>Desfazer</button>
   </div>
 
   <script src="./app.js" defer></script>

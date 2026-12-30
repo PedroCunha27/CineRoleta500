@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinerolete-500-shell-v12';
+const CACHE_NAME = 'cinerolete-500-shell-v10';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -8,15 +8,19 @@ const SHELL_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/favicon.svg',
-  './icons/awards/oscar.svg',
-  './icons/awards/cannes.svg',
-  './icons/awards/golden-globe.svg'
+  './icons/trophy-oscar.svg',
+  './icons/trophy-cannes.svg',
+  './icons/trophy-globe.svg'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then((cache) =>
+        Promise.allSettled(
+          SHELL_ASSETS.map((asset) => cache.add(asset))
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -44,26 +48,18 @@ self.addEventListener('fetch', (event) => {
   // Never intercept TMDB API calls or external cross-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON catalogs so updates appear immediately
-  if (
-    url.pathname.endsWith('/data/top500.json') ||
-    url.pathname.endsWith('top500.json') ||
-    url.pathname.endsWith('/data/1001-2026.json') ||
-    url.pathname.endsWith('1001-2026.json')
-  ) {
-    const cacheKey = url.pathname.endsWith('1001-2026.json')
-      ? './data/1001-2026.json'
-      : './data/top500.json';
+  // Network-first for top500.json so catalog updates appear immediately
+  if (url.pathname.endsWith('/data/top500.json') || url.pathname.endsWith('top500.json')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('./data/top500.json', copy));
           }
           return response;
         })
-        .catch(() => caches.match(cacheKey))
+        .catch(() => caches.match('./data/top500.json'))
     );
     return;
   }

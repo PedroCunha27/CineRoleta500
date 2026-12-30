@@ -1,454 +1,542 @@
 (() => {
   'use strict';
 
-  const STATE_KEY = 'cinerolete500_state_v1';
+  const STORAGE_KEY = 'cinerolete500_state_v1';
   const CATALOG_CACHE_KEY = 'cinerolete500_catalog_cache_v1';
+  const CATALOG_CACHE_MAX_BYTES = 2_000_000;
+  const CATALOG_URL = './data/top500.json';
+  const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/';
+  const REEL_TOTAL_CARDS = 44;
+  const REEL_WINNER_INDEX = 36;
+  const SPIN_DURATION_MS = 4600;
+  const STAMP_HOLD_MS = 560;
+  const EXIT_DURATION_MS = 280;
 
-  // Imagens em alta resolução para celulares flagship (tamanhos oficiais da TMDB)
-  const TMDB_IMG = {
-    poster: 'https://image.tmdb.org/t/p/original',
-    posterRoulette: 'https://image.tmdb.org/t/p/w780',
-    posterSm: 'https://image.tmdb.org/t/p/w500',
-    backdrop: 'https://image.tmdb.org/t/p/original',
-    profile: 'https://image.tmdb.org/t/p/h632',
-    logo: 'https://image.tmdb.org/t/p/original'
+  const COLLECTION_META = {
+    all: {
+      key: 'all',
+      label: 'Todas',
+      stamp: 'Todas as coleções: reúne Top 500 TMDB, 1001 Filmes (ed. 2026) e vencedores do Oscar nas categorias principais, sem duplicatas.'
+    },
+    tmdb: {
+      key: 'tmdb',
+      label: 'Top 500',
+      stamp: 'Top 500 TMDB: os 500 filmes mais bem avaliados pelo público no TMDB.'
+    },
+    '1001': {
+      key: '1001',
+      label: '1001 Filmes',
+      stamp: '1001 Filmes: curadoria do livro 1001 Filmes para Ver Antes de Morrer (edição 2026).'
+    },
+    oscar: {
+      key: 'oscar',
+      label: 'Oscar',
+      stamp: 'Oscar: filmes vencedores do Oscar nas categorias principais, escolhidos pela Academia de Artes e Ciências Cinematográficas.'
+    }
+  };
+
+  const OSCAR_CATEGORY_ORDER = [
+    'Melhor Filme',
+    'Melhor Direção',
+    'Melhor Ator',
+    'Melhor Atriz',
+    'Melhor Ator Coadjuvante',
+    'Melhor Atriz Coadjuvante',
+    'Melhor Roteiro Original',
+    'Melhor Roteiro Adaptado',
+    'Melhor Animação',
+    'Melhor Filme Internacional'
+  ];
+
+  const AWARD_META = {
+    oscar: {
+      label: 'Oscar',
+      cls: 'is-oscar',
+      icon: './icons/trophy-oscar.svg',
+      alt: 'Troféu Oscar'
+    },
+    cannes: {
+      label: 'Cannes',
+      cls: 'is-cannes',
+      icon: './icons/trophy-cannes.svg',
+      alt: 'Palma de Ouro de Cannes'
+    },
+    golden_globe: {
+      label: 'Globo de Ouro',
+      cls: 'is-globe',
+      icon: './icons/trophy-globe.svg',
+      alt: 'Troféu Globo de Ouro'
+    }
+  };
+
+  const FILTER_META = {
+    provider: {
+      key: 'providers',
+      chipLabel: 'Streaming',
+      allText: 'Todos os streamings',
+      plural: (n) => `${n} streamings`,
+      selectedText: (n) => (n === 1 ? '1 selecionado' : `${n} selecionados`),
+      sortMode: 'count'
+    },
+    genre: {
+      key: 'genres',
+      chipLabel: 'Gênero',
+      allText: 'Todos os gêneros',
+      plural: (n) => `${n} gêneros`,
+      selectedText: (n) => (n === 1 ? '1 selecionado' : `${n} selecionados`),
+      sortMode: 'count'
+    },
+    country: {
+      key: 'countries',
+      chipLabel: 'País',
+      allText: 'Todos os países',
+      plural: (n) => `${n} países`,
+      selectedText: (n) => (n === 1 ? '1 selecionado' : `${n} selecionados`),
+      sortMode: 'alpha'
+    },
+    decade: {
+      key: 'decades',
+      chipLabel: 'Década',
+      allText: 'Todas as décadas',
+      plural: (n) => `${n} décadas`,
+      selectedText: (n) => (n === 1 ? '1 selecionada' : `${n} selecionadas`),
+      sortMode: 'decade'
+    },
+    oscar: {
+      key: 'oscarCategories',
+      chipLabel: 'Oscar',
+      allText: 'Todas as categorias',
+      plural: (n) => `${n} categorias`,
+      selectedText: (n) => (n === 1 ? '1 selecionada' : `${n} selecionadas`),
+      sortMode: 'oscar'
+    }
   };
 
   const FALLBACK_COUNTRIES_PT = {
-    US: 'Estados Unidos', BR: 'Brasil', GB: 'Reino Unido', JP: 'Japão',
-    KR: 'Coreia do Sul', FR: 'França', IT: 'Itália', DE: 'Alemanha',
-    ES: 'Espanha', CA: 'Canadá', AU: 'Austrália', NZ: 'Nova Zelândia',
-    IN: 'Índia', CN: 'China', HK: 'Hong Kong', TW: 'Taiwan',
-    MX: 'México', AR: 'Argentina', CL: 'Chile', CO: 'Colômbia',
-    SE: 'Suécia', NO: 'Noruega', DK: 'Dinamarca', FI: 'Finlândia',
-    PL: 'Polônia', RU: 'Rússia', SU: 'União Soviética', IE: 'Irlanda',
-    BE: 'Bélgica', NL: 'Países Baixos', CH: 'Suíça', AT: 'Áustria',
-    PT: 'Portugal', TR: 'Turquia', IR: 'Irã', IL: 'Israel',
-    LB: 'Líbano', ZA: 'África do Sul', CZ: 'República Tcheca', HU: 'Hungria'
+    AR: 'Argentina',
+    AT: 'Áustria',
+    AU: 'Austrália',
+    BE: 'Bélgica',
+    BR: 'Brasil',
+    CA: 'Canadá',
+    CH: 'Suíça',
+    CL: 'Chile',
+    CN: 'China',
+    CO: 'Colômbia',
+    CZ: 'Tchéquia',
+    DE: 'Alemanha',
+    DK: 'Dinamarca',
+    EG: 'Egito',
+    ES: 'Espanha',
+    FI: 'Finlândia',
+    FR: 'França',
+    GB: 'Reino Unido',
+    GR: 'Grécia',
+    HK: 'Hong Kong',
+    HU: 'Hungria',
+    ID: 'Indonésia',
+    IE: 'Irlanda',
+    IL: 'Israel',
+    IN: 'Índia',
+    IR: 'Irã',
+    IS: 'Islândia',
+    IT: 'Itália',
+    JP: 'Japão',
+    KR: 'Coreia do Sul',
+    LB: 'Líbano',
+    MX: 'México',
+    NL: 'Países Baixos',
+    NO: 'Noruega',
+    NZ: 'Nova Zelândia',
+    PE: 'Peru',
+    PL: 'Polônia',
+    PT: 'Portugal',
+    RO: 'Romênia',
+    RU: 'Rússia',
+    SE: 'Suécia',
+    SU: 'União Soviética',
+    TH: 'Tailândia',
+    TR: 'Turquia',
+    TW: 'Taiwan',
+    UA: 'Ucrânia',
+    US: 'Estados Unidos',
+    UY: 'Uruguai',
+    XC: 'Tchecoslováquia',
+    YU: 'Iugoslávia',
+    ZA: 'África do Sul'
   };
 
-  const DEMO_CATALOG = {"schemaVersion": 2, "isDemo": true, "source": "demo_seed", "updatedAt": "2026-12-24T17:00:00Z", "note": "Catálogo inicial de demonstração (12 filmes reais verificados). Os streamings abaixo servem como exemplo da limpeza não-destrutiva. Execute o GitHub Action com sua chave TMDB para gerar o arquivo completo com os 500 filmes e disponibilidade real atualizada.", "totalMovies": 12, "movies": [{"id": 278, "rank": 1, "imdb_id": "tt0111161", "title": "Um Sonho de Liberdade", "original_title": "The Shawshank Redemption", "release_date": "1994-09-23", "year": 1994, "runtime": 142, "vote_average": 8.7, "vote_count": 31870, "origin_country": ["US"], "genres": ["Drama", "Crime"], "directors": ["Frank Darabont"], "overview": "Em 1946, o banqueiro Andy Dufresne é condenado injustamente pela morte da esposa e do amante dela. Na prisão de Shawshank, constrói uma amizade duradoura com Red e mantém viva a esperança de reconquistar a liberdade.", "poster_path": null, "backdrop_path": null, "accent": "#2d5a7b", "cast": [{"id": 504, "name": "Tim Robbins", "character": "Andy Dufresne", "profile_path": null}, {"id": 192, "name": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding", "profile_path": null}, {"id": 4029, "name": "Bob Gunton", "character": "Warden Norton", "profile_path": null}, {"id": null, "name": "William Sadler", "character": "Heywood", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}, {"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 238, "rank": 2, "imdb_id": "tt0068646", "title": "O Poderoso Chefão", "original_title": "The Godfather", "release_date": "1972-03-14", "year": 1972, "runtime": 175, "vote_average": 8.7, "vote_count": 20500, "origin_country": ["US"], "genres": ["Drama", "Crime"], "directors": ["Francis Ford Coppola"], "overview": "O patriarca de uma dinastia mafiosa em Nova York transfere o controle de seu império clandestino para o filho relutante em meio a rivalidades sangrentas.", "poster_path": null, "backdrop_path": null, "accent": "#5a3228", "cast": [{"id": 3084, "name": "Marlon Brando", "character": "Vito Corleone", "profile_path": null}, {"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 3085, "name": "James Caan", "character": "Sonny Corleone", "profile_path": null}, {"id": null, "name": "Richard S. Castellano", "character": "Pete Clemenza", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix Standard with Ads", "logo_path": null}, {"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video with Ads", "logo_path": null}, {"provider_id": 582, "provider_name": "Paramount+ Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 240, "rank": 3, "imdb_id": "tt0071562", "title": "O Poderoso Chefão: Parte II", "original_title": "The Godfather Part II", "release_date": "1974-12-20", "year": 1974, "runtime": 202, "vote_average": 8.6, "vote_count": 12400, "origin_country": ["US"], "genres": ["Drama", "Crime"], "directors": ["Francis Ford Coppola"], "overview": "A ascensão de Michael Corleone no comando dos negócios da família é contada em paralelo à juventude de Vito Corleone na Sicília e sua chegada aos Estados Unidos.", "poster_path": null, "backdrop_path": null, "accent": "#4d3a2c", "cast": [{"id": 1158, "name": "Al Pacino", "character": "Michael Corleone", "profile_path": null}, {"id": 380, "name": "Robert De Niro", "character": "Vito Corleone", "profile_path": null}, {"id": 3087, "name": "Robert Duvall", "character": "Tom Hagen", "profile_path": null}, {"id": null, "name": "Diane Keaton", "character": "Kay Adams Corleone", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 424, "rank": 4, "imdb_id": "tt0108052", "title": "A Lista de Schindler", "original_title": "Schindler's List", "release_date": "1993-12-15", "year": 1993, "runtime": 195, "vote_average": 8.6, "vote_count": 15800, "origin_country": ["US"], "genres": ["Drama", "História", "Guerra"], "directors": ["Steven Spielberg"], "overview": "Na Polônia ocupada durante a Segunda Guerra Mundial, o industrial Oskar Schindler passa a proteger seus trabalhadores judeus da perseguição nazista.", "poster_path": null, "backdrop_path": null, "accent": "#3a3f47", "cast": [{"id": 3896, "name": "Liam Neeson", "character": "Oskar Schindler", "profile_path": null}, {"id": 2282, "name": "Ben Kingsley", "character": "Itzhak Stern", "profile_path": null}, {"id": 5469, "name": "Ralph Fiennes", "character": "Amon Göth", "profile_path": null}, {"id": null, "name": "Caroline Goodall", "character": "Emilie Schindler", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 389, "rank": 5, "imdb_id": "tt0050083", "title": "12 Homens e uma Sentença", "original_title": "12 Angry Men", "release_date": "1957-04-10", "year": 1957, "runtime": 96, "vote_average": 8.5, "vote_count": 8600, "origin_country": ["US"], "genres": ["Drama"], "directors": ["Sidney Lumet"], "overview": "Durante a deliberação de um julgamento por homicídio, um único jurado tenta convencer os outros onze a revisarem as provas antes de condenar o réu.", "poster_path": null, "backdrop_path": null, "accent": "#46515e", "cast": [{"id": 4958, "name": "Henry Fonda", "character": "Jurado nº 8", "profile_path": null}, {"id": 4961, "name": "Lee J. Cobb", "character": "Jurado nº 3", "profile_path": null}, {"id": 4959, "name": "Martin Balsam", "character": "Jurado nº 1", "profile_path": null}, {"id": null, "name": "John Fiedler", "character": "Jurado nº 2", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [], "free": [], "rent": [], "buy": []}}, {"id": 129, "rank": 6, "imdb_id": "tt0245429", "title": "A Viagem de Chihiro", "original_title": "千と千尋の神隠し", "release_date": "2001-07-20", "year": 2001, "runtime": 125, "vote_average": 8.5, "vote_count": 16500, "origin_country": ["JP"], "genres": ["Animação", "Família", "Fantasia"], "directors": ["Hayao Miyazaki"], "overview": "A jovem Chihiro entra em um mundo habitado por espíritos e deuses. Depois que seus pais são transformados em porcos, ela precisa encontrar coragem e trabalho para libertá-los.", "poster_path": null, "backdrop_path": null, "accent": "#1e6e78", "cast": [{"id": 19587, "name": "Rumi Hiiragi", "character": "Chihiro Ogino (voz)", "profile_path": null}, {"id": 19588, "name": "Miyu Irino", "character": "Haku (voz)", "profile_path": null}, {"id": 19589, "name": "Mari Natsuki", "character": "Yubaba (voz)", "profile_path": null}, {"id": null, "name": "Takashi Naito", "character": "Akio Ogino (voz)", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 175, "provider_name": "Netflix Kids", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 155, "rank": 7, "imdb_id": "tt0468569", "title": "Batman: O Cavaleiro das Trevas", "original_title": "The Dark Knight", "release_date": "2008-07-16", "year": 2008, "runtime": 152, "vote_average": 8.5, "vote_count": 32800, "origin_country": ["US", "GB"], "genres": ["Drama", "Ação", "Crime", "Thriller"], "directors": ["Christopher Nolan"], "overview": "Com a ajuda de Jim Gordon e Harvey Dent, Batman enfrenta o caos espalhado por Gotham pelo imprevisível Coringa.", "poster_path": null, "backdrop_path": null, "accent": "#1b334b", "cast": [{"id": 3894, "name": "Christian Bale", "character": "Bruce Wayne / Batman", "profile_path": null}, {"id": 1810, "name": "Heath Ledger", "character": "Coringa", "profile_path": null}, {"id": 6383, "name": "Aaron Eckhart", "character": "Harvey Dent", "profile_path": null}, {"id": null, "name": "Michael Caine", "character": "Alfred Pennyworth", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "Max", "logo_path": null}, {"provider_id": 1796, "provider_name": "Max Amazon Channel", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}]}}, {"id": 496243, "rank": 8, "imdb_id": "tt6751668", "title": "Parasita", "original_title": "기생충", "release_date": "2019-05-30", "year": 2019, "runtime": 132, "vote_average": 8.5, "vote_count": 18200, "origin_country": ["KR"], "genres": ["Comédia", "Thriller", "Drama"], "directors": ["Bong Joon-ho"], "overview": "Desempregada, a família Ki-taek se infiltra aos poucos na rotina da rica família Park até que um incidente inesperado coloca os dois mundos em rota de colisão.", "poster_path": null, "backdrop_path": null, "accent": "#2d5241", "cast": [{"id": 20738, "name": "Song Kang-ho", "character": "Kim Ki-taek", "profile_path": null}, {"id": 115290, "name": "Lee Sun-kyun", "character": "Park Dong-ik", "profile_path": null}, {"id": 556435, "name": "Cho Yeo-jeong", "character": "Choi Yeon-gyo", "profile_path": null}, {"id": null, "name": "Choi Woo-shik", "character": "Kim Ki-woo", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "MUBI Amazon Channel", "logo_path": null}, {"provider_id": 11, "provider_name": "MUBI", "logo_path": null}], "free": [], "rent": [{"provider_id": 2, "provider_name": "Apple TV", "logo_path": null}], "buy": []}}, {"id": 598, "rank": 9, "imdb_id": "tt0317248", "title": "Cidade de Deus", "original_title": "Cidade de Deus", "release_date": "2002-08-30", "year": 2002, "runtime": 130, "vote_average": 8.4, "vote_count": 7300, "origin_country": ["BR"], "genres": ["Drama", "Crime"], "directors": ["Fernando Meirelles", "Kátia Lund"], "overview": "Do final dos anos 1960 ao início dos anos 1980, Buscapé cresce na Cidade de Deus e observa a escalada do crime organizado no Rio de Janeiro enquanto sonha em se tornar fotógrafo.", "poster_path": null, "backdrop_path": null, "accent": "#7c5321", "cast": [{"id": 8588, "name": "Alexandre Rodrigues", "character": "Buscapé", "profile_path": null}, {"id": 8589, "name": "Leandro Firmino", "character": "Zé Pequeno", "profile_path": null}, {"id": 8590, "name": "Phellipe Haagensen", "character": "Bené", "profile_path": null}, {"id": null, "name": "Alice Braga", "character": "Angélica", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 8, "provider_name": "Netflix", "logo_path": null}, {"provider_id": 307, "provider_name": "Globoplay", "logo_path": null}, {"provider_id": 1796, "provider_name": "Telecine Amazon Channel", "logo_path": null}], "free": [], "rent": [], "buy": []}}, {"id": 497, "rank": 10, "imdb_id": "tt0120689", "title": "À Espera de um Milagre", "original_title": "The Green Mile", "release_date": "1999-12-10", "year": 1999, "runtime": 189, "vote_average": 8.5, "vote_count": 17400, "origin_country": ["US"], "genres": ["Fantasia", "Drama", "Crime"], "directors": ["Frank Darabont"], "overview": "Nos anos 1930, o chefe dos guardas de um corredor da morte descobre que um dos prisioneiros condenados possui um dom extraordinário e misterioso.", "poster_path": null, "backdrop_path": null, "accent": "#2d4c3b", "cast": [{"id": 31, "name": "Tom Hanks", "character": "Paul Edgecomb", "profile_path": null}, {"id": 61981, "name": "Michael Clarke Duncan", "character": "John Coffey", "profile_path": null}, {"id": 4038, "name": "David Morse", "character": "Brutus 'Brutal' Howell", "profile_path": null}, {"id": null, "name": "Bonnie Hunt", "character": "Janice Edgecomb", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 337, "provider_name": "Disney Plus", "logo_path": null}], "free": [], "rent": [{"provider_id": 10, "provider_name": "Amazon Video", "logo_path": null}], "buy": []}}, {"id": 122, "rank": 11, "imdb_id": "tt0167260", "title": "O Senhor dos Anéis: O Retorno do Rei", "original_title": "The Lord of the Rings: The Return of the King", "release_date": "2003-12-17", "year": 2003, "runtime": 201, "vote_average": 8.5, "vote_count": 24100, "origin_country": ["NZ", "US"], "genres": ["Aventura", "Fantasia", "Ação"], "directors": ["Peter Jackson"], "overview": "Enquanto Frodo e Sam se aproximam da Montanha da Perdição para destruir o Um Anel, Aragorn reúne as forças da Terra-média na batalha decisiva em Gondor.", "poster_path": null, "backdrop_path": null, "accent": "#5f4926", "cast": [{"id": 109, "name": "Elijah Wood", "character": "Frodo Bolseiro", "profile_path": null}, {"id": 1327, "name": "Ian McKellen", "character": "Gandalf", "profile_path": null}, {"id": 110, "name": "Viggo Mortensen", "character": "Aragorn", "profile_path": null}, {"id": null, "name": "Sean Astin", "character": "Samwise Gamgee", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 1899, "provider_name": "HBO Max", "logo_path": null}, {"provider_id": 119, "provider_name": "Amazon Prime Video", "logo_path": null}], "free": [], "rent": [{"provider_id": 3, "provider_name": "Google Play Movies", "logo_path": null}], "buy": []}}, {"id": 680, "rank": 12, "imdb_id": "tt0110912", "title": "Pulp Fiction: Tempo de Violência", "original_title": "Pulp Fiction", "release_date": "1994-09-10", "year": 1994, "runtime": 154, "vote_average": 8.5, "vote_count": 27800, "origin_country": ["US"], "genres": ["Thriller", "Crime"], "directors": ["Quentin Tarantino"], "overview": "As vidas de dois matadores, um boxeador, a esposa de um mafioso e dois assaltantes se entrelaçam em histórias marcadas por humor ácido e reviravoltas.", "poster_path": null, "backdrop_path": null, "accent": "#762a34", "cast": [{"id": 8891, "name": "John Travolta", "character": "Vincent Vega", "profile_path": null}, {"id": 2231, "name": "Samuel L. Jackson", "character": "Jules Winnfield", "profile_path": null}, {"id": 139, "name": "Uma Thurman", "character": "Mia Wallace", "profile_path": null}, {"id": null, "name": "Bruce Willis", "character": "Butch Coolidge", "profile_path": null}], "watch_br": {"link": "https://www.justwatch.com/br", "flatrate": [{"provider_id": 350, "provider_name": "Apple TV Plus", "logo_path": null}], "free": [{"provider_id": 1999, "provider_name": "Mercado Play", "logo_path": null}], "rent": [], "buy": []}}]};
+  const ACCENT_PALETTE = [
+    '#1b4c72', '#264653', '#3d405b', '#4b3b6b',
+    '#1f5c63', '#5c3d46', '#2a4d69', '#355c7d',
+    '#4a5759', '#1e3a5f', '#523a5c', '#21544f'
+  ];
 
-  const prefersReducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function prefersReducedMotion() {
-    return Boolean(prefersReducedMotionQuery && prefersReducedMotionQuery.matches);
-  }
-
-  // ==================== UTILITÁRIOS DE PAÍS E TEXTO ====================
-  let regionDisplay = null;
-  try {
-    regionDisplay = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
-  } catch (_) {}
-
-  function countryCodeToFlag(code) {
-    if (!code || typeof code !== 'string' || code.length !== 2) return '🌍';
-    const upper = code.toUpperCase();
-    if (!/^[A-Z]{2}$/.test(upper)) return '🌍';
-    return String.fromCodePoint(
-      127397 + upper.charCodeAt(0),
-      127397 + upper.charCodeAt(1)
-    );
-  }
-
-  function getCountryNamePt(code) {
-    if (!code) return 'Desconhecido';
-    const upper = String(code).toUpperCase();
-    if (FALLBACK_COUNTRIES_PT[upper]) return FALLBACK_COUNTRIES_PT[upper];
-    if (regionDisplay) {
-      try {
-        const label = regionDisplay.of(upper);
-        if (label) return label;
-      } catch (_) {}
-    }
-    return upper;
-  }
-
-  function getMovieDecade(movie) {
-    const y = Number(movie.year);
-    if (!Number.isFinite(y) || y < 1880 || y > 2100) return null;
-    return String(Math.floor(y / 10) * 10);
-  }
-
-  function formatDecadeLabel(decade) {
-    return `Anos ${decade}`;
-  }
-
-  function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function formatRuntime(minutes) {
-    if (!minutes || minutes <= 0) return '';
-    const h = Math.floor(minutes / 60);
-    const m = minutes % 60;
-    if (h === 0) return `${m}min`;
-    if (m === 0) return `${h}h`;
-    return `${h}h ${String(m).padStart(2, '0')}min`;
-  }
-
-  function formatDatePt(iso) {
-    if (!iso) return '—';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '—';
-    return d.toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    });
-  }
-
-  function getInitials(name) {
-    const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
-    if (parts.length === 0) return '?';
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-  }
-
-  function getImdbUrl(movie) {
-    return movie.imdb_id
-      ? `https://www.imdb.com/title/${encodeURIComponent(movie.imdb_id)}/`
-      : `https://www.imdb.com/find/?q=${encodeURIComponent(movie.original_title || movie.title || '')}`;
-  }
-
-  function triggerHaptic(pattern) {
-    if (prefersReducedMotion()) return;
-    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      try {
-        navigator.vibrate(pattern);
-      } catch (_) {}
-    }
-  }
-
-  // ==================== LIMPEZA NÃO-DESTRUTIVA DE STREAMINGS ====================
-  const CHANNEL_REGEX = /\b(channel|canal|canais)\b/i;
-
-  function canonicalizeProviderName(rawName) {
-    const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
-    if (!cleaned) return null;
-
-    if (CHANNEL_REGEX.test(cleaned)) return null;
-
-    const lower = cleaned.toLowerCase();
-
-    if (lower.includes('netflix')) return 'Netflix';
-    if (lower.includes('amazon prime video') || lower === 'prime video' || lower.startsWith('prime video ')) {
-      return 'Amazon Prime Video';
-    }
-    if (lower === 'disney plus' || lower.startsWith('disney+') || lower.startsWith('disney plus')) {
-      return 'Disney+';
-    }
-    if (/^(hbo\s+)?max(\b|\s|$)/i.test(cleaned) || lower === 'hbo go') {
-      return 'HBO Max';
-    }
-    if (lower.startsWith('apple tv+') || lower.startsWith('apple tv plus')) {
-      return 'Apple TV+';
-    }
-    if (lower.startsWith('paramount+') || lower.startsWith('paramount plus')) {
-      return 'Paramount+';
-    }
-    if (lower.startsWith('globoplay')) return 'Globoplay';
-    if (lower.startsWith('telecine')) return 'Telecine';
-    if (lower.includes('google play movies') || lower.includes('google play filmes')) {
-      return 'Google Play Filmes';
-    }
-    if (lower.startsWith('mercado play')) return 'Mercado Play';
-    if (lower.startsWith('mubi')) return 'MUBI';
-    if (lower.startsWith('looke')) return 'Looke';
-
-    const stripped = cleaned
-      .replace(/\b(standard\s+with\s+ads|basic\s+with\s+ads|with\s+ads|ad-supported|com\s+an[uú]ncios|padr[aã]o\s+com\s+an[uú]ncios|kids)\b/gi, '')
-      .replace(/\s+[-–]\s*$/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    return stripped || null;
-  }
-
-  function cleanProviderBucket(list) {
-    if (!Array.isArray(list)) return [];
-    const seen = new Map();
-    for (const item of list) {
-      const rawName = typeof item === 'string' ? item : item?.provider_name;
-      const canonical = canonicalizeProviderName(rawName);
-      if (!canonical) continue;
-      const directUrl = (typeof item === 'object' && item)
-        ? (item.url || item.deep_link || null)
-        : null;
-      if (!seen.has(canonical)) {
-        seen.set(canonical, {
-          provider_id: typeof item === 'object' ? (item.provider_id ?? null) : null,
-          provider_name: canonical,
-          logo_path: typeof item === 'object' ? (item.logo_path ?? null) : null,
-          url: directUrl
-        });
-      } else {
-        const cur = seen.get(canonical);
-        if (!cur.logo_path && typeof item === 'object' && item.logo_path) {
-          cur.logo_path = item.logo_path;
+  const DEMO_CATALOG = {
+    generated_at: '2026-12-30T12:00:00.000Z',
+    source: 'Modo demonstração (prévia local)',
+    movies: [
+      {
+        id: 238, rank: 1, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Filme', 'Melhor Ator', 'Melhor Roteiro Adaptado'],
+        imdb_id: 'tt0068646', title: 'O Poderoso Chefão', original_title: 'The Godfather',
+        year: 1972, release_date: '1972-03-14', vote_average: 8.7, vote_count: 20500, runtime: 175,
+        genres: ['Drama', 'Crime'], origin_countries: ['US'],
+        overview: 'Em 1945, Don Vito Corleone tenta manter o império de sua família enquanto seu filho mais novo, Michael, é arrastado para o mundo do crime.',
+        poster_path: null, backdrop_path: null, directors: ['Francis Ford Coppola'],
+        cast: [
+          { name: 'Marlon Brando', character: 'Don Vito Corleone' },
+          { name: 'Al Pacino', character: 'Michael Corleone' },
+          { name: 'James Caan', character: 'Sonny Corleone' },
+          { name: 'Robert Duvall', character: 'Tom Hagen' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/238/watch?locale=BR', flatrate: [{ id: 119, name: 'Amazon Prime Video' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 3, noms: 11,
+            details: [
+              { category: 'Melhor Filme', year: '1972', winner: true },
+              { category: 'Melhor Ator', year: '1972', winner: true, nominee: 'Marlon Brando' },
+              { category: 'Melhor Roteiro Adaptado', year: '1972', winner: true, nominee: 'Mario Puzo, Francis Ford Coppola' },
+              { category: 'Melhor Direção', year: '1972', winner: false, nominee: 'Francis Ford Coppola' }
+            ]
+          }
         }
-        if (!cur.url && directUrl) {
-          cur.url = directUrl;
+      },
+      {
+        id: 240, rank: 2, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Filme', 'Melhor Direção', 'Melhor Ator Coadjuvante', 'Melhor Roteiro Adaptado'],
+        imdb_id: 'tt0071562', title: 'O Poderoso Chefão: Parte II', original_title: 'The Godfather Part II',
+        year: 1974, release_date: '1974-12-20', vote_average: 8.6, vote_count: 12400, runtime: 202,
+        genres: ['Drama', 'Crime'], origin_countries: ['US'],
+        overview: 'Enquanto Michael Corleone expande os negócios da família nos anos 1950, a juventude de Vito Corleone mostra como o império nasceu em Nova York.',
+        poster_path: null, backdrop_path: null, directors: ['Francis Ford Coppola'],
+        cast: [
+          { name: 'Al Pacino', character: 'Michael Corleone' },
+          { name: 'Robert De Niro', character: 'Vito Corleone' },
+          { name: 'Robert Duvall', character: 'Tom Hagen' },
+          { name: 'Diane Keaton', character: 'Kay Adams' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/240/watch?locale=BR', flatrate: [{ id: 119, name: 'Amazon Prime Video' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 6, noms: 11,
+            details: [
+              { category: 'Melhor Filme', year: '1974', winner: true },
+              { category: 'Melhor Direção', year: '1974', winner: true, nominee: 'Francis Ford Coppola' },
+              { category: 'Melhor Roteiro Adaptado', year: '1974', winner: true, nominee: 'Francis Ford Coppola, Mario Puzo' }
+            ]
+          }
+        }
+      },
+      {
+        id: 424, rank: 3, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Filme', 'Melhor Direção', 'Melhor Roteiro Adaptado'],
+        imdb_id: 'tt0108052', title: 'A Lista de Schindler', original_title: "Schindler's List",
+        year: 1993, release_date: '1993-12-15', vote_average: 8.6, vote_count: 15800, runtime: 195,
+        genres: ['Drama', 'História', 'Guerra'], origin_countries: ['US'],
+        overview: 'A história real do empresário Oskar Schindler, que salvou mais de mil refugiados judeus do Holocausto empregando-os em suas fábricas.',
+        poster_path: null, backdrop_path: null, directors: ['Steven Spielberg'],
+        cast: [
+          { name: 'Liam Neeson', character: 'Oskar Schindler' },
+          { name: 'Ben Kingsley', character: 'Itzhak Stern' },
+          { name: 'Ralph Fiennes', character: 'Amon Goeth' },
+          { name: 'Caroline Goodall', character: 'Emilie Schindler' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/424/watch?locale=BR', flatrate: [{ id: 307, name: 'Globoplay' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 7, noms: 12,
+            details: [
+              { category: 'Melhor Filme', year: '1993', winner: true },
+              { category: 'Melhor Direção', year: '1993', winner: true, nominee: 'Steven Spielberg' }
+            ]
+          }
+        }
+      },
+      {
+        id: 496243, rank: 4, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Filme', 'Melhor Direção', 'Melhor Roteiro Original', 'Melhor Filme Internacional'],
+        imdb_id: 'tt6751668', title: 'Parasita', original_title: '기생충',
+        year: 2019, release_date: '2019-05-30', vote_average: 8.5, vote_count: 18300, runtime: 132,
+        genres: ['Comédia', 'Thriller', 'Drama'], origin_countries: ['KR'],
+        overview: 'Toda a família de Ki-taek está desempregada e passa a se infiltrar na rotina de uma família muito rica até um encontro inesperado virar tudo de cabeça para baixo.',
+        poster_path: null, backdrop_path: null, directors: ['Bong Joon-ho'],
+        cast: [
+          { name: 'Song Kang-ho', character: 'Kim Ki-taek' },
+          { name: 'Lee Sun-kyun', character: 'Park Dong-ik' },
+          { name: 'Cho Yeo-jeong', character: 'Choi Yeon-gyo' },
+          { name: 'Choi Woo-shik', character: 'Kim Ki-woo' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/496243/watch?locale=BR', flatrate: [{ id: 1899, name: 'Max' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 4, noms: 6,
+            details: [
+              { category: 'Melhor Filme', year: '2019', winner: true },
+              { category: 'Melhor Direção', year: '2019', winner: true, nominee: 'Bong Joon-ho' },
+              { category: 'Melhor Roteiro Original', year: '2019', winner: true, nominee: 'Bong Joon-ho, Han Jin-won' },
+              { category: 'Melhor Filme Internacional', year: '2019', winner: true, nominee: 'Coreia do Sul' }
+            ]
+          },
+          cannes: {
+            wins: 1, noms: 1,
+            details: [{ category: 'Palma de Ouro', year: '2019', winner: true, nominee: 'Bong Joon-ho' }]
+          }
+        }
+      },
+      {
+        id: 129, rank: 5, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Animação'],
+        imdb_id: 'tt0245429', title: 'A Viagem de Chihiro', original_title: '千と千尋の神隠し',
+        year: 2001, release_date: '2001-07-20', vote_average: 8.5, vote_count: 16500, runtime: 125,
+        genres: ['Animação', 'Família', 'Fantasia'], origin_countries: ['JP'],
+        overview: 'Chihiro entra em um mundo governado por deuses e espíritos onde humanos são transformados em feras, precisando lutar para resgatar os pais.',
+        poster_path: null, backdrop_path: null, directors: ['Hayao Miyazaki'],
+        cast: [
+          { name: 'Rumi Hiiragi', character: 'Chihiro (voz)' },
+          { name: 'Miyu Irino', character: 'Haku (voz)' },
+          { name: 'Mari Natsuki', character: 'Yubaba (voz)' },
+          { name: 'Takashi Naito', character: 'Akio Ogino (voz)' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/129/watch?locale=BR', flatrate: [{ id: 8, name: 'Netflix' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 1, noms: 1,
+            details: [{ category: 'Melhor Animação', year: '2002', winner: true, nominee: 'Hayao Miyazaki' }]
+          }
+        }
+      },
+      {
+        id: 122, rank: 6, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Filme', 'Melhor Direção', 'Melhor Roteiro Adaptado'],
+        imdb_id: 'tt0167260', title: 'O Senhor dos Anéis: O Retorno do Rei', original_title: 'The Lord of the Rings: The Return of the King',
+        year: 2003, release_date: '2003-12-01', vote_average: 8.5, vote_count: 24200, runtime: 201,
+        genres: ['Aventura', 'Fantasia', 'Ação'], origin_countries: ['NZ', 'US'],
+        overview: 'O confronto final pela Terra-média começa enquanto Frodo e Sam se aproximam da Montanha da Perdição para destruir o Um Anel.',
+        poster_path: null, backdrop_path: null, directors: ['Peter Jackson'],
+        cast: [
+          { name: 'Elijah Wood', character: 'Frodo Bolseiro' },
+          { name: 'Viggo Mortensen', character: 'Aragorn' },
+          { name: 'Ian McKellen', character: 'Gandalf' },
+          { name: 'Sean Astin', character: 'Samwise Gamgee' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/122/watch?locale=BR', flatrate: [{ id: 1899, name: 'Max' }, { id: 119, name: 'Amazon Prime Video' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 11, noms: 11,
+            details: [
+              { category: 'Melhor Filme', year: '2003', winner: true },
+              { category: 'Melhor Direção', year: '2003', winner: true, nominee: 'Peter Jackson' },
+              { category: 'Melhor Roteiro Adaptado', year: '2003', winner: true, nominee: 'Fran Walsh, Philippa Boyens, Peter Jackson' }
+            ]
+          }
+        }
+      },
+      {
+        id: 680, rank: 7, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Roteiro Original'],
+        imdb_id: 'tt0110912', title: 'Pulp Fiction: Tempo de Violência', original_title: 'Pulp Fiction',
+        year: 1994, release_date: '1994-09-10', vote_average: 8.5, vote_count: 27900, runtime: 154,
+        genres: ['Thriller', 'Crime'], origin_countries: ['US'],
+        overview: 'As histórias entrelaçadas de dois assassinos de aluguel, um boxeador e um casal de assaltantes se cruzam em Los Angeles.',
+        poster_path: null, backdrop_path: null, directors: ['Quentin Tarantino'],
+        cast: [
+          { name: 'John Travolta', character: 'Vincent Vega' },
+          { name: 'Samuel L. Jackson', character: 'Jules Winnfield' },
+          { name: 'Uma Thurman', character: 'Mia Wallace' },
+          { name: 'Bruce Willis', character: 'Butch Coolidge' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/680/watch?locale=BR', flatrate: [{ id: 119, name: 'Amazon Prime Video' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 1, noms: 7,
+            details: [{ category: 'Melhor Roteiro Original', year: '1994', winner: true, nominee: 'Quentin Tarantino, Roger Avary' }]
+          },
+          cannes: {
+            wins: 1, noms: 1,
+            details: [{ category: 'Palma de Ouro', year: '1994', winner: true, nominee: 'Quentin Tarantino' }]
+          }
+        }
+      },
+      {
+        id: 155, rank: 8, sources: ['tmdb', '1001', 'oscar'],
+        oscar_categories: ['Melhor Ator Coadjuvante'],
+        imdb_id: 'tt0468569', title: 'Batman: O Cavaleiro das Trevas', original_title: 'The Dark Knight',
+        year: 2008, release_date: '2008-07-16', vote_average: 8.5, vote_count: 32900, runtime: 152,
+        genres: ['Drama', 'Ação', 'Crime', 'Thriller'], origin_countries: ['US', 'GB'],
+        overview: 'Batman, Jim Gordon e Harvey Dent unem forças contra o crime em Gotham, até o surgimento do Coringa mergulhar a cidade no caos.',
+        poster_path: null, backdrop_path: null, directors: ['Christopher Nolan'],
+        cast: [
+          { name: 'Christian Bale', character: 'Bruce Wayne / Batman' },
+          { name: 'Heath Ledger', character: 'Coringa' },
+          { name: 'Aaron Eckhart', character: 'Harvey Dent' },
+          { name: 'Michael Caine', character: 'Alfred' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/155/watch?locale=BR', flatrate: [{ id: 1899, name: 'Max' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 2, noms: 8,
+            details: [{ category: 'Melhor Ator Coadjuvante', year: '2008', winner: true, nominee: 'Heath Ledger' }]
+          }
+        }
+      },
+      {
+        id: 598, rank: 9, sources: ['tmdb', '1001'],
+        oscar_categories: [],
+        imdb_id: 'tt0317248', title: 'Cidade de Deus', original_title: 'Cidade de Deus',
+        year: 2002, release_date: '2002-08-30', vote_average: 8.4, vote_count: 7400, runtime: 130,
+        genres: ['Drama', 'Crime'], origin_countries: ['BR', 'FR'],
+        overview: 'Na favela da Cidade de Deus, no Rio de Janeiro, o jovem Buscapé acompanha o avanço do tráfico enquanto tenta seguir seu sonho de ser fotógrafo.',
+        poster_path: null, backdrop_path: null, directors: ['Fernando Meirelles', 'Kátia Lund'],
+        cast: [
+          { name: 'Alexandre Rodrigues', character: 'Buscapé' },
+          { name: 'Leandro Firmino', character: 'Zé Pequeno' },
+          { name: 'Phellipe Haagensen', character: 'Bené' },
+          { name: 'Douglas Silva', character: 'Dadinho' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/598/watch?locale=BR', flatrate: [{ id: 8, name: 'Netflix' }, { id: 307, name: 'Globoplay' }], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 0, noms: 4,
+            details: [
+              { category: 'Melhor Direção', year: '2003', winner: false, nominee: 'Fernando Meirelles' },
+              { category: 'Melhor Roteiro Adaptado', year: '2003', winner: false, nominee: 'Bráulio Mantovani' }
+            ]
+          }
+        }
+      },
+      {
+        id: 389, rank: 10, sources: ['tmdb', '1001'],
+        oscar_categories: [],
+        imdb_id: 'tt0050083', title: '12 Homens e uma Sentença', original_title: '12 Angry Men',
+        year: 1957, release_date: '1957-04-10', vote_average: 8.5, vote_count: 8600, runtime: 97,
+        genres: ['Drama'], origin_countries: ['US'],
+        overview: 'Durante a deliberação de um júri sobre um homicídio, um único jurado tenta convencer os outros onze a reconsiderar as provas.',
+        poster_path: null, backdrop_path: null, directors: ['Sidney Lumet'],
+        cast: [
+          { name: 'Henry Fonda', character: 'Jurado 8' },
+          { name: 'Lee J. Cobb', character: 'Jurado 3' },
+          { name: 'Martin Balsam', character: 'Jurado 1' },
+          { name: 'E. G. Marshall', character: 'Jurado 4' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/389/watch?locale=BR', flatrate: [], free: [], rent: [{ id: 2, name: 'Apple TV' }], buy: [{ id: 2, name: 'Apple TV' }] },
+        awards: {}
+      },
+      {
+        id: 19, rank: null, sources: ['1001'],
+        oscar_categories: [],
+        imdb_id: 'tt0017136', title: 'Metrópolis', original_title: 'Metropolis',
+        year: 1927, release_date: '1927-02-06', vote_average: 8.1, vote_count: 2700, runtime: 153,
+        genres: ['Drama', 'Ficção científica'], origin_countries: ['DE'],
+        overview: 'Em uma cidade futurista dividida entre operários e elite, o filho do líder se apaixona por uma profeta da classe trabalhadora.',
+        poster_path: null, backdrop_path: null, directors: ['Fritz Lang'],
+        cast: [
+          { name: 'Brigitte Helm', character: 'Maria / Robô' },
+          { name: 'Alfred Abel', character: 'Joh Fredersen' },
+          { name: 'Gustav Fröhlich', character: 'Freder' },
+          { name: 'Rudolf Klein-Rogge', character: 'Rotwang' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/movie/19/watch?locale=BR', flatrate: [], free: [], rent: [], buy: [] },
+        awards: {}
+      },
+      {
+        id: 100402, rank: null, sources: ['1001', 'oscar'],
+        oscar_categories: ['Melhor Filme', 'Melhor Direção', 'Melhor Roteiro Adaptado'],
+        imdb_id: 'tt30988739', title: 'Uma Batalha Após a Outra', original_title: 'One Battle After Another',
+        year: 2025, release_date: '2025-09-26', vote_average: 8.1, vote_count: 1500, runtime: 162,
+        genres: ['Drama', 'Thriller'], origin_countries: ['US'],
+        overview: 'Exemplo ilustrativo de vencedor recente da edição 2026 de 1001 Filmes e do Oscar 2026 — rode o workflow no GitHub Actions para carregar os dados oficiais completos da TMDB.',
+        poster_path: null, backdrop_path: null, directors: ['Paul Thomas Anderson'],
+        cast: [
+          { name: 'Leonardo DiCaprio', character: 'Bob Ferguson' },
+          { name: 'Sean Penn', character: 'Coronel Lockjaw' },
+          { name: 'Benicio del Toro', character: 'Sensei Sergio' },
+          { name: 'Teyana Taylor', character: 'Perfidia Beverly Hills' }
+        ],
+        watch_br: { link: 'https://www.themoviedb.org/', flatrate: [], free: [], rent: [], buy: [] },
+        awards: {
+          oscar: {
+            wins: 6, noms: 13,
+            details: [
+              { category: 'Melhor Filme', year: '2025', winner: true },
+              { category: 'Melhor Direção', year: '2025', winner: true, nominee: 'Paul Thomas Anderson' },
+              { category: 'Melhor Roteiro Adaptado', year: '2025', winner: true, nominee: 'Paul Thomas Anderson' }
+            ]
+          }
         }
       }
-    }
-    return Array.from(seen.values());
-  }
-
-  function normalizeAwards(raw) {
-    if (!raw || typeof raw !== 'object') return null;
-    const out = {};
-    for (const key of ['oscar', 'cannes', 'golden_globe']) {
-      const entry = raw[key];
-      if (!entry || typeof entry !== 'object') continue;
-      const wins = Math.max(0, Math.floor(Number(entry.wins) || 0));
-      const noms = Math.max(0, Math.floor(Number(entry.noms) || 0));
-      if (wins > 0 || noms > 0) {
-        out[key] = { wins, noms };
-      }
-    }
-    return Object.keys(out).length > 0 ? out : null;
-  }
-  
-  function normalizeMovie(movie, index = 0) {
-    const watch = movie.watch_br || {};
-    const freeMerged = [
-      ...(Array.isArray(watch.free) ? watch.free : []),
-      ...(Array.isArray(watch.ads) ? watch.ads : [])
-    ];
-    const cleanWatch = {
-      link: watch.link || 'https://www.justwatch.com/br',
-      flatrate: cleanProviderBucket(watch.flatrate),
-      free: cleanProviderBucket(freeMerged),
-      rent: cleanProviderBucket(watch.rent),
-      buy: cleanProviderBucket(watch.buy)
-    };
-
-    const originCountries = Array.isArray(movie.origin_country) && movie.origin_country.length > 0
-      ? movie.origin_country.map((c) => String(c).toUpperCase())
-      : (movie.production_countries || []).map((c) => String(c.iso_3166_1 || c).toUpperCase()).filter(Boolean);
-
-    const genres = Array.isArray(movie.genres)
-      ? movie.genres.map((g) => (typeof g === 'string' ? g : g.name)).filter(Boolean)
-      : [];
-
-    const rawDirectors = Array.isArray(movie.directors)
-      ? movie.directors
-      : (movie.director ? [movie.director] : []);
-    const directors = Array.from(new Set(
-      rawDirectors
-        .map((d) => (typeof d === 'string' ? d : d?.name))
-        .map((name) => String(name || '').trim())
-        .filter(Boolean)
-    ));
-
-    const numericRank = Number(movie.rank);
-    const rank = Number.isFinite(numericRank) && numericRank > 0
-      ? Math.round(numericRank)
-      : (index + 1);
-
-    const year = movie.year || (movie.release_date ? Number(String(movie.release_date).slice(0, 4)) : null);
-
-    const book1001Raw = Number(movie.book_1001_num);
-    const book1001Num = Number.isFinite(book1001Raw) && book1001Raw > 0
-      ? Math.round(book1001Raw)
-      : null;
-
-    // IMPORTANTE: nunca descartar o filme mesmo se watch_br ficar completamente vazio!
-    return {
-      ...movie,
-      rank,
-      directors,
-      year,
-      origin_country: Array.from(new Set(originCountries)),
-      genres: Array.from(new Set(genres)),
-      awards: normalizeAwards(movie.awards),
-      in_1001_2026: Boolean(movie.in_1001_2026),
-      book_1001_num: book1001Num,
-      cast: Array.isArray(movie.cast) ? movie.cast.slice(0, 4) : [],
-      watch_br: cleanWatch
-    };
-  }
-
-  function getMovieProviders(movie, includeRentBuy) {
-    const w = movie.watch_br || {};
-    const names = new Set();
-    for (const p of (w.flatrate || [])) names.add(p.provider_name);
-    for (const p of (w.free || [])) names.add(p.provider_name);
-    if (includeRentBuy) {
-      for (const p of (w.rent || [])) names.add(p.provider_name);
-      for (const p of (w.buy || [])) names.add(p.provider_name);
-    }
-    return names;
-  }
-
-  // ==================== ESTADO LOCAL (localStorage) ====================
-  function createEmptyState() {
-    return {
-      watched: {},
-      ignored: {},
-      lastMovieId: null
-    };
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STATE_KEY);
-      if (!raw) return createEmptyState();
-      const parsed = JSON.parse(raw);
-      return {
-        watched: parsed && typeof parsed.watched === 'object' && parsed.watched ? parsed.watched : {},
-        ignored: parsed && typeof parsed.ignored === 'object' && parsed.ignored ? parsed.ignored : {},
-        lastMovieId: parsed?.lastMovieId ?? null
-      };
-    } catch (_) {
-      return createEmptyState();
-    }
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-    } catch (_) {
-      showToast('Não foi possível salvar no aparelho (espaço insuficiente).');
-    }
-  }
-
-  function buildSnapshot(movie, extra = {}) {
-    return {
-      id: movie.id,
-      rank: movie.rank || null,
-      imdb_id: movie.imdb_id || null,
-      title: movie.title,
-      original_title: movie.original_title || movie.title,
-      year: movie.year || null,
-      directors: movie.directors || [],
-      poster_path: movie.poster_path || null,
-      accent: movie.accent || null,
-      vote_average: movie.vote_average ?? 0,
-      origin_country: movie.origin_country || [],
-      genres: movie.genres || [],
-      markedAt: new Date().toISOString(),
-      awards: normalizeAwards(movie.awards),
-      in_1001_2026: Boolean(movie.in_1001_2026),
-      book_1001_num: movie.book_1001_num || null,
-      ...extra
-    };
-  }
-
-  // ==================== VARIÁVEIS DE EXECUÇÃO ====================
-  let state = loadState();
-  let catalog = {
-    isDemo: true,
-    source: 'demo_seed',
-    updatedAt: DEMO_CATALOG.updatedAt,
-    movies: DEMO_CATALOG.movies.map(normalizeMovie)
+    ]
   };
+
+  /* -------------------- STATE -------------------- */
+  let catalog = { generated_at: null, source: '', isDemo: false, movies: [] };
+  let catalogById = new Map();
   let currentMovie = null;
-  let activeView = 'sortear';
-  let activeListTab = 'watched';
+  let openAwardKey = null;
+  let isSpinning = false;
+  let spinCancelFn = null;
+  let filtersDirty = false;
+  let lastPoolIdsKey = '';
+  let toastTimer = null;
   let deferredInstallPrompt = null;
   let pendingImportPayload = null;
-  let editingRatingMovieId = null;
-  let toastTimer = null;
-  let toastCountdownTimer = null;
-  let spinAfterRatingClose = false;
-  const AUTO_SPIN_DELAY_MS = 4000;
+  let ratingTargetId = null;
 
-  // Estado da roleta visual
-  let isSpinning = false;
-  let isActionTransitioning = false;
-  let filtersDirty = false;
-  let spinRafId = null;
-  let spinFinishCallback = null;
-  let spinTickTimer = null;
-  let actionExitTimer = null;
-  let activeActionStamp = null;
-  let activeReelIndex = 0;
-  let activeReelItems = [];
-  let resizeTimer = null;
-  let singleFilmOnly = false;
-
-  // Toggle "Apenas em algum streaming no Brasil" SEMPRE desligado por padrão!
-  const filters = {
-    onlyStreaming: false,
-    includeRentBuy: false,
-    only1001: false,
-    providers: new Set(),
-    genres: new Set(),
-    countries: new Set(),
-    decades: new Set()
-  };
-
-  const MULTI_FILTER_CONFIG = {
-    provider: {
-      filterProp: 'providers',
-      chipGroup: 'Streaming',
-      emptyLabel: 'Todos',
-      pluralSuffix: 'selecionados',
-      formatLabel: (v) => v,
-      formatTrigger: (v) => v
-    },
-    genre: {
-      filterProp: 'genres',
-      chipGroup: 'Gênero',
-      emptyLabel: 'Todos',
-      pluralSuffix: 'selecionados',
-      formatLabel: (v) => v,
-      formatTrigger: (v) => v
-    },
-    country: {
-      filterProp: 'countries',
-      chipGroup: 'País',
-      emptyLabel: 'Todos',
-      pluralSuffix: 'selecionados',
-      formatLabel: (code) => `${countryCodeToFlag(code)} ${getCountryNamePt(code)}`,
-      formatTrigger: (code) => `${countryCodeToFlag(code)} ${getCountryNamePt(code)}`
-    },
-    decade: {
-      filterProp: 'decades',
-      chipGroup: 'Década',
-      emptyLabel: 'Todas',
-      pluralSuffix: 'selecionadas',
-      formatLabel: formatDecadeLabel,
-      formatTrigger: formatDecadeLabel
+  const regionNamesPt = (() => {
+    try {
+      return new Intl.DisplayNames(['pt-BR'], { type: 'region' });
+    } catch {
+      return null;
     }
-  };
+  })();
 
-  const multiSearchQueries = {
-    provider: '',
-    genre: '',
-    country: '',
-    decade: ''
-  };
+  function defaultState() {
+    return {
+      version: 1,
+      watched: [],
+      ignored: [],
+      filters: {
+        collection: 'all',
+        onlyStreaming: true,
+        includeRentBuy: false,
+        providers: [],
+        genres: [],
+        countries: [],
+        decades: [],
+        oscarCategories: []
+      },
+      ui: {
+        activeTab: 'watched',
+        filtersCollapsed: false,
+        listSort: 'date_desc'
+      }
+    };
+  }
 
-  const latestEntriesByKey = {
-    provider: [],
-    genre: [],
-    country: [],
-    decade: []
-  };
+  let state = loadState();
 
-  // ==================== ELEMENTOS DO DOM ====================
+  /* -------------------- DOM REFS -------------------- */
   const el = {
     pendingSummary: document.getElementById('pendingSummary'),
     navWatchedCount: document.getElementById('navWatchedCount'),
     demoBanner: document.getElementById('demoBanner'),
     demoBannerCount: document.getElementById('demoBannerCount'),
+
+    collectionBar: document.getElementById('collectionBar'),
+    collectionDescription: document.getElementById('collectionDescription'),
+
     poolMatchPill: document.getElementById('poolMatchPill'),
     clearFiltersBtn: document.getElementById('clearFiltersBtn'),
     toggleFiltersBtn: document.getElementById('toggleFiltersBtn'),
     filtersBody: document.getElementById('filtersBody'),
+    filtersGrid: document.getElementById('filtersGrid'),
+    oscarFilterField: document.getElementById('oscarFilterField'),
+
     filterOnlyStreaming: document.getElementById('filterOnlyStreaming'),
     filterIncludeRentBuy: document.getElementById('filterIncludeRentBuy'),
-    filterOnly1001: document.getElementById('filterOnly1001'),
-    filterOnly1001Count: document.getElementById('filterOnly1001Count'),
-    catalog1001Count: document.getElementById('catalog1001Count'),
     activeFilterChips: document.getElementById('activeFilterChips'),
+
     rouletteViewport: document.getElementById('rouletteViewport'),
     rouletteMarker: document.getElementById('rouletteMarker'),
     rouletteTrack: document.getElementById('rouletteTrack'),
@@ -457,7 +545,9 @@
     rouletteHint: document.getElementById('rouletteHint'),
     spinBtn: document.getElementById('spinBtn'),
     spinBtnLabel: document.getElementById('spinBtnLabel'),
+
     movieStage: document.getElementById('movieStage'),
+
     tabWatched: document.getElementById('tabWatched'),
     tabIgnored: document.getElementById('tabIgnored'),
     countWatchedTab: document.getElementById('countWatchedTab'),
@@ -466,12 +556,17 @@
     listSort: document.getElementById('listSort'),
     listSortWrap: document.getElementById('listSortWrap'),
     myListContainer: document.getElementById('myListContainer'),
+
     catalogSource: document.getElementById('catalogSource'),
     catalogUpdated: document.getElementById('catalogUpdated'),
     catalogTotal: document.getElementById('catalogTotal'),
+    catalogTmdbCount: document.getElementById('catalogTmdbCount'),
+    catalog1001Count: document.getElementById('catalog1001Count'),
+    catalogOscarCount: document.getElementById('catalogOscarCount'),
     catalogPending: document.getElementById('catalogPending'),
-    catalogCoverage: document.getElementById('catalogCoverage'),
     catalogFlatrateCount: document.getElementById('catalogFlatrateCount'),
+    catalogCoverage: document.getElementById('catalogCoverage'),
+
     backupWatched: document.getElementById('backupWatched'),
     backupRated: document.getElementById('backupRated'),
     backupIgnored: document.getElementById('backupIgnored'),
@@ -479,11 +574,13 @@
     importBackupInput: document.getElementById('importBackupInput'),
     resetDataBtn: document.getElementById('resetDataBtn'),
     backupFeedback: document.getElementById('backupFeedback'),
+
     shareAppBtn: document.getElementById('shareAppBtn'),
     copyLinkBtn: document.getElementById('copyLinkBtn'),
     installAppBtn: document.getElementById('installAppBtn'),
     iosInstallHint: document.getElementById('iosInstallHint'),
     shareFeedback: document.getElementById('shareFeedback'),
+
     ratingModal: document.getElementById('ratingModal'),
     ratingForm: document.getElementById('ratingForm'),
     ratingMovieLabel: document.getElementById('ratingMovieLabel'),
@@ -492,1723 +589,1543 @@
     ratingQuickGrid: document.getElementById('ratingQuickGrid'),
     closeRatingModal: document.getElementById('closeRatingModal'),
     clearRatingBtn: document.getElementById('clearRatingBtn'),
+
     importModal: document.getElementById('importModal'),
     importSummaryText: document.getElementById('importSummaryText'),
     importMergeBtn: document.getElementById('importMergeBtn'),
     importReplaceBtn: document.getElementById('importReplaceBtn'),
     importCancelBtn: document.getElementById('importCancelBtn'),
     closeImportModal: document.getElementById('closeImportModal'),
+
     toast: document.getElementById('toast'),
     toastMessage: document.getElementById('toastMessage'),
     toastAction: document.getElementById('toastAction')
   };
 
-  function getMsEls(key) {
-    return {
-      root: document.getElementById(`ms-${key}`),
-      trigger: document.getElementById(`msTrigger-${key}`),
-      value: document.getElementById(`msValue-${key}`),
-      panel: document.getElementById(`msPanel-${key}`),
-      count: document.getElementById(`msCount-${key}`),
-      clear: document.getElementById(`msClear-${key}`),
-      search: document.getElementById(`msSearch-${key}`),
-      options: document.getElementById(`msOptions-${key}`),
-      done: document.getElementById(`msDone-${key}`)
-    };
+  /* -------------------- HELPERS -------------------- */
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
-  function closeAllMultiSelects(exceptKey = null) {
-    for (const key of Object.keys(MULTI_FILTER_CONFIG)) {
-      if (key === exceptKey) continue;
-      const ms = getMsEls(key);
-      if (!ms.root) continue;
-      ms.root.classList.remove('is-open');
-      ms.trigger?.setAttribute('aria-expanded', 'false');
-      if (ms.panel) ms.panel.hidden = true;
+  function sanitizeText(value) {
+    return String(value ?? '').trim();
+  }
+
+  function safeUrl(url) {
+    const raw = sanitizeText(url);
+    if (!raw) return '';
+    try {
+      const parsed = new URL(raw, window.location.href);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
+    } catch {
+      return '';
     }
   }
 
-  // ==================== CARREGAMENTO DO CATÁLOGO ====================
-  function applyCatalogData(data, sourceLabel = null) {
-    if (!data || !Array.isArray(data.movies) || data.movies.length === 0) {
-      throw new Error('Formato de catálogo inválido ou vazio.');
-    }
-    catalog = {
-      isDemo: Boolean(data.isDemo),
-      source: sourceLabel || data.source || (data.isDemo ? 'demo_seed' : 'top500.json'),
-      updatedAt: data.updatedAt || null,
-      movies: data.movies.map((m, i) => normalizeMovie(m, i))
-    };
+  function tmdbImg(path, size) {
+    if (!path || typeof path !== 'string') return '';
+    const cleaned = path.startsWith('/') ? path : `/${path}`;
+    return `${TMDB_IMG_BASE}${size}${cleaned}`;
   }
 
-  function normalizeTitleFor1001(str) {
-    return String(str || '')
-      .normalize('NFKD')
+  function normalizeSearch(value) {
+    return String(value ?? '')
+      .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
-      .replace(/&/g, ' and ')
-      .replace(/[^a-z0-9]+/g, ' ')
-      .replace(/\s+/g, ' ')
       .trim();
   }
 
-  function normalizeTitleNoArticle1001(str) {
-    return normalizeTitleFor1001(str)
-      .replace(/^(the|a|an|o|os|as|um|uma|le|la|les|der|die|das|il|lo|el|los|las)\s+/, '')
-      .trim();
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  async function fetchStaticCatalog() {
-    const res = await fetch(`./data/top500.json?v=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  }
-
-  async function fetch1001Lookup() {
-    if (window.location.protocol === 'file:') return null;
+  function vibrate(pattern) {
     try {
-      const res = await fetch(`./data/1001-2026.json?v=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) return null;
-      return await res.json();
-    } catch (_) {
-      return null;
+      if (typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+    } catch {
+      // ignore unsupported
     }
   }
 
-  function apply1001Lookup(raw) {
-    if (!raw) return;
-
-    const tmdbIds = new Set();
-    const imdbIds = new Set();
-    const byExact = new Map();
-    const byNoArt = new Map();
-
-    const addMap = (map, key, entry) => {
-      if (!key) return;
-      if (!map.has(key)) map.set(key, []);
-      map.get(key).push(entry);
-    };
-
-    const items = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : []);
-    if (!Array.isArray(raw)) {
-      if (Array.isArray(raw.tmdb_ids)) raw.tmdb_ids.forEach((id) => tmdbIds.add(String(id)));
-      if (Array.isArray(raw.imdb_ids)) raw.imdb_ids.forEach((id) => imdbIds.add(String(id).toLowerCase()));
-    }
-
-    for (const row of items) {
-      if (!row || typeof row !== 'object') continue;
-      if (row.tmdb_id != null) tmdbIds.add(String(row.tmdb_id));
-      if (row.imdb_id) imdbIds.add(String(row.imdb_id).toLowerCase());
-      const ano = Number(row.ano ?? row.year);
-      const numero = Number(row.numero ?? row.rank);
-      const titulo = row.titulo ?? row.title ?? '';
-      if (!titulo) continue;
-      const entry = {
-        ano: Number.isFinite(ano) ? ano : null,
-        numero: Number.isFinite(numero) && numero > 0 ? Math.round(numero) : null
-      };
-      addMap(byExact, normalizeTitleFor1001(titulo), entry);
-      addMap(byNoArt, normalizeTitleNoArticle1001(titulo), entry);
-    }
-
-    const matchByTitleYear = (movie, map, normFn) => {
-      const yr = Number(movie.year);
-      if (!Number.isFinite(yr)) return null;
-      const cands = [movie.original_title, movie.title];
-      for (const c of cands) {
-        const key = normFn(c);
-        const list = map.get(key);
-        if (!list) continue;
-        const found = list.find((it) => it.ano !== null && Math.abs(it.ano - yr) <= 1);
-        if (found) return found;
-      }
-      return null;
-    };
-
-    for (const m of catalog.movies) {
-      if (m.in_1001_2026) continue;
-      if (tmdbIds.has(String(m.id)) || (m.imdb_id && imdbIds.has(String(m.imdb_id).toLowerCase()))) {
-        m.in_1001_2026 = true;
-        continue;
-      }
-      const hit = matchByTitleYear(m, byExact, normalizeTitleFor1001)
-        || matchByTitleYear(m, byNoArt, normalizeTitleNoArticle1001);
-      if (hit) {
-        m.in_1001_2026 = true;
-        if (!m.book_1001_num && hit.numero) m.book_1001_num = hit.numero;
-      }
-    }
+  function accentForId(id) {
+    const n = Math.abs(Number(id) || 0);
+    return ACCENT_PALETTE[n % ACCENT_PALETTE.length];
   }
 
-  async function initCatalog() {
-    let cached = null;
-    try {
-      const rawCache = localStorage.getItem(CATALOG_CACHE_KEY);
-      if (rawCache) cached = JSON.parse(rawCache);
-    } catch (_) {}
+  function formatRuntime(minutes) {
+    const m = Number(minutes);
+    if (!Number.isFinite(m) || m <= 0) return '';
+    const h = Math.floor(m / 60);
+    const rest = m % 60;
+    if (h === 0) return `${rest}min`;
+    if (rest === 0) return `${h}h`;
+    return `${h}h ${rest}min`;
+  }
 
-    let loaded = false;
-    if (window.location.protocol !== 'file:') {
+  function formatDatePt(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function getCountryNamePt(code) {
+    const raw = sanitizeText(code).toUpperCase();
+    if (!raw) return 'Desconhecido';
+    if (FALLBACK_COUNTRIES_PT[raw]) return FALLBACK_COUNTRIES_PT[raw];
+    if (regionNamesPt && /^[A-Z]{2}$/.test(raw)) {
       try {
-        const remote = await fetchStaticCatalog();
-        applyCatalogData(remote, remote.isDemo ? 'demo_seed' : 'top500.json');
-        loaded = true;
-        if (!remote.isDemo) {
-          try {
-            localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(remote));
-          } catch (_) {}
-        }
-      } catch (_) {
-        // Silenciosamente usa fallback se top500.json ainda não existir
+        const name = regionNamesPt.of(raw);
+        if (name && name !== raw) return name;
+      } catch {
+        // fallback below
       }
     }
-
-    if (!loaded) {
-      if (cached && Array.isArray(cached.movies) && cached.movies.length > 0) {
-        applyCatalogData(cached, 'cache_local');
-      } else {
-        applyCatalogData(DEMO_CATALOG, 'demo_seed');
-      }
-    }
-
-    const lookup1001 = await fetch1001Lookup();
-    if (lookup1001) apply1001Lookup(lookup1001);
+    return raw;
   }
 
-  // ==================== FILTROS E POOL ====================
-  function getPendingPool() {
+  function getInitials(name) {
+    const parts = sanitizeText(name).split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function normalizeSources(rawSources) {
+    if (!Array.isArray(rawSources) || rawSources.length === 0) return ['tmdb'];
+    const allowed = new Set(['tmdb', '1001', 'oscar']);
+    const out = [];
+    for (const s of rawSources) {
+      const k = String(s || '').toLowerCase().trim();
+      if (allowed.has(k) && !out.includes(k)) out.push(k);
+    }
+    return out.length > 0 ? out : ['tmdb'];
+  }
+
+  function cleanProviderList(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const p of list) {
+      if (!p) continue;
+      const name = sanitizeText(p.name || p.provider_name);
+      if (!name) continue;
+      if (/\b(channel|canal|amazon channel|apple tv channel)\b/i.test(name)) continue;
+      const key = normalizeSearch(name);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        id: Number(p.id || p.provider_id) || 0,
+        name,
+        logo_path: p.logo_path || null
+      });
+    }
+    return out;
+  }
+
+  function normalizeAwards(rawAwards) {
+    if (!rawAwards || typeof rawAwards !== 'object') return {};
+    const out = {};
+    for (const key of ['oscar', 'cannes', 'golden_globe']) {
+      const entry = rawAwards[key];
+      if (!entry || typeof entry !== 'object') continue;
+      const wins = Math.max(0, Number(entry.wins) || 0);
+      const noms = Math.max(0, Number(entry.noms) || 0);
+      const details = Array.isArray(entry.details)
+        ? entry.details
+            .filter((d) => d && (d.category || d.c))
+            .map((d) => ({
+              category: sanitizeText(d.category || d.c),
+              year: sanitizeText(d.year || d.y),
+              ceremony: sanitizeText(d.ceremony || ''),
+              winner: Boolean(d.winner ?? d.w),
+              nominee: sanitizeText(d.nominee || d.n || ''),
+              detail: sanitizeText(d.detail || d.d || '')
+            }))
+        : [];
+      if (wins > 0 || noms > 0 || details.length > 0) {
+        out[key] = {
+          wins,
+          noms: Math.max(noms, wins),
+          details
+        };
+      }
+    }
+    return out;
+  }
+
+  function normalizeMovie(movie) {
+    if (!movie || movie.id == null) return null;
+    const sources = normalizeSources(movie.sources);
+    const inTmdb = sources.includes('tmdb');
+    const numericRank = Number(movie.rank);
+    const rank = inTmdb && Number.isFinite(numericRank) && numericRank > 0
+      ? Math.round(numericRank)
+      : null;
+
+    const yearNum = movie.year != null
+      ? Number(movie.year)
+      : (typeof movie.release_date === 'string' && /^\d{4}/.test(movie.release_date)
+        ? Number(movie.release_date.slice(0, 4))
+        : null);
+
+    const watchRaw = movie.watch_br || {};
+    const oscarCategories = Array.isArray(movie.oscar_categories)
+      ? [...new Set(movie.oscar_categories.map(sanitizeText).filter(Boolean))]
+      : [];
+
+    const countries = Array.isArray(movie.origin_countries) && movie.origin_countries.length
+      ? movie.origin_countries
+      : (Array.isArray(movie.production_countries)
+        ? movie.production_countries.map((c) => (typeof c === 'string' ? c : c.iso_3166_1))
+        : []);
+
+    return {
+      id: movie.id,
+      rank,
+      sources,
+      oscar_categories: oscarCategories,
+      imdb_id: sanitizeText(movie.imdb_id) || null,
+      title: sanitizeText(movie.title || movie.original_title) || 'Sem título',
+      original_title: sanitizeText(movie.original_title || movie.title),
+      year: Number.isFinite(yearNum) && yearNum > 1880 ? yearNum : null,
+      release_date: sanitizeText(movie.release_date) || null,
+      vote_average: Number(movie.vote_average) || 0,
+      vote_count: Number(movie.vote_count) || 0,
+      runtime: Number(movie.runtime) || null,
+      genres: Array.isArray(movie.genres)
+        ? [...new Set(movie.genres.map((g) => (typeof g === 'string' ? g : g?.name)).map(sanitizeText).filter(Boolean))]
+        : [],
+      origin_countries: [...new Set(countries.map((c) => sanitizeText(c).toUpperCase()).filter(Boolean))],
+      overview: sanitizeText(movie.overview),
+      poster_path: movie.poster_path || null,
+      backdrop_path: movie.backdrop_path || null,
+      directors: Array.isArray(movie.directors) ? movie.directors.map(sanitizeText).filter(Boolean) : [],
+      cast: Array.isArray(movie.cast)
+        ? movie.cast.slice(0, 4).map((c) => ({
+            name: sanitizeText(c?.name),
+            character: sanitizeText(c?.character),
+            profile_path: c?.profile_path || null
+          })).filter((c) => c.name)
+        : [],
+      watch_br: {
+        link: safeUrl(watchRaw.link) || null,
+        flatrate: cleanProviderList(watchRaw.flatrate),
+        free: cleanProviderList(watchRaw.free),
+        rent: cleanProviderList(watchRaw.rent),
+        buy: cleanProviderList(watchRaw.buy)
+      },
+      awards: normalizeAwards(movie.awards)
+    };
+  }
+
+  function applyCatalog(raw, isDemo = false) {
+    const rawMovies = Array.isArray(raw?.movies) ? raw.movies : [];
+    const seen = new Set();
+    const normalized = [];
+    for (const m of rawMovies) {
+      const item = normalizeMovie(m);
+      if (!item) continue;
+      const key = String(item.id);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      normalized.push(item);
+    }
+    catalog = {
+      generated_at: raw?.generated_at || null,
+      source: raw?.source || (isDemo ? 'Modo demonstração' : 'Catálogo local'),
+      isDemo,
+      movies: normalized
+    };
+    catalogById = new Map(normalized.map((m) => [String(m.id), m]));
+  }
+
+  /* Dynamic Top 500 rank — NEVER uses stale frozen item.rank from localStorage */
+  function getLiveTop500Rank(movieOrId) {
+    const id = typeof movieOrId === 'object' && movieOrId !== null ? movieOrId.id : movieOrId;
+    if (id == null) return null;
+    const match = catalogById.get(String(id));
+    if (!match || !match.sources.includes('tmdb')) return null;
+    return Number.isFinite(match.rank) && match.rank > 0 ? match.rank : null;
+  }
+
+  function getLiveSources(item) {
+    const match = catalogById.get(String(item.id));
+    if (match) return match.sources;
+    if (Array.isArray(item.sources) && item.sources.length) return normalizeSources(item.sources);
+    return [];
+  }
+
+  /* -------------------- PERSISTENCE -------------------- */
+  function loadState() {
+    const base = defaultState();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      const f = parsed.filters || {};
+      const ui = parsed.ui || {};
+      const validCol = Object.prototype.hasOwnProperty.call(COLLECTION_META, f.collection) ? f.collection : 'all';
+      return {
+        version: 1,
+        watched: Array.isArray(parsed.watched) ? parsed.watched : [],
+        ignored: Array.isArray(parsed.ignored) ? parsed.ignored : [],
+        filters: {
+          collection: validCol,
+          onlyStreaming: typeof f.onlyStreaming === 'boolean' ? f.onlyStreaming : true,
+          includeRentBuy: typeof f.includeRentBuy === 'boolean' ? f.includeRentBuy : false,
+          providers: Array.isArray(f.providers) ? f.providers : [],
+          genres: Array.isArray(f.genres) ? f.genres : [],
+          countries: Array.isArray(f.countries) ? f.countries : [],
+          decades: Array.isArray(f.decades) ? f.decades.map(String) : [],
+          oscarCategories: validCol === 'oscar' && Array.isArray(f.oscarCategories) ? f.oscarCategories : []
+        },
+        ui: {
+          activeTab: ui.activeTab === 'ignored' ? 'ignored' : 'watched',
+          filtersCollapsed: Boolean(ui.filtersCollapsed),
+          listSort: ['date_desc', 'score_desc', 'score_asc', 'rank_asc', 'title_asc'].includes(ui.listSort)
+            ? ui.listSort
+            : 'date_desc'
+        }
+      };
+    } catch {
+      return base;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Clear any large catalog cache copy to free space and retry
+      try {
+        localStorage.removeItem(CATALOG_CACHE_KEY);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast('Não foi possível salvar no navegador (espaço insuficiente).');
+      }
+    }
+  }
+
+  function getWatchedIdsSet() {
+    return new Set(state.watched.map((i) => String(i.id)));
+  }
+
+  function getIgnoredIdsSet() {
+    return new Set(state.ignored.map((i) => String(i.id)));
+  }
+
+  function getExcludedIdsSet() {
+    const out = new Set();
+    for (const i of state.watched) out.add(String(i.id));
+    for (const i of state.ignored) out.add(String(i.id));
+    return out;
+  }
+
+  function buildSnapshot(movie, extra = {}) {
+    // Notice: we intentionally do NOT store frozen rank — rank is always resolved live from catalogById!
+    return {
+      id: movie.id,
+      imdb_id: movie.imdb_id || null,
+      title: movie.title,
+      original_title: movie.original_title || movie.title,
+      year: movie.year || null,
+      poster_path: movie.poster_path || null,
+      sources: [...movie.sources],
+      oscar_categories: [...(movie.oscar_categories || [])],
+      date: new Date().toISOString(),
+      ...extra
+    };
+  }
+
+  /* -------------------- PROVIDER & FILTERING -------------------- */
+  function getEligibleProviders(movie, includeRentBuy) {
+    const w = movie.watch_br || {};
+    const list = [...(w.flatrate || []), ...(w.free || [])];
+    if (includeRentBuy) list.push(...(w.rent || []), ...(w.buy || []));
+    const seen = new Set();
+    const out = [];
+    for (const p of list) {
+      if (!p || !p.name) continue;
+      const key = p.name;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(p);
+    }
+    return out;
+  }
+
+  function getPendingMovies(collectionKey = null) {
+    const excluded = getExcludedIdsSet();
     return catalog.movies.filter((m) => {
-      const id = String(m.id);
-      return !state.watched[id] && !state.ignored[id];
+      if (excluded.has(String(m.id))) return false;
+      if (collectionKey && collectionKey !== 'all') {
+        return m.sources.includes(collectionKey);
+      }
+      return true;
     });
   }
 
-  function matchesFilters(movie, activeFilters, skipKey = null) {
-    if (skipKey !== 'onlyStreaming' && activeFilters.onlyStreaming) {
-      const provs = getMovieProviders(movie, activeFilters.includeRentBuy);
-      if (provs.size === 0) return false;
+  function matchesFilters(movie, filters, ignoreDim = null) {
+    if (filters.collection && filters.collection !== 'all') {
+      if (!movie.sources.includes(filters.collection)) return false;
     }
-    if (skipKey !== 'only1001' && activeFilters.only1001) {
-      if (!movie.in_1001_2026) return false;
+
+    const providers = getEligibleProviders(movie, filters.includeRentBuy);
+    const providerNames = providers.map((p) => p.name);
+
+    if (ignoreDim !== 'provider' && filters.onlyStreaming) {
+      if (providerNames.length === 0) return false;
     }
-    if (skipKey !== 'provider' && activeFilters.providers.size > 0) {
-      const provs = getMovieProviders(movie, activeFilters.includeRentBuy);
-      let matched = false;
-      for (const p of activeFilters.providers) {
-        if (provs.has(p)) {
-          matched = true;
-          break;
-        }
-      }
-      if (!matched) return false;
+    if (ignoreDim !== 'provider' && filters.providers.length > 0) {
+      if (!filters.providers.some((sel) => providerNames.includes(sel))) return false;
     }
-    if (skipKey !== 'genre' && activeFilters.genres.size > 0) {
-      if (!movie.genres.some((g) => activeFilters.genres.has(g))) return false;
+    if (ignoreDim !== 'genre' && filters.genres.length > 0) {
+      if (!filters.genres.some((sel) => movie.genres.includes(sel))) return false;
     }
-    if (skipKey !== 'country' && activeFilters.countries.size > 0) {
-      if (!movie.origin_country.some((c) => activeFilters.countries.has(c))) return false;
+    if (ignoreDim !== 'country' && filters.countries.length > 0) {
+      if (!filters.countries.some((sel) => movie.origin_countries.includes(sel))) return false;
     }
-    if (skipKey !== 'decade' && activeFilters.decades.size > 0) {
-      const dec = getMovieDecade(movie);
-      if (!dec || !activeFilters.decades.has(dec)) return false;
+    if (ignoreDim !== 'decade' && filters.decades.length > 0) {
+      if (!movie.year) return false;
+      const dec = String(Math.floor(movie.year / 10) * 10);
+      if (!filters.decades.includes(dec)) return false;
+    }
+    if (ignoreDim !== 'oscar' && filters.collection === 'oscar' && filters.oscarCategories.length > 0) {
+      if (!filters.oscarCategories.some((cat) => movie.oscar_categories.includes(cat))) return false;
     }
     return true;
   }
 
-  function getFilteredPool() {
-    return getPendingPool().filter((m) => matchesFilters(m, filters));
+  function buildPool() {
+    return getPendingMovies().filter((m) => matchesFilters(m, state.filters));
   }
 
-  function hasOtherFilterActive(targetKey) {
-    if (targetKey !== 'onlyStreaming' && filters.onlyStreaming) return true;
-    if (targetKey !== 'only1001' && filters.only1001) return true;
-    if (targetKey !== 'provider' && filters.providers.size > 0) return true;
-    if (targetKey !== 'genre' && filters.genres.size > 0) return true;
-    if (targetKey !== 'country' && filters.countries.size > 0) return true;
-    if (targetKey !== 'decade' && filters.decades.size > 0) return true;
-    return false;
-  }
+  function getFacetOptions(dim) {
+    const basePending = getPendingMovies(state.filters.collection);
+    const matchSubset = getPendingMovies().filter((m) => matchesFilters(m, state.filters, dim));
 
-  function hasAnyFilterActive() {
-    return Boolean(
-      filters.onlyStreaming ||
-      filters.only1001 ||
-      filters.providers.size > 0 ||
-      filters.genres.size > 0 ||
-      filters.countries.size > 0 ||
-      filters.decades.size > 0
-    );
-  }
+    const totalMap = new Map();
+    const matchMap = new Map();
 
-  function renderMultiSelect(key, entries, anyOtherActive) {
-    latestEntriesByKey[key] = entries;
-    const cfg = MULTI_FILTER_CONFIG[key];
-    const selectedSet = filters[cfg.filterProp];
-    const ms = getMsEls(key);
-    if (!ms.root || !ms.options) return;
+    const extractValues = (movie) => {
+      if (dim === 'provider') {
+        return getEligibleProviders(movie, state.filters.includeRentBuy).map((p) => p.name);
+      }
+      if (dim === 'genre') return movie.genres;
+      if (dim === 'country') return movie.origin_countries;
+      if (dim === 'decade') {
+        if (!movie.year) return [];
+        return [String(Math.floor(movie.year / 10) * 10)];
+      }
+      if (dim === 'oscar') return movie.oscar_categories || [];
+      return [];
+    };
 
-    const selectedValues = Array.from(selectedSet);
-    const selCount = selectedValues.length;
-
-    if (selCount === 0) {
-      ms.value.textContent = cfg.emptyLabel;
-    } else if (selCount <= 2) {
-      ms.value.textContent = selectedValues.map(cfg.formatTrigger).join(', ');
-    } else {
-      ms.value.textContent = `${selCount} ${cfg.pluralSuffix}`;
-    }
-    ms.root.classList.toggle('has-selection', selCount > 0);
-    ms.count.textContent = selCount === 1
-      ? (key === 'decade' ? '1 selecionada' : '1 selecionado')
-      : `${selCount} ${cfg.pluralSuffix}`;
-    ms.clear.hidden = selCount === 0;
-
-    const prevScroll = ms.options.scrollTop;
-    const searchTerm = (multiSearchQueries[key] || '').trim().toLowerCase();
-
-    const visibleEntries = searchTerm
-      ? entries.filter((entry) => cfg.formatLabel(entry.value).toLowerCase().includes(searchTerm))
-      : entries;
-
-    if (visibleEntries.length === 0) {
-      ms.options.innerHTML = '<p class="multi-no-results">Nenhuma opção encontrada.</p>';
-      return;
-    }
-
-    ms.options.innerHTML = visibleEntries.map((entry) => {
-      const checked = selectedSet.has(entry.value);
-      const disabled = entry.match === 0 && !checked;
-      const countText = anyOtherActive ? `${entry.match} de ${entry.total}` : `${entry.total}`;
-      const labelText = cfg.formatLabel(entry.value);
-      const classes = ['multi-option'];
-      if (checked) classes.push('is-checked');
-      if (disabled) classes.push('is-disabled');
-
-      return `
-        <label class="${classes.join(' ')}">
-          <input type="checkbox" data-ms-key="${escapeHtml(key)}" value="${escapeHtml(entry.value)}"${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}>
-          <span class="multi-option-label" title="${escapeHtml(labelText)}">${escapeHtml(labelText)}</span>
-          <span class="multi-option-count">${escapeHtml(countText)}</span>
-        </label>
-      `;
-    }).join('');
-
-    ms.options.scrollTop = prevScroll;
-  }
-
-  function renderActiveFilterChips() {
-    const chips = [];
-    for (const [key, cfg] of Object.entries(MULTI_FILTER_CONFIG)) {
-      const selectedSet = filters[cfg.filterProp];
-      for (const value of selectedSet) {
-        chips.push(`
-          <span class="active-chip">
-            <span class="active-chip-group">${escapeHtml(cfg.chipGroup)}:</span>
-            <span>${escapeHtml(cfg.formatTrigger(value))}</span>
-            <button type="button" class="active-chip-remove" data-remove-key="${escapeHtml(key)}" data-remove-value="${escapeHtml(value)}" aria-label="Remover filtro ${escapeHtml(cfg.formatTrigger(value))}">✕</button>
-          </span>
-        `);
+    for (const m of basePending) {
+      for (const v of extractValues(m)) {
+        totalMap.set(v, (totalMap.get(v) || 0) + 1);
       }
     }
-    
-    if (filters.only1001) {
-      chips.push(`
-        <span class="active-chip active-chip-book">
-          <span class="active-chip-group">Lista:</span>
-          <span>1001 Filmes (2026)</span>
-          <button type="button" class="active-chip-remove" data-remove-bool="only1001" aria-label="Remover filtro 1001 Filmes (2026)">✕</button>
-        </span>
-      `);
-    }
-    
-    if (chips.length === 0) {
-      el.activeFilterChips.hidden = true;
-      el.activeFilterChips.innerHTML = '';
-      return;
+    for (const m of matchSubset) {
+      for (const v of extractValues(m)) {
+        matchMap.set(v, (matchMap.get(v) || 0) + 1);
+      }
     }
 
-    el.activeFilterChips.hidden = false;
-    el.activeFilterChips.innerHTML = chips.join('');
-    el.activeFilterChips.querySelectorAll('[data-remove-key]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.removeKey;
-        const value = btn.dataset.removeValue;
-        const cfg = MULTI_FILTER_CONFIG[key];
-        if (!cfg) return;
-        filters[cfg.filterProp].delete(value);
-        handleFilterChange();
-      });
+    const meta = FILTER_META[dim];
+    const selectedSet = new Set(state.filters[meta.key]);
+    const allKeys = new Set([...totalMap.keys(), ...selectedSet]);
+
+    const items = Array.from(allKeys).map((value) => {
+      const label = dim === 'country'
+        ? getCountryNamePt(value)
+        : (dim === 'decade' ? `Anos ${value}` : value);
+      return {
+        value,
+        label,
+        total: totalMap.get(value) || 0,
+        match: matchMap.get(value) || 0,
+        selected: selectedSet.has(value)
+      };
     });
-   
-    el.activeFilterChips.querySelectorAll('[data-remove-bool]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.removeBool === 'only1001') {
-          filters.only1001 = false;
-          if (el.filterOnly1001) el.filterOnly1001.checked = false;
-          handleFilterChange();
-        }
-      });
-    });
-  }
 
-  function syncSpinButtonState(filteredCount) {
-    const busy = isSpinning || isActionTransitioning;
-    el.spinBtn.disabled = filteredCount === 0 || busy;
-    el.spinBtn.classList.toggle('is-spinning', isSpinning);
-    el.spinBtn.classList.toggle('is-ready', !busy && filteredCount > 0 && filtersDirty);
-
-    if (isSpinning) {
-      el.spinBtnLabel.textContent = 'Girando…';
-      el.rouletteHint.hidden = true;
-      return;
-    }
-
-    if (filteredCount === 0) {
-      el.spinBtnLabel.textContent = 'Girar roleta';
-      el.rouletteHint.hidden = true;
-      return;
-    }
-
-    if (filteredCount === 1) {
-      el.spinBtnLabel.textContent = 'Mostrar único filme';
-      if (filtersDirty) {
-        el.rouletteHint.hidden = false;
-        el.rouletteHint.textContent = 'Só sobrou 1 filme nos seus filtros — toque para exibir.';
-      } else {
-        el.rouletteHint.hidden = true;
+    items.sort((a, b) => {
+      if (meta.sortMode === 'alpha') {
+        return a.label.localeCompare(b.label, 'pt-BR');
       }
-      return;
-    }
-
-    if (filtersDirty) {
-      el.spinBtnLabel.textContent = `Girar roleta (${filteredCount})`;
-      el.rouletteHint.hidden = false;
-      el.rouletteHint.textContent = `Filtros atualizados — ${filteredCount} filmes prontos na esteira.`;
-    } else {
-      el.spinBtnLabel.textContent = currentMovie ? 'Girar outra vez' : 'Girar roleta';
-      el.rouletteHint.hidden = true;
-    }
-  }
-
-  function updateFiltersUI() {
-    const pending = getPendingPool();
-    const filtered = pending.filter((m) => matchesFilters(m, filters));
-
-    const providerTotals = new Map();
-    const providerMatches = new Map();
-    const genreTotals = new Map();
-    const genreMatches = new Map();
-    const countryTotals = new Map();
-    const countryMatches = new Map();
-    const decadeTotals = new Map();
-    const decadeMatches = new Map();
-    let book1001Total = 0;
-    let book1001Match = 0;
-
-    for (const m of pending) {
-      const provs = getMovieProviders(m, filters.includeRentBuy);
-      const matchForProv = matchesFilters(m, filters, 'provider');
-        if (m.in_1001_2026) {
-        book1001Total += 1;
-        if (matchesFilters(m, filters, 'only1001')) book1001Match += 1;
+      if (meta.sortMode === 'decade') {
+        return Number(b.value) - Number(a.value);
       }
-      for (const p of provs) {
-        providerTotals.set(p, (providerTotals.get(p) || 0) + 1);
-        if (matchForProv) providerMatches.set(p, (providerMatches.get(p) || 0) + 1);
+      if (meta.sortMode === 'oscar') {
+        const ia = OSCAR_CATEGORY_ORDER.indexOf(a.value);
+        const ib = OSCAR_CATEGORY_ORDER.indexOf(b.value);
+        const oa = ia === -1 ? 999 : ia;
+        const ob = ib === -1 ? 999 : ib;
+        if (oa !== ob) return oa - ob;
+        return a.label.localeCompare(b.label, 'pt-BR');
       }
-
-      const matchForGenre = matchesFilters(m, filters, 'genre');
-      for (const g of m.genres) {
-        genreTotals.set(g, (genreTotals.get(g) || 0) + 1);
-        if (matchForGenre) genreMatches.set(g, (genreMatches.get(g) || 0) + 1);
-      }
-
-      const matchForCountry = matchesFilters(m, filters, 'country');
-      for (const c of m.origin_country) {
-        countryTotals.set(c, (countryTotals.get(c) || 0) + 1);
-        if (matchForCountry) countryMatches.set(c, (countryMatches.get(c) || 0) + 1);
-      }
-
-      const dec = getMovieDecade(m);
-      if (dec) {
-        const matchForDecade = matchesFilters(m, filters, 'decade');
-        decadeTotals.set(dec, (decadeTotals.get(dec) || 0) + 1);
-        if (matchForDecade) decadeMatches.set(dec, (decadeMatches.get(dec) || 0) + 1);
-      }
-    }
-
-    const sortByCountThenName = (a, b, labelFn) => {
+      // default: count desc (match -> total -> alpha)
       if (b.match !== a.match) return b.match - a.match;
       if (b.total !== a.total) return b.total - a.total;
-      return labelFn(a.value).localeCompare(labelFn(b.value), 'pt-BR');
-    };
-
-    const provEntries = Array.from(providerTotals.keys())
-      .map((value) => ({ value, total: providerTotals.get(value), match: providerMatches.get(value) || 0 }))
-      .sort((a, b) => sortByCountThenName(a, b, (v) => v));
-
-    const genreEntries = Array.from(genreTotals.keys())
-      .map((value) => ({ value, total: genreTotals.get(value), match: genreMatches.get(value) || 0 }))
-      .sort((a, b) => sortByCountThenName(a, b, (v) => v));
-
-    const countryEntries = Array.from(countryTotals.keys())
-      .map((value) => ({ value, total: countryTotals.get(value), match: countryMatches.get(value) || 0 }))
-      .sort((a, b) => sortByCountThenName(a, b, getCountryNamePt));
-
-    const decadeEntries = Array.from(decadeTotals.keys())
-      .map((value) => ({ value, total: decadeTotals.get(value), match: decadeMatches.get(value) || 0 }))
-      .sort((a, b) => Number(b.value) - Number(a.value));
-
-    renderMultiSelect('provider', provEntries, hasOtherFilterActive('provider'));
-    renderMultiSelect('genre', genreEntries, hasOtherFilterActive('genre'));
-    renderMultiSelect('country', countryEntries, hasOtherFilterActive('country'));
-    renderMultiSelect('decade', decadeEntries, hasOtherFilterActive('decade'));
-    if (el.filterOnly1001 && el.filterOnly1001Count) {
-      const hasOther = hasOtherFilterActive('only1001');
-      el.filterOnly1001Count.hidden = book1001Total === 0;
-      el.filterOnly1001Count.textContent = hasOther
-        ? `(${book1001Match} de ${book1001Total})`
-        : `(${book1001Total})`;
-      const disable1001 = book1001Total === 0 && !filters.only1001;
-      el.filterOnly1001.disabled = disable1001;
-      el.filterOnly1001.closest('.checkbox-inline')?.classList.toggle('is-disabled', disable1001);
-    }
-    renderActiveFilterChips();
-
-    const matchLabel = hasAnyFilterActive()
-      ? `${filtered.length} de ${pending.length} na roleta`
-      : `${pending.length} ${pending.length === 1 ? 'filme na roleta' : 'filmes na roleta'}`;
-
-    el.poolMatchPill.textContent = matchLabel;
-    el.poolMatchPill.classList.toggle('is-empty', filtered.length === 0);
-    el.clearFiltersBtn.hidden = !hasAnyFilterActive();
-    syncSpinButtonState(filtered.length);
-
-    return { pending, filtered };
-  }
-
-  // ==================== MOTOR DA ESTEIRA HORIZONTAL (ROLETA) ====================
-  function getReelMetrics() {
-    const firstCard = el.rouletteTrack.querySelector('.reel-card');
-    const style = window.getComputedStyle(el.rouletteTrack);
-    const gap = parseFloat(style.columnGap || style.gap) || 12;
-    const cardW = firstCard ? firstCard.offsetWidth : 96;
-    const viewportW = el.rouletteViewport.clientWidth;
-    return {
-      cardW,
-      gap,
-      step: cardW + gap,
-      viewportW
-    };
-  }
-
-  function getTrackOffsetForIndex(indexFloat) {
-    const { cardW, step, viewportW } = getReelMetrics();
-    return (viewportW / 2) - (indexFloat * step + cardW / 2);
-  }
-
-  function applyTrackOffset(tx) {
-    el.rouletteTrack.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
-  }
-
-  function buildReelCardHtml(movie) {
-    const accent = movie.accent || '#163b5c';
-    const media = movie.poster_path
-      ? `<img src="${TMDB_IMG.posterRoulette}${escapeHtml(movie.poster_path)}" alt="${escapeHtml(movie.title)}" class="reel-poster" decoding="async" loading="eager">`
-      : `<div class="reel-fallback" style="--accent:${escapeHtml(accent)}">
-           <span class="reel-fallback-rank">#${escapeHtml(movie.rank)}</span>
-           <strong class="reel-fallback-title">${escapeHtml(movie.title)}</strong>
-           <span class="reel-fallback-year">${movie.year || ''}</span>
-         </div>`;
-    const bookRibbon = movie.in_1001_2026
-      ? `<span class="reel-1001-badge" title="1001 Filmes (2026)" aria-label="1001 Filmes (2026)">1001</span>`
-      : '';
-    return `<div class="reel-card" data-movie-id="${escapeHtml(movie.id)}">${media}${bookRibbon}</div>`;
-  }
-  
-  function bindReelFallbacks() {
-    el.rouletteTrack.querySelectorAll('.reel-poster').forEach((img) => {
-      img.addEventListener('error', () => {
-        const card = img.closest('.reel-card');
-        const id = card?.getAttribute('data-movie-id');
-        const movie = activeReelItems.find((m) => String(m.id) === String(id));
-        const div = document.createElement('div');
-        div.className = 'reel-fallback';
-        div.style.setProperty('--accent', movie?.accent || '#163b5c');
-        div.innerHTML = `
-          <span class="reel-fallback-rank">#${escapeHtml(movie?.rank || '')}</span>
-          <strong class="reel-fallback-title">${escapeHtml(movie?.title || '')}</strong>
-          <span class="reel-fallback-year">${escapeHtml(movie?.year || '')}</span>
-        `;
-        img.replaceWith(div);
-      }, { once: true });
+      return a.label.localeCompare(b.label, 'pt-BR');
     });
-  }
-
-  function pickRandomMovie(pool, excludeId = null) {
-    if (pool.length === 0) return null;
-    if (pool.length === 1) return pool[0];
-    const filtered = excludeId !== null
-      ? pool.filter((m) => String(m.id) !== String(excludeId))
-      : pool;
-    const source = filtered.length > 0 ? filtered : pool;
-    return source[Math.floor(Math.random() * source.length)];
-  }
-
-  // Monta sequência da esteira sem espaços vazios (mesmo com 2–5 filmes) e sem repetir vizinhos seguidos
-  function buildReelSequence(pool, totalSlots, fixedPositions = {}) {
-    const items = new Array(totalSlots);
-    for (const [idxStr, movie] of Object.entries(fixedPositions)) {
-      const idx = Number(idxStr);
-      if (idx >= 0 && idx < totalSlots && movie) items[idx] = movie;
-    }
-
-    let deck = [];
-    const refillDeck = () => {
-      deck = pool.slice();
-      for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-      }
-    };
-
-    for (let i = 0; i < totalSlots; i++) {
-      if (items[i]) continue;
-      const prev = i > 0 ? items[i - 1] : null;
-      const next = i + 1 < totalSlots ? items[i + 1] : null;
-
-      if (deck.length === 0) refillDeck();
-
-      let pickIdx = deck.findIndex((m) =>
-        (!prev || String(m.id) !== String(prev.id)) &&
-        (!next || String(m.id) !== String(next.id))
-      );
-      if (pickIdx === -1) {
-        pickIdx = deck.findIndex((m) => !prev || String(m.id) !== String(prev.id));
-      }
-      if (pickIdx === -1) pickIdx = 0;
-
-      const [picked] = deck.splice(pickIdx, 1);
-      items[i] = picked || pool[i % pool.length];
-    }
 
     return items;
   }
 
-  function renderIdleReel(pool, centerMovie = null, highlightWinner = true) {
-    if (!pool || pool.length === 0) {
-      activeReelItems = [];
-      activeReelIndex = 0;
-      el.rouletteTrack.innerHTML = '';
-      el.rouletteEmpty.hidden = false;
+  /* -------------------- COLLECTION & FILTER UI -------------------- */
+  function renderCollectionBar() {
+    const active = state.filters.collection || 'all';
+    const meta = COLLECTION_META[active] || COLLECTION_META.all;
+
+    for (const key of Object.keys(COLLECTION_META)) {
+      const countEl = document.getElementById(`colCount-${key}`);
+      if (countEl) countEl.textContent = String(getPendingMovies(key).length);
+    }
+
+    el.collectionBar.querySelectorAll('.collection-btn').forEach((btn) => {
+      const isAct = btn.dataset.collection === active;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    el.collectionDescription.textContent = meta.stamp;
+    el.collectionDescription.className = `collection-stamp is-${active}`;
+
+    const showOscar = active === 'oscar';
+    el.oscarFilterField.hidden = !showOscar;
+    el.filtersGrid.classList.toggle('has-oscar', showOscar);
+  }
+
+  function hasActiveNonCollectionFilters() {
+    const f = state.filters;
+    return (
+      !f.onlyStreaming ||
+      f.includeRentBuy ||
+      f.providers.length > 0 ||
+      f.genres.length > 0 ||
+      f.countries.length > 0 ||
+      f.decades.length > 0 ||
+      (f.collection === 'oscar' && f.oscarCategories.length > 0)
+    );
+  }
+
+  function rebuildMultiSelect(dim) {
+    const meta = FILTER_META[dim];
+    const root = document.getElementById(`ms-${dim}`);
+    const valEl = document.getElementById(`msValue-${dim}`);
+    const countEl = document.getElementById(`msCount-${dim}`);
+    const optionsEl = document.getElementById(`msOptions-${dim}`);
+    const searchEl = document.getElementById(`msSearch-${dim}`);
+    if (!root || !valEl || !countEl || !optionsEl) return;
+
+    const selected = state.filters[meta.key];
+    const items = getFacetOptions(dim);
+
+    root.classList.toggle('has-selection', selected.length > 0);
+    if (selected.length === 0) {
+      valEl.textContent = meta.allText;
+    } else if (selected.length === 1) {
+      const single = items.find((i) => i.value === selected[0]);
+      valEl.textContent = single ? single.label : selected[0];
+    } else {
+      valEl.textContent = meta.plural(selected.length);
+    }
+    countEl.textContent = meta.selectedText(selected.length);
+
+    const query = searchEl ? normalizeSearch(searchEl.value) : '';
+    const visible = query ? items.filter((i) => normalizeSearch(i.label).includes(query)) : items;
+
+    if (visible.length === 0) {
+      optionsEl.innerHTML = '<p class="multi-no-results">Nenhuma opção encontrada.</p>';
+      return;
+    }
+
+    const showFullRatio = items.some((i) => i.match !== i.total);
+    optionsEl.innerHTML = visible.map((item) => {
+      const disabled = !item.selected && item.match === 0;
+      const countText = showFullRatio ? `${item.match}/${item.total}` : String(item.total);
+      return `
+        <label class="multi-option ${item.selected ? 'is-checked' : ''} ${disabled ? 'is-disabled' : ''}">
+          <input type="checkbox" value="${escapeHtml(item.value)}" data-dim="${dim}" ${item.selected ? 'checked' : ''} ${disabled ? 'disabled' : ''}>
+          <span class="multi-option-label">${escapeHtml(item.label)}</span>
+          <span class="multi-option-count">${escapeHtml(countText)}</span>
+        </label>`;
+    }).join('');
+  }
+
+  function renderActiveFilterChips() {
+    const chips = [];
+    for (const dim of ['provider', 'genre', 'country', 'decade', 'oscar']) {
+      if (dim === 'oscar' && state.filters.collection !== 'oscar') continue;
+      const meta = FILTER_META[dim];
+      for (const val of state.filters[meta.key]) {
+        const label = dim === 'country'
+          ? getCountryNamePt(val)
+          : (dim === 'decade' ? `Anos ${val}` : val);
+        chips.push(`
+          <span class="active-chip ${dim === 'oscar' ? 'is-oscar' : ''}">
+            <span class="active-chip-group">${escapeHtml(meta.chipLabel)}:</span>
+            <span>${escapeHtml(label)}</span>
+            <button type="button" class="active-chip-remove" data-dim="${dim}" data-value="${escapeHtml(val)}" aria-label="Remover ${escapeHtml(label)}">✕</button>
+          </span>`);
+      }
+    }
+    if (chips.length === 0) {
+      el.activeFilterChips.hidden = true;
+      el.activeFilterChips.innerHTML = '';
+    } else {
+      el.activeFilterChips.hidden = false;
+      el.activeFilterChips.innerHTML = chips.join('');
+    }
+  }
+
+  function refreshFilterUI({ markDirty = false } = {}) {
+    el.filterOnlyStreaming.checked = state.filters.onlyStreaming;
+    el.filterIncludeRentBuy.checked = state.filters.includeRentBuy;
+    el.filtersBody.classList.toggle('is-collapsed', state.ui.filtersCollapsed);
+    el.toggleFiltersBtn.setAttribute('aria-expanded', String(!state.ui.filtersCollapsed));
+    el.toggleFiltersBtn.textContent = state.ui.filtersCollapsed ? 'Expandir' : 'Recolher';
+
+    renderCollectionBar();
+    for (const dim of ['provider', 'genre', 'country', 'decade', 'oscar']) {
+      rebuildMultiSelect(dim);
+    }
+    renderActiveFilterChips();
+
+    const pool = buildPool();
+    const totalCol = getPendingMovies(state.filters.collection).length;
+    el.poolMatchPill.classList.toggle('is-empty', pool.length === 0);
+    el.poolMatchPill.textContent = pool.length === 1
+      ? '1 filme na roleta'
+      : `${pool.length} de ${totalCol} na roleta`;
+
+    if (markDirty) {
+      filtersDirty = true;
+      const newKey = pool.map((m) => m.id).sort((a, b) => a - b).join(',');
+      if (newKey !== lastPoolIdsKey && !isSpinning) {
+        lastPoolIdsKey = newKey;
+        buildReelPreview(pool, currentMovie);
+      }
+    }
+
+    updateSpinButtonState(pool);
+    renderStaleBanner(pool);
+  }
+
+  function updateSpinButtonState(pool = buildPool()) {
+    if (isSpinning) {
+      el.spinBtn.disabled = true;
+      el.spinBtn.classList.add('is-spinning');
+      el.spinBtn.classList.remove('is-ready');
+      el.spinBtnLabel.textContent = 'Sorteando…';
+      return;
+    }
+
+    el.spinBtn.classList.remove('is-spinning');
+    if (pool.length === 0) {
+      el.spinBtn.disabled = true;
+      el.spinBtn.classList.remove('is-ready');
+      el.spinBtnLabel.textContent = 'Nenhum filme disponível';
+      el.rouletteHint.hidden = true;
+      return;
+    }
+
+    el.spinBtn.disabled = false;
+    el.spinBtn.classList.toggle('is-ready', filtersDirty);
+    if (filtersDirty) {
+      el.spinBtnLabel.textContent = pool.length === 1 ? 'Mostrar único filme' : `Girar roleta (${pool.length})`;
+      el.rouletteHint.textContent = 'Filtros atualizados — toque para sortear nesta seleção.';
+      el.rouletteHint.hidden = false;
+    } else {
+      el.spinBtnLabel.textContent = pool.length === 1 ? 'Ver único filme' : (currentMovie ? 'Girar novamente' : 'Girar roleta');
+      el.rouletteHint.hidden = true;
+    }
+  }
+
+  function renderStaleBanner(pool = buildPool()) {
+    const hero = el.movieStage.querySelector('.movie-hero');
+    if (!hero || !currentMovie) return;
+    const stillMatches = pool.some((m) => String(m.id) === String(currentMovie.id));
+    hero.classList.toggle('is-waiting', !stillMatches && filtersDirty);
+    let pill = hero.querySelector('.stale-filter-pill');
+    if (!stillMatches && !isSpinning) {
+      if (!pill) {
+        pill = document.createElement('div');
+        pill.className = 'stale-filter-pill';
+        pill.textContent = 'Fora dos filtros atuais — gire para sortear outro';
+        hero.querySelector('.hero-details')?.prepend(pill);
+      }
+    } else if (pill) {
+      pill.remove();
+    }
+  }
+
+  function closeAllMultiSelects(exceptDim = null) {
+    document.querySelectorAll('.multi-select').forEach((ms) => {
+      const dim = ms.dataset.filter;
+      if (dim === exceptDim) return;
+      ms.classList.remove('is-open');
+      const trig = document.getElementById(`msTrigger-${dim}`);
+      const panel = document.getElementById(`msPanel-${dim}`);
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+      if (panel) panel.hidden = true;
+    });
+  }
+
+  function toggleMultiSelect(dim) {
+    const ms = document.getElementById(`ms-${dim}`);
+    const trig = document.getElementById(`msTrigger-${dim}`);
+    const panel = document.getElementById(`msPanel-${dim}`);
+    if (!ms || !trig || !panel) return;
+    const opening = panel.hidden;
+    closeAllMultiSelects(opening ? dim : null);
+    panel.hidden = !opening;
+    ms.classList.toggle('is-open', opening);
+    trig.setAttribute('aria-expanded', String(opening));
+    if (opening) {
+      const search = document.getElementById(`msSearch-${dim}`);
+      if (search) setTimeout(() => search.focus(), 30);
+    }
+  }
+
+  /* -------------------- ROULETTE REEL -------------------- */
+  function reelStepPx() {
+    const sample = el.rouletteTrack.querySelector('.reel-card');
+    const style = getComputedStyle(el.rouletteTrack);
+    const gap = parseFloat(style.columnGap || style.gap) || 10;
+    const w = sample ? sample.getBoundingClientRect().width : 84;
+    return w + gap;
+  }
+
+  function reelOffsetForIndex(idx) {
+    const vpW = el.rouletteViewport.getBoundingClientRect().width;
+    const step = reelStepPx();
+    const cardW = step - (parseFloat(getComputedStyle(el.rouletteTrack).columnGap || getComputedStyle(el.rouletteTrack).gap) || 10);
+    return vpW / 2 - (idx * step + cardW / 2);
+  }
+
+  function renderReelCardHtml(movie, isWinner = false) {
+    const poster = tmdbImg(movie.poster_path, 'w185');
+    const liveRank = getLiveTop500Rank(movie);
+    if (poster) {
+      return `
+        <div class="reel-card ${isWinner ? 'is-winner' : ''}" data-id="${escapeHtml(movie.id)}">
+          <img class="reel-poster" src="${escapeHtml(poster)}" alt="" loading="lazy" decoding="async">
+        </div>`;
+    }
+    return `
+      <div class="reel-card ${isWinner ? 'is-winner' : ''}" data-id="${escapeHtml(movie.id)}">
+        <div class="reel-fallback" style="--accent:${accentForId(movie.id)}">
+          <span class="reel-fallback-rank">${liveRank ? `#${liveRank}` : (movie.sources.includes('oscar') ? 'Oscar' : '1001')}</span>
+          <span class="reel-fallback-title">${escapeHtml(movie.title)}</span>
+          <span class="reel-fallback-year">${movie.year || ''}</span>
+        </div>
+      </div>`;
+  }
+
+  function pickShuffledSample(pool, count) {
+    const out = [];
+    if (pool.length === 0) return out;
+    let bag = [];
+    while (out.length < count) {
+      if (bag.length === 0) {
+        bag = [...pool];
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [bag[i], bag[j]] = [bag[j], bag[i]];
+        }
+      }
+      out.push(bag.pop());
+    }
+    return out;
+  }
+
+  function buildReelPreview(pool, highlightMovie = null) {
+    if (pool.length === 0) {
       el.rouletteViewport.classList.add('is-empty');
-      el.rouletteViewport.classList.remove('is-spinning', 'is-winner');
+      el.rouletteViewport.classList.remove('is-winner', 'is-spinning');
+      el.rouletteEmpty.hidden = false;
+      el.rouletteTrack.innerHTML = '';
+      el.rouletteTrack.style.transform = 'translate3d(0,0,0)';
       return;
     }
 
-    el.rouletteEmpty.hidden = true;
     el.rouletteViewport.classList.remove('is-empty', 'is-spinning');
-
-    const totalSlots = pool.length === 1 ? 7 : 15;
-    const centerIdx = Math.floor(totalSlots / 2);
-
-    if (pool.length === 1) {
-      // Exibe apenas o pôster único centralizado (ou repetido discretamente? Melhor único centralizado bem nítido!)
-      activeReelItems = [pool[0]];
-      activeReelIndex = 0;
-      el.rouletteTrack.innerHTML = buildReelCardHtml(pool[0]);
-    } else {
-      const fixed = {};
-      if (centerMovie) fixed[centerIdx] = centerMovie;
-      activeReelItems = buildReelSequence(pool, totalSlots, fixed);
-      activeReelIndex = centerIdx;
-      el.rouletteTrack.innerHTML = activeReelItems.map(buildReelCardHtml).join('');
-    }
-
-    bindReelFallbacks();
-    applyTrackOffset(getTrackOffsetForIndex(activeReelIndex));
-
-    const cards = el.rouletteTrack.querySelectorAll('.reel-card');
-    if (highlightWinner && cards[activeReelIndex]) {
-      cards[activeReelIndex].classList.add('is-winner');
-      el.rouletteViewport.classList.add('is-winner');
-    } else {
-      el.rouletteViewport.classList.remove('is-winner');
-    }
-  }
-
-  function flashCenterTick() {
-    el.rouletteMarker.classList.add('is-tick');
-    if (spinTickTimer) clearTimeout(spinTickTimer);
-    spinTickTimer = setTimeout(() => {
-      el.rouletteMarker.classList.remove('is-tick');
-    }, 65);
-  }
-
-function cancelPendingSpin() {
-    if (spinRafId !== null) {
-      cancelAnimationFrame(spinRafId);
-      spinRafId = null;
-    }
-    if (actionExitTimer !== null) {
-      clearTimeout(actionExitTimer);
-      actionExitTimer = null;
-    }
-    if (spinTickTimer !== null) {
-      clearTimeout(spinTickTimer);
-      spinTickTimer = null;
-    }
-    clearActionStamp();
-    clearToastCountdown();
-    isSpinning = false;
-    isActionTransitioning = false;
-    spinFinishCallback = null;
-    el.rouletteViewport.classList.remove('is-spinning');
-    el.rouletteMarker.classList.remove('is-tick');
-    el.rouletteSkipHint.hidden = true;
-  }
-
-  function scrollToRouletteAndSpin() {
-    el.rouletteViewport.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'center'
-    });
-    startRouletteSpin('express');
-  }
-
-  function finishSpinImmediately() {
-    if (typeof spinFinishCallback === 'function') {
-      const fn = spinFinishCallback;
-      spinFinishCallback = null;
-      fn();
-    }
-  }
-
-  function startRouletteSpin(mode = 'full') {
-    if (isSpinning) return;
-    const { filtered } = updateFiltersUI();
-
-    if (filtered.length === 0) {
-      currentMovie = null;
-      singleFilmOnly = false;
-      filtersDirty = false;
-      renderIdleReel([]);
-      renderMovieCard(null);
-      updateFiltersUI();
-      return;
-    }
-
-    // Caso extremo: apenas 1 filme sobrando nos filtros — exibe direto sem girar à toa
-    if (filtered.length === 1) {
-      const onlyMovie = filtered[0];
-      currentMovie = onlyMovie;
-      singleFilmOnly = true;
-      filtersDirty = false;
-      state.lastMovieId = onlyMovie.id;
-      saveState();
-      renderIdleReel(filtered, onlyMovie, true);
-      renderMovieCard(onlyMovie, { reveal: true, singleBanner: true });
-      triggerHaptic([18, 40, 24]);
-      updateFiltersUI();
-      return;
-    }
-
-    singleFilmOnly = false;
-    filtersDirty = false;
-
-    const winner = pickRandomMovie(filtered, currentMovie?.id ?? null);
-    const prevMovie = currentMovie && filtered.some((m) => String(m.id) === String(currentMovie.id))
-      ? currentMovie
-      : pickRandomMovie(filtered, winner.id);
-
-    // Respeita prefers-reduced-motion trocando giro por transição suave de opacidade
-    if (prefersReducedMotion()) {
-      currentMovie = winner;
-      state.lastMovieId = winner.id;
-      saveState();
-      renderIdleReel(filtered, winner, true);
-      renderMovieCard(winner, { reveal: true });
-      updateFiltersUI();
-      return;
-    }
-
-    const isExpress = mode === 'express';
-    const startIndex = 4;
-    const steps = isExpress ? 13 : 24;
-    const winnerIndex = startIndex + steps;
-    const trailingSlots = 6;
-    const totalSlots = winnerIndex + trailingSlots + 1;
-    const duration = isExpress ? 1200 : 2700;
-    const overshootSteps = isExpress ? 0 : 0.22;
-
-    activeReelItems = buildReelSequence(filtered, totalSlots, {
-      [startIndex]: prevMovie,
-      [winnerIndex]: winner
-    });
-    activeReelIndex = winnerIndex;
-
     el.rouletteEmpty.hidden = true;
-    el.rouletteViewport.classList.remove('is-empty', 'is-winner', 'is-preview-refresh');
-    el.rouletteViewport.classList.add('is-spinning');
-    el.rouletteTrack.innerHTML = activeReelItems.map(buildReelCardHtml).join('');
-    bindReelFallbacks();
 
-    // Atenua card atual enquanto a esteira gira (revelação em camadas!)
-    const existingHero = el.movieStage.querySelector('.movie-hero');
-    if (existingHero && !existingHero.classList.contains('is-exiting')) {
-      existingHero.classList.remove('is-revealing');
-      existingHero.classList.add('is-waiting');
+    const previewCount = 19;
+    const centerIdx = Math.floor(previewCount / 2);
+    const items = pickShuffledSample(pool, previewCount);
+    const winnerInPool = highlightMovie && pool.some((m) => String(m.id) === String(highlightMovie.id));
+    if (winnerInPool) items[centerIdx] = highlightMovie;
+
+    el.rouletteTrack.innerHTML = items.map((m, idx) => renderReelCardHtml(m, winnerInPool && idx === centerIdx)).join('');
+    el.rouletteViewport.classList.toggle('is-winner', Boolean(winnerInPool));
+
+    requestAnimationFrame(() => {
+      const x = reelOffsetForIndex(centerIdx);
+      el.rouletteTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+    });
+  }
+
+  function spinRoulette({ instant = false } = {}) {
+    if (isSpinning) return;
+    const pool = buildPool();
+    if (pool.length === 0) {
+      updateSpinButtonState(pool);
+      return;
     }
 
-    const startOffset = getTrackOffsetForIndex(startIndex);
-    applyTrackOffset(startOffset);
+    filtersDirty = false;
+    openAwardKey = null;
+    lastPoolIdsKey = pool.map((m) => m.id).sort((a, b) => a - b).join(',');
+
+    // Pick winner avoiding repeating currentMovie when pool > 1
+    let candidates = pool;
+    if (currentMovie && pool.length > 1) {
+      candidates = pool.filter((m) => String(m.id) !== String(currentMovie.id));
+    }
+    const winner = candidates[Math.floor(Math.random() * candidates.length)];
+
+    if (pool.length === 1 || instant || prefersReducedMotion()) {
+      currentMovie = winner;
+      buildReelPreview(pool, winner);
+      renderMovieCard(winner, { reveal: true, singleBanner: pool.length === 1 });
+      updateSpinButtonState(pool);
+      vibrate(25);
+      return;
+    }
 
     isSpinning = true;
+    updateSpinButtonState(pool);
+    el.rouletteViewport.classList.remove('is-empty', 'is-winner');
+    el.rouletteViewport.classList.add('is-spinning');
+    el.rouletteEmpty.hidden = true;
     el.rouletteSkipHint.hidden = false;
-    syncSpinButtonState(filtered.length);
 
+    const strip = pickShuffledSample(pool, REEL_TOTAL_CARDS);
+    strip[REEL_WINNER_INDEX] = winner;
+    el.rouletteTrack.innerHTML = strip.map((m) => renderReelCardHtml(m, false)).join('');
+
+    const startIdx = 2;
+    const startX = reelOffsetForIndex(startIdx);
+    const jitter = (Math.random() - 0.5) * 14;
+    const endX = reelOffsetForIndex(REEL_WINNER_INDEX) + jitter;
+    const exactEndX = reelOffsetForIndex(REEL_WINNER_INDEX);
+    const totalDist = endX - startX;
     const startTime = performance.now();
-    let lastTickIndex = startIndex;
-    let lastVibeMs = 0;
+    let lastPassedIdx = startIdx;
+    let rafId = null;
 
-    const completeSpin = () => {
-      if (spinRafId !== null) {
-        cancelAnimationFrame(spinRafId);
-        spinRafId = null;
-      }
+    const finish = () => {
+      if (rafId) cancelAnimationFrame(rafId);
       isSpinning = false;
-      spinFinishCallback = null;
-
-      const finalOffset = getTrackOffsetForIndex(winnerIndex);
-      applyTrackOffset(finalOffset);
-
+      spinCancelFn = null;
+      el.rouletteTrack.style.transform = `translate3d(${exactEndX}px, 0, 0)`;
       el.rouletteViewport.classList.remove('is-spinning');
       el.rouletteViewport.classList.add('is-winner');
-      el.rouletteMarker.classList.remove('is-tick');
       el.rouletteSkipHint.hidden = true;
-
+      el.rouletteMarker.classList.remove('is-tick');
       const cards = el.rouletteTrack.querySelectorAll('.reel-card');
-      cards.forEach((c) => c.classList.remove('is-winner'));
-      if (cards[winnerIndex]) cards[winnerIndex].classList.add('is-winner');
-
-      triggerHaptic([20, 45, 30]);
-
+      cards[REEL_WINNER_INDEX]?.classList.add('is-winner');
       currentMovie = winner;
-      state.lastMovieId = winner.id;
-      saveState();
-
       renderMovieCard(winner, { reveal: true });
-      updateFiltersUI();
+      updateSpinButtonState(buildPool());
+      vibrate([18, 28, 35]);
     };
 
-    spinFinishCallback = completeSpin;
+    spinCancelFn = finish;
 
-    const tick = (now) => {
-      const elapsed = now - startTime;
-      const t = Math.min(1, Math.max(0, elapsed / duration));
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / SPIN_DURATION_MS);
+      const ease = 1 - Math.pow(1 - t, 3.3);
+      const x = startX + totalDist * ease;
+      el.rouletteTrack.style.transform = `translate3d(${x}px, 0, 0)`;
 
-      // Curva de atrito realista com freada dramática e micro-passagem no vizinho (full)
-      const exponent = isExpress ? 3.2 : 3.4;
-      let progress = 1 - Math.pow(1 - t, exponent);
-      if (overshootSteps > 0 && t > 0.74) {
-        const u = (t - 0.74) / 0.26;
-        progress += Math.pow(Math.sin(Math.PI * u), 2) * (overshootSteps / steps);
-      }
-
-      const indexPos = startIndex + progress * steps;
-      applyTrackOffset(getTrackOffsetForIndex(indexPos));
-
-      const crossedIndex = Math.round(indexPos);
-      if (crossedIndex !== lastTickIndex) {
-        lastTickIndex = crossedIndex;
-        flashCenterTick();
-        if (now - lastVibeMs >= 42) {
-          lastVibeMs = now;
-          triggerHaptic(10);
-        }
+      const approxIdx = Math.round(startIdx + (REEL_WINNER_INDEX - startIdx) * ease);
+      if (approxIdx !== lastPassedIdx) {
+        lastPassedIdx = approxIdx;
+        el.rouletteMarker.classList.add('is-tick');
+        setTimeout(() => el.rouletteMarker.classList.remove('is-tick'), 65);
+        vibrate(t > 0.72 ? 12 : 7);
       }
 
       if (t < 1) {
-        spinRafId = requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(step);
       } else {
-        completeSpin();
+        finish();
       }
     };
 
-    spinRafId = requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(step);
   }
 
-  // Mudança de filtro: NÃO sorteia automaticamente; atualiza contador vivo, prévia e faz botão pulsar
-  function handleFilterChange() {
-    if (isSpinning) finishSpinImmediately();
+  /* -------------------- MOVIE CARD RENDERING -------------------- */
+  function renderSourceChipsHtml(sources, rankNum, { includeOscarIcon = true } = {}) {
+    const chips = [];
+    if (sources.includes('tmdb')) {
+      const label = rankNum ? `Top 500 · #${rankNum}` : 'Top 500';
+      chips.push(`<span class="source-chip is-tmdb">${escapeHtml(label)}</span>`);
+    }
+    if (sources.includes('1001')) {
+      chips.push('<span class="source-chip is-1001">1001 Filmes</span>');
+    }
+    if (sources.includes('oscar')) {
+      const icon = includeOscarIcon
+        ? '<img src="./icons/trophy-oscar.svg" alt="" width="10" height="13">'
+        : '';
+      chips.push(`<span class="source-chip is-oscar">${icon}Oscar</span>`);
+    }
+    return chips.join('');
+  }
 
-    const { filtered } = updateFiltersUI();
-    singleFilmOnly = false;
+  function renderScoreRing(voteAvg) {
+    const score = Math.max(0, Math.min(10, Number(voteAvg) || 0));
+    const pct = Math.round(score * 10);
+    const radius = 26;
+    const circ = 2 * Math.PI * radius;
+    const offset = circ * (1 - pct / 100);
+    const color = pct >= 70 ? '#21d07a' : (pct >= 45 ? '#d2d531' : '#db2360');
+    const track = pct >= 70 ? '#204529' : (pct >= 45 ? '#423d0f' : '#571435');
+    return `
+      <div class="score-ring" aria-label="Nota TMDB ${pct}%">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="${radius}" fill="none" stroke="${track}" stroke-width="4.5"></circle>
+          <circle cx="30" cy="30" r="${radius}" fill="none" stroke="${color}" stroke-width="4.5"
+            stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+        </svg>
+        <span class="score-ring-text">${pct}<sup>%</sup></span>
+      </div>`;
+  }
 
-    if (filtered.length === 0) {
-      filtersDirty = false;
-      currentMovie = null;
-      renderIdleReel([]);
-      renderMovieCard(null);
-      syncSpinButtonState(0);
-      return;
+  function awardSummaryText(key, entry) {
+    const meta = AWARD_META[key];
+    const parts = [];
+    if (entry.wins > 0) parts.push(entry.wins === 1 ? '1 prêmio' : `${entry.wins} prêmios`);
+    if (entry.noms > 0 && entry.noms > entry.wins) {
+      parts.push(entry.noms === 1 ? '1 indicação' : `${entry.noms} indicações`);
+    } else if (entry.wins === 0 && entry.noms > 0) {
+      parts.push(entry.noms === 1 ? '1 indicação' : `${entry.noms} indicações`);
+    }
+    if (parts.length === 0 && entry.details?.length) {
+      parts.push(`${entry.details.length} ${entry.details.length === 1 ? 'registro' : 'registros'}`);
+    }
+    return `${meta.label}: ${parts.join(' · ')}`;
+  }
+
+  function renderAwardDetailsHtml(key, entry) {
+    const meta = AWARD_META[key];
+    const details = entry.details || [];
+    if (details.length === 0) {
+      return `
+        <div class="award-details-panel ${meta.cls}" id="awardDetailsPanel" role="region" aria-label="Detalhes de ${escapeHtml(meta.label)}">
+          <div class="award-details-head">
+            <span class="award-details-title">
+              <img class="award-trophy-img ${key === 'cannes' ? 'is-cannes' : ''}" src="${meta.icon}" alt="${escapeHtml(meta.alt)}" width="18" height="22">
+              ${escapeHtml(meta.label)}
+            </span>
+          </div>
+          <p class="award-empty-note">As categorias detalhadas serão carregadas na próxima atualização do catálogo pelo GitHub Actions.</p>
+        </div>`;
     }
 
-    filtersDirty = true;
+    const wins = details.filter((d) => d.winner);
+    const noms = details.filter((d) => !d.winner);
 
-    // Atualiza discretamente as capas da faixa em preparação
-    el.rouletteViewport.classList.add('is-preview-refresh');
-    setTimeout(() => {
-      renderIdleReel(filtered, null, false);
-      el.rouletteViewport.classList.remove('is-preview-refresh');
-    }, 100);
+    const renderList = (arr, isWin) => arr.map((d) => {
+      const metaBits = [d.year, d.nominee].filter(Boolean).join(' · ');
+      return `
+        <li class="award-detail-item ${isWin ? 'is-win' : ''}">
+          <span class="award-detail-dot" aria-hidden="true"></span>
+          <span class="award-detail-cat">${escapeHtml(d.category)}</span>
+          ${metaBits ? `<span class="award-detail-meta">(${escapeHtml(metaBits)})</span>` : ''}
+        </li>`;
+    }).join('');
 
-    // Se havia um estado vazio na tela, mostra novamente o filme atual ou avisa que basta girar
-    if (!currentMovie) {
-      const preview = filtered[0];
+    return `
+      <div class="award-details-panel ${meta.cls}" id="awardDetailsPanel" role="region" aria-label="Detalhes de ${escapeHtml(meta.label)}">
+        <div class="award-details-head">
+          <span class="award-details-title">
+            <img class="award-trophy-img ${key === 'cannes' ? 'is-cannes' : ''}" src="${meta.icon}" alt="${escapeHtml(meta.alt)}" width="18" height="22">
+            ${escapeHtml(awardSummaryText(key, entry))}
+          </span>
+        </div>
+        ${wins.length ? `
+          <div class="award-detail-group">
+            <span class="award-detail-group-title is-win">Vencidas (${wins.length})</span>
+            <ul class="award-detail-list">${renderList(wins, true)}</ul>
+          </div>` : ''}
+        ${noms.length ? `
+          <div class="award-detail-group">
+            <span class="award-detail-group-title">${key === 'cannes' ? 'Seleção / Outras indicações' : 'Indicações'} (${noms.length})</span>
+            <ul class="award-detail-list">${renderList(noms, false)}</ul>
+          </div>` : ''}
+      </div>`;
+  }
+
+  function renderAwardsSection(movie) {
+    const awards = movie.awards || {};
+    const keys = ['oscar', 'cannes', 'golden_globe'].filter((k) => awards[k]);
+    if (keys.length === 0) return '';
+
+    const badges = keys.map((key) => {
+      const entry = awards[key];
+      const meta = AWARD_META[key];
+      const isOpen = openAwardKey === key;
+      return `
+        <button type="button" class="award-badge is-toggle ${meta.cls} ${isOpen ? 'is-open' : ''}"
+          data-award-toggle="${key}" aria-expanded="${String(isOpen)}" aria-controls="awardDetailsPanel">
+          <img class="award-trophy-img ${key === 'cannes' ? 'is-cannes' : ''}" src="${meta.icon}" alt="${escapeHtml(meta.alt)}" width="18" height="22">
+          <span>${escapeHtml(awardSummaryText(key, entry))}</span>
+          <span class="award-chevron" aria-hidden="true">▾</span>
+        </button>`;
+    }).join('');
+
+    const panel = openAwardKey && awards[openAwardKey]
+      ? renderAwardDetailsHtml(openAwardKey, awards[openAwardKey])
+      : '';
+
+    return `
+      <div class="awards-block" id="awardsBlock">
+        <div class="awards-row">${badges}</div>
+        ${panel}
+      </div>`;
+  }
+
+  function renderWatchPanel(movie) {
+    const w = movie.watch_br || {};
+    const stream = [...(w.flatrate || []), ...(w.free || [])].filter(
+      (p, idx, arr) => arr.findIndex((x) => x.name === p.name) === idx
+    );
+    const rentBuy = [...(w.rent || []), ...(w.buy || [])].filter(
+      (p, idx, arr) => arr.findIndex((x) => x.name === p.name) === idx
+    );
+
+    const pills = (list) => list.map((p) => {
+      const logo = tmdbImg(p.logo_path, 'w92');
+      return `
+        <span class="provider-pill ${logo ? '' : 'no-logo'}">
+          ${logo ? `<img class="provider-logo" src="${escapeHtml(logo)}" alt="" loading="lazy">` : ''}
+          <span>${escapeHtml(p.name)}</span>
+        </span>`;
+    }).join('');
+
+    const hasAny = stream.length > 0 || rentBuy.length > 0;
+    const link = safeUrl(w.link);
+
+    return `
+      <div class="watch-panel">
+        <div class="watch-header">
+          <span class="block-label" style="margin:0;">Onde assistir no Brasil</span>
+          ${link ? `<a class="watch-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Ver no TMDB / JustWatch ↗</a>` : ''}
+        </div>
+        ${hasAny ? `
+          <div class="watch-groups">
+            ${stream.length ? `<div class="watch-group"><span class="watch-group-label">Assinatura</span><div class="watch-group-pills">${pills(stream)}</div></div>` : ''}
+            ${rentBuy.length ? `<div class="watch-group"><span class="watch-group-label">Aluguel/Compra</span><div class="watch-group-pills">${pills(rentBuy)}</div></div>` : ''}
+          </div>
+        ` : `<p class="watch-empty">Sem disponibilidade listada no streaming brasileiro no momento.</p>`}
+      </div>`;
+  }
+
+  function renderEmptyStage() {
+    const poolTotal = getPendingMovies(state.filters.collection).length;
+    if (poolTotal === 0) {
+      const colLabel = COLLECTION_META[state.filters.collection]?.label || 'catálogo';
       el.movieStage.innerHTML = `
         <div class="empty-state">
-          <h2>${filtered.length === 1 ? 'Só sobrou 1 filme nos seus filtros!' : `${filtered.length} filmes prontos na roleta`}</h2>
-          <p>${filtered.length === 1 ? 'Toque em <strong>Mostrar único filme</strong> para abrir direto.' : 'Combine os filtros à vontade e toque em <strong>Girar roleta</strong> quando quiser sortear.'}</p>
-          <button type="button" class="btn-primary" id="emptyReadySpinBtn">${filtered.length === 1 ? 'Mostrar único filme' : 'Girar roleta'}</button>
-        </div>
-      `;
-      document.getElementById('emptyReadySpinBtn')?.addEventListener('click', () => startRouletteSpin('full'));
-      syncSpinButtonState(filtered.length);
+          <h2>Coleção "${escapeHtml(colLabel)}" zerada!</h2>
+          <p>Todos os filmes dessa seleção já foram marcados como assistidos ou ignorados. Troque de coleção ou revise sua lista para trazer algum título de volta.</p>
+          <button type="button" class="btn-primary" id="emptySwitchAllBtn">Ver todas as coleções</button>
+        </div>`;
+      el.movieStage.querySelector('#emptySwitchAllBtn')?.addEventListener('click', () => setCollection('all'));
       return;
     }
 
-    // Atualiza apenas o selo de aviso no card se o filme exibido saiu do filtro atual
-    const stillMatches = filtered.some((m) => String(m.id) === String(currentMovie.id));
-    renderMovieCard(currentMovie, { reveal: false, staleFilter: !stillMatches });
-    syncSpinButtonState(filtered.length);
-  }
-
-  // ==================== HEADER E RENDERIZAÇÃO DO FILME ====================
-  function updateHeaderCounters() {
-    const pending = getPendingPool();
-    const watchedCount = Object.keys(state.watched).length;
-    const ignoredCount = Object.keys(state.ignored).length;
-
-    el.pendingSummary.textContent = `${pending.length} na roleta`;
-    el.navWatchedCount.textContent = String(watchedCount);
-    el.countWatchedTab.textContent = String(watchedCount);
-    el.countIgnoredTab.textContent = String(ignoredCount);
-
-    el.demoBanner.hidden = !catalog.isDemo;
-    el.demoBannerCount.textContent = String(catalog.movies.length);
-  }
-
-  function scoreColor(percent) {
-    if (percent >= 70) return '#21d07a';
-    if (percent >= 40) return '#d2d531';
-    return '#db2360';
-  }
-
-  function scoreTrackColor(percent) {
-    if (percent >= 70) return '#204529';
-    if (percent >= 40) return '#423d0f';
-    return '#571435';
-  }
-
-  function renderUserScoreSvg(voteAverage) {
-    const score = Number(voteAverage) || 0;
-    const pct = Math.max(0, Math.min(100, Math.round(score * 10)));
-    const r = 24;
-    const c = 2 * Math.PI * r;
-    const offset = c * (1 - pct / 100);
-    const stroke = scoreColor(pct);
-    const track = scoreTrackColor(pct);
-
-    return `
-      <div class="user-score" title="Nota TMDB: ${score.toFixed(1)} / 10">
-        <div class="score-ring" aria-label="User Score ${pct} por cento">
-          <svg viewBox="0 0 60 60" aria-hidden="true">
-            <circle cx="30" cy="30" r="${r}" fill="none" stroke="${track}" stroke-width="5"/>
-            <circle cx="30" cy="30" r="${r}" fill="none" stroke="${stroke}" stroke-width="5"
-              stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
-          </svg>
-          <span class="score-ring-text">${pct}<sup>%</sup></span>
-        </div>
-        <div class="score-label">
-          User Score
-          <span class="score-sub">TMDB ${score.toFixed(1)}/10</span>
-        </div>
-      </div>
-    `;
-  }
-
-  function isSafeHttpUrl(url) {
-    try {
-      const parsed = new URL(String(url));
-      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function getProviderLink(provider, movie) {
-    // 1. Se o JSON já trouxer deep link direto (ex.: API externa futura), usa ele
-    const direct = provider?.url || provider?.deep_link;
-    if (direct && isSafeHttpUrl(direct)) {
-      return { url: direct, kind: 'direct' };
-    }
-
-    // 2. Caso contrário, busca direta pelo título no site/app oficial da plataforma (BR)
-    const ptTitle = String(movie?.title || movie?.original_title || '').trim();
-    const origTitle = String(movie?.original_title || movie?.title || '').trim();
-    const qPt = encodeURIComponent(ptTitle);
-    const qOrig = encodeURIComponent(origTitle);
-    const pid = Number(provider?.provider_id);
-    const name = String(provider?.provider_name || '').toLowerCase();
-
-    if (ptTitle) {
-      if (pid === 8 || name.includes('netflix')) {
-        return { url: `https://www.netflix.com/search?q=${qPt}`, kind: 'search' };
-      }
-      if (pid === 119 || pid === 10 || name.includes('prime video') || name.includes('amazon video')) {
-        return { url: `https://www.primevideo.com/search/?phrase=${qPt}`, kind: 'search' };
-      }
-      if (pid === 350 || pid === 2 || name.includes('apple tv')) {
-        return { url: `https://tv.apple.com/br/search?term=${qPt}`, kind: 'search' };
-      }
-      if (pid === 307 || name.includes('globoplay')) {
-        return { url: `https://globoplay.globo.com/busca/?q=${qPt}`, kind: 'search' };
-      }
-      if (pid === 11 || name.includes('mubi')) {
-        return { url: `https://mubi.com/pt/search/films?query=${qOrig}`, kind: 'search' };
-      }
-      if (pid === 531 || name.includes('paramount')) {
-        return { url: `https://www.paramountplus.com/br/search/?q=${qPt}`, kind: 'search' };
-      }
-      if (pid === 283 || name.includes('crunchyroll')) {
-        return { url: `https://www.crunchyroll.com/search?q=${qPt}`, kind: 'search' };
-      }
-      if (pid === 1899 || name.includes('hbo max') || name === 'max') {
-        return { url: `https://play.max.com/search?q=${qPt}`, kind: 'search' };
-      }
-      if (pid === 337 || name.includes('disney')) {
-        return { url: `https://www.disneyplus.com/pt-br/search?q=${qPt}`, kind: 'search' };
-      }
-      if (pid === 538 || name === 'plex') {
-        return { url: `https://watch.plex.tv/search?query=${qOrig}`, kind: 'search' };
-      }
-      if (pid === 47 || name.includes('looke')) {
-        return { url: `https://www.looke.com.br/search/${qPt}`, kind: 'search' };
-      }
-      if (pid === 2302 || name.includes('mercado play')) {
-        return { url: `https://play.mercadolivre.com.br/busca/${qPt}`, kind: 'search' };
-      }
-      if (pid === 484 || pid === 167 || name.includes('claro')) {
-        return { url: `https://www.clarotvmais.com.br/busca?q=${qPt}`, kind: 'search' };
-      }
-    }
-
-    // 3. Fallback: página do filme no TMDB/JustWatch com todos os botões de redirecionamento
-    const fallback = movie?.watch_br?.link;
-    if (fallback && isSafeHttpUrl(fallback)) {
-      return { url: fallback, kind: 'justwatch' };
-    }
-    return { url: 'https://www.justwatch.com/br', kind: 'justwatch' };
-  }
-
-  function renderProviderGroup(label, providers, movie) {
-    if (!providers || providers.length === 0) return '';
-    const pills = providers.map((p) => {
-      const logoHtml = p.logo_path
-        ? `<img src="${TMDB_IMG.logo}${escapeHtml(p.logo_path)}" alt="" class="provider-logo" loading="lazy">`
-        : '';
-      const linkInfo = getProviderLink(p, movie);
-      const titleAttr = linkInfo.kind === 'direct'
-        ? `Abrir "${movie?.title || 'filme'}" em ${p.provider_name}`
-        : linkInfo.kind === 'search'
-          ? `Buscar "${movie?.title || 'filme'}" em ${p.provider_name}`
-          : `Ver opções de ${p.provider_name} no JustWatch`;
-      return `<a href="${escapeHtml(linkInfo.url)}" target="_blank" rel="noopener noreferrer" class="provider-pill is-link${p.logo_path ? '' : ' no-logo'}" title="${escapeHtml(titleAttr)}">${logoHtml}<span>${escapeHtml(p.provider_name)}</span><span class="provider-ext-arrow" aria-hidden="true">↗</span></a>`;
-    }).join('');
-    return `
-      <div class="watch-group">
-        <span class="watch-group-label">${label}</span>
-        <div class="watch-group-pills">${pills}</div>
-      </div>
-    `;
-  }
-
-  function renderCastSection(cast) {
-    if (!cast || cast.length === 0) return '';
-    const items = cast.slice(0, 4).map((person) => {
-      const avatar = person.profile_path
-        ? `<img src="${TMDB_IMG.profile}${escapeHtml(person.profile_path)}" alt="${escapeHtml(person.name)}" class="cast-avatar" loading="lazy" data-fallback-initials="${escapeHtml(getInitials(person.name))}">`
-        : `<div class="cast-initials" aria-hidden="true">${escapeHtml(getInitials(person.name))}</div>`;
-      return `
-        <div class="cast-item">
-          ${avatar}
-          <div class="cast-text">
-            <span class="cast-name" title="${escapeHtml(person.name)}">${escapeHtml(person.name)}</span>
-            ${person.character ? `<span class="cast-char" title="${escapeHtml(person.character)}">${escapeHtml(person.character)}</span>` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-    return `
-      <div>
-        <h3 class="block-label">Elenco principal</h3>
-        <div class="cast-row">${items}</div>
-      </div>
-    `;
-  }
-
-  function renderAwardsSection(awards) {
-    const a = normalizeAwards(awards);
-    if (!a) return '';
-
-    const badges = [];
-
-    if (a.oscar) {
-      const { wins, noms } = a.oscar;
-      let text = '';
-      if (wins > 0 && noms > 0) {
-        text = `Oscar: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} · ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
-      } else if (wins > 0) {
-        text = `Oscar: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'}`;
-      } else {
-        text = `Oscar: ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
-      }
-      const title = `Oscar (categorias principais, incl. Melhor Elenco) — ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} e ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
-      badges.push(`
-        <span class="award-badge is-oscar" title="${escapeHtml(title)}">
-          <img src="./icons/awards/oscar.svg" alt="" class="award-icon" width="18" height="18" loading="lazy">
-          <span>${escapeHtml(text)}</span>
-        </span>
-      `);
-    }
-
-    if (a.cannes) {
-      const { wins, noms } = a.cannes;
-      const text = wins > 0
-        ? `Cannes: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'}`
-        : `Cannes: ${noms} ${noms === 1 ? 'seleção' : 'seleções'}`;
-      const title = `Festival de Cannes — ${wins} ${wins === 1 ? 'prêmio oficial' : 'prêmios oficiais'}, ${noms} ${noms === 1 ? 'participação' : 'participações'}`;
-      badges.push(`
-        <span class="award-badge is-cannes" title="${escapeHtml(title)}">
-          <img src="./icons/awards/cannes.svg" alt="" class="award-icon" width="18" height="18" loading="lazy">
-          <span>${escapeHtml(text)}</span>
-        </span>
-      `);
-    }
-
-    if (a.golden_globe) {
-      const { wins, noms } = a.golden_globe;
-      let text = '';
-      if (wins > 0 && noms > 0) {
-        text = `Golden Globe: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} · ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
-      } else if (wins > 0) {
-        text = `Golden Globe: ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'}`;
-      } else {
-        text = `Golden Globe: ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
-      }
-      const title = `Golden Globe (cinema) — ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} e ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
-      badges.push(`
-        <span class="award-badge is-globe" title="${escapeHtml(title)}">
-          <img src="./icons/awards/golden-globe.svg" alt="" class="award-icon" width="18" height="18" loading="lazy">
-          <span>${escapeHtml(text)}</span>
-        </span>
-      `);
-    }
-
-    return `<div class="awards-row" aria-label="Premiações">${badges.join('')}</div>`;
-  }
-  
-  function renderMovieCard(movie, options = {}) {
-    const { reveal = false, singleBanner = false, staleFilter = false } = options;
-
-    if (!movie) {
-      const pendingCount = getPendingPool().length;
-      if (pendingCount === 0) {
-        el.movieStage.innerHTML = `
-          <div class="empty-state">
-            <h2>Todos os filmes já foram avaliados!</h2>
-            <p>Você marcou todos os filmes do catálogo atual como assistidos ou ignorados. Acesse <strong>Minha Lista</strong> para revisar ou restaurar algum título.</p>
-            <button type="button" class="btn-primary" id="emptyGoListBtn">Ir para Minha Lista</button>
-          </div>
-        `;
-        document.getElementById('emptyGoListBtn')?.addEventListener('click', () => navigateTo('lista'));
-      } else {
-        el.movieStage.innerHTML = `
-          <div class="empty-state">
-            <h2>Nenhum filme na roleta combina com esses filtros</h2>
-            <p>Tente remover um dos filtros ativos ou incluir aluguel e compra para ampliar a roleta.</p>
-            <button type="button" class="btn-primary" id="emptyClearFiltersBtn">Limpar filtros</button>
-          </div>
-        `;
-        document.getElementById('emptyClearFiltersBtn')?.addEventListener('click', resetFilters);
-      }
-      return;
-    }
-
-    const accent = movie.accent || '#163b5c';
-    const backdropStyle = movie.backdrop_path
-      ? `background-image: url('${TMDB_IMG.backdrop}${escapeHtml(movie.backdrop_path)}');`
-      : `background: radial-gradient(circle at 75% 25%, ${accent}, #091d31 68%);`;
-
-    const posterHtml = movie.poster_path
-      ? `<img src="${TMDB_IMG.poster}${escapeHtml(movie.poster_path)}" alt="Pôster de ${escapeHtml(movie.title)}" class="hero-poster" loading="eager">`
-      : `<div class="poster-fallback" style="--accent:${escapeHtml(accent)}">
-           <span class="poster-fallback-mark">CineRoleta 500</span>
-           <strong class="poster-fallback-title">${escapeHtml(movie.title)}</strong>
-           <span class="poster-fallback-year">${movie.year || ''}</span>
-         </div>`;
-
-    const countriesHtml = (movie.origin_country || []).map((code) => `
-      <span class="country-chip">${countryCodeToFlag(code)} ${escapeHtml(getCountryNamePt(code))}</span>
-    `).join('');
-
-    const genresHtml = (movie.genres || []).map((g) => `<span class="meta-pill">${escapeHtml(g)}</span>`).join('');
-    const runtimeStr = formatRuntime(movie.runtime);
-    const showOriginal = movie.original_title && movie.original_title.toLowerCase() !== movie.title.toLowerCase();
-
-    const directorList = Array.isArray(movie.directors) ? movie.directors : [];
-    const directorHtml = directorList.length > 0
-      ? `<div class="director-line">
-           <span class="director-label">Direção</span>
-           <span class="director-name">${escapeHtml(directorList.join(', '))}</span>
-         </div>`
-      : '';
-
-    const w = movie.watch_br || {};
-    const watchContent = [
-      renderProviderGroup('Assinatura', w.flatrate, movie),
-      renderProviderGroup('Grátis', w.free, movie),
-      renderProviderGroup('Aluguel', w.rent, movie),
-      renderProviderGroup('Compra', w.buy, movie)
-    ].filter(Boolean).join('');
-
-    const watchLink = w.link || 'https://www.justwatch.com/br';
-    const watchDemoNote = catalog.isDemo ? ' (exemplo)' : '';
-    const imdbUrl = getImdbUrl(movie);
-
-    const singleBannerHtml = singleBanner
-      ? `<div class="single-movie-banner" role="status">🎯 Só sobrou esse nos seus filtros!</div>`
-      : '';
-
-    const stalePillHtml = staleFilter
-      ? `<span class="stale-filter-pill">Fora dos novos filtros — gire a roleta para atualizar</span>`
-      : '';
-
-    const rankBadgeHtml = movie.rank
-      ? `<span class="rank-badge" title="Posição atual no ranking Top 500 da TMDB">#${escapeHtml(movie.rank)} no ranking TMDB</span>`
-      : '';
-
-    const book1001BadgeHtml = movie.in_1001_2026
-      ? `<span class="book-1001-badge" title="Presente em 1001 Filmes para Ver Antes de Morrer (edição 2026)${movie.book_1001_num ? ` — nº ${escapeHtml(movie.book_1001_num)}` : ''}">
-           <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-             <path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a1 1 0 1 0 0-2H6a1 1 0 0 1 0-2h13a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H6Zm1 3h10v10H7V5Z"/>
-           </svg>
-           <span>1001 Filmes (2026)</span>
-         </span>`
-      : '';
-    
     el.movieStage.innerHTML = `
-      ${singleBannerHtml}
-      <article class="movie-hero${reveal ? ' is-revealing' : ''}" data-movie-id="${escapeHtml(movie.id)}">
-        <div class="hero-backdrop" style="${backdropStyle}" aria-hidden="true"></div>
+      <div class="empty-state">
+        <h2>Nenhum filme combina com esses filtros</h2>
+        <p>Tente remover algum streaming, gênero, país, década ou categoria do Oscar para ampliar a roleta.</p>
+        <button type="button" class="btn-primary" id="emptyClearFiltersBtn">Limpar filtros</button>
+      </div>`;
+    el.movieStage.querySelector('#emptyClearFiltersBtn')?.addEventListener('click', clearNonCollectionFilters);
+  }
+
+  function renderMovieCard(movie, { reveal = false, singleBanner = false } = {}) {
+    if (!movie) {
+      renderEmptyStage();
+      return;
+    }
+
+    const poster = tmdbImg(movie.poster_path, 'w500');
+    const backdrop = tmdbImg(movie.backdrop_path, 'w1280');
+    const liveRank = getLiveTop500Rank(movie);
+    const runtime = formatRuntime(movie.runtime);
+    const imdbUrl = movie.imdb_id ? `https://www.imdb.com/title/${encodeURIComponent(movie.imdb_id)}/` : '';
+    const originalDiff = movie.original_title && normalizeSearch(movie.original_title) !== normalizeSearch(movie.title);
+
+    const countryChips = movie.origin_countries.map(
+      (c) => `<span class="country-chip">${escapeHtml(getCountryNamePt(c))}</span>`
+    ).join('');
+
+    const genres = movie.genres.map((g) => `<span class="meta-pill">${escapeHtml(g)}</span>`).join('');
+
+    const castHtml = movie.cast.length ? `
+      <div>
+        <div class="block-label">Elenco principal</div>
+        <div class="cast-row">
+          ${movie.cast.map((c) => {
+            const avatar = tmdbImg(c.profile_path, 'w185');
+            return `
+              <div class="cast-item">
+                ${avatar
+                  ? `<img class="cast-avatar" src="${escapeHtml(avatar)}" alt="${escapeHtml(c.name)}" loading="lazy">`
+                  : `<span class="cast-initials" aria-hidden="true">${escapeHtml(getInitials(c.name))}</span>`}
+                <div class="cast-text">
+                  <div class="cast-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</div>
+                  ${c.character ? `<div class="cast-char" title="${escapeHtml(c.character)}">${escapeHtml(c.character)}</div>` : ''}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>` : '';
+
+    const bannerHtml = singleBanner
+      ? '<div class="single-movie-banner">Único filme pendente nesta combinação de filtros</div>'
+      : '';
+
+    el.movieStage.innerHTML = `
+      ${bannerHtml}
+      <article class="movie-hero ${reveal ? 'is-revealing' : ''}" data-movie-id="${escapeHtml(movie.id)}">
+        ${backdrop ? `<div class="hero-backdrop" style="background-image:url('${escapeHtml(backdrop)}')"></div>` : ''}
         <div class="hero-inner">
           <div class="hero-poster-wrap">
-            ${posterHtml}
+            ${poster
+              ? `<img class="hero-poster" src="${escapeHtml(poster)}" alt="Pôster de ${escapeHtml(movie.title)}" loading="eager">`
+              : `<div class="poster-fallback" style="--accent:${accentForId(movie.id)}">
+                  <span class="poster-fallback-mark">${liveRank ? `Top 500 · #${liveRank}` : (movie.sources.includes('oscar') ? 'Oscar' : '1001 Filmes')}</span>
+                  <span class="poster-fallback-title">${escapeHtml(movie.title)}</span>
+                  <span class="poster-fallback-year">${movie.year || ''}</span>
+                </div>`}
           </div>
 
           <div class="hero-details">
-            ${(rankBadgeHtml || book1001BadgeHtml || stalePillHtml) ? `<div class="hero-eyebrow">${rankBadgeHtml}${book1001BadgeHtml}${stalePillHtml}</div>` : ''}
-            
-            <h2 class="movie-title">
+            <div class="hero-eyebrow">
+              <div class="source-chips">
+                ${renderSourceChipsHtml(movie.sources, liveRank)}
+              </div>
+            </div>
+
+            <h1 class="movie-title">
               ${escapeHtml(movie.title)}
               ${movie.year ? `<span class="movie-year">(${movie.year})</span>` : ''}
-            </h2>
+            </h1>
 
-            <div class="movie-original-line">
-              ${showOriginal ? `<span class="movie-original">Título original: <strong>${escapeHtml(movie.original_title)}</strong></span>` : ''}
-              ${countriesHtml ? `<div class="country-chips">${countriesHtml}</div>` : ''}
-            </div>
+            ${(originalDiff || countryChips) ? `
+              <div class="movie-original-line">
+                ${originalDiff ? `<span class="movie-original">${escapeHtml(movie.original_title)}</span>` : ''}
+                ${countryChips ? `<span class="country-chips">${countryChips}</span>` : ''}
+              </div>` : ''}
 
             <div class="score-meta-row">
-              ${renderUserScoreSvg(movie.vote_average)}
+              <div class="user-score">
+                ${renderScoreRing(movie.vote_average)}
+                <div>
+                  <span class="score-label">Avaliação TMDB</span>
+                  <span class="score-sub">${movie.vote_count ? `${movie.vote_count.toLocaleString('pt-BR')} votos` : 'Média pública'}</span>
+                </div>
+              </div>
               <div class="meta-facts">
-                ${runtimeStr ? `<span class="meta-runtime">⏱ ${escapeHtml(runtimeStr)}</span>` : ''}
-                ${genresHtml}
+                ${genres}
+                ${runtime ? `<span class="meta-runtime">· ${escapeHtml(runtime)}</span>` : ''}
               </div>
             </div>
-              ${renderAwardsSection(movie.awards)}
-           
-            <p class="synopsis">${escapeHtml(movie.overview || 'Sinopse ainda não disponível em português.')}</p>
 
-            ${directorHtml}
+            ${renderAwardsSection(movie)}
 
-            ${renderCastSection(movie.cast)}
+            <p class="synopsis">${escapeHtml(movie.overview || 'Sinopse em português ainda não disponível na TMDB.')}</p>
 
-            <div class="watch-panel">
-              <div class="watch-header">
-                <h3 class="block-label">Onde assistir no Brasil${watchDemoNote}</h3>
-                <a href="${escapeHtml(watchLink)}" target="_blank" rel="noopener noreferrer" class="watch-link">
-                  Ver no JustWatch ↗
-                </a>
-              </div>
-              <div class="watch-groups">
-                ${watchContent || '<p class="watch-empty">Sem disponibilidade confirmada nos streamings do Brasil.</p>'}
-              </div>
-            </div>
+            ${movie.directors.length ? `
+              <div class="director-line">
+                <span class="director-label">Direção:</span>
+                <span class="director-name">${escapeHtml(movie.directors.join(', '))}</span>
+              </div>` : ''}
+
+            ${castHtml}
+            ${renderWatchPanel(movie)}
 
             <div class="movie-actions">
               <button type="button" class="btn-watched" id="markWatchedBtn">✓ Já assisti</button>
               <button type="button" class="btn-ignore" id="markIgnoredBtn">Ignorar</button>
-              <a href="${escapeHtml(imdbUrl)}" target="_blank" rel="noopener noreferrer" class="btn-imdb">IMDb ↗</a>
+              ${imdbUrl ? `<a class="btn-imdb" href="${escapeHtml(imdbUrl)}" target="_blank" rel="noopener noreferrer">IMDb ↗</a>` : ''}
             </div>
           </div>
         </div>
-      </article>
-    `;
+      </article>`;
 
-    el.movieStage.querySelectorAll('img[data-fallback-initials]').forEach((img) => {
-      img.addEventListener('error', () => {
-        const div = document.createElement('div');
-        div.className = 'cast-initials';
-        div.setAttribute('aria-hidden', 'true');
-        div.textContent = img.getAttribute('data-fallback-initials') || '?';
-        img.replaceWith(div);
-      }, { once: true });
-    });
-
-    document.getElementById('markWatchedBtn')?.addEventListener('click', () => handleActionWithStamp(movie, 'watched'));
-    document.getElementById('markIgnoredBtn')?.addEventListener('click', () => handleActionWithStamp(movie, 'ignored'));
+    bindMovieCardActions(movie);
   }
 
-// ==================== AÇÕES: ASSISTIDO / IGNORADO (ESPERA COM AVISO + GIRO EXPRESSO) ====================
-  function handleActionWithStamp(movie, actionType) {
-    if (isSpinning || isActionTransitioning) return;
+  function bindMovieCardActions(movie) {
+    el.movieStage.querySelector('#markWatchedBtn')?.addEventListener('click', () => stampAndAdvance(movie, 'watched'));
+    el.movieStage.querySelector('#markIgnoredBtn')?.addEventListener('click', () => stampAndAdvance(movie, 'ignored'));
 
-    const id = String(movie.id);
-    if (actionType === 'watched') {
-      delete state.ignored[id];
-      state.watched[id] = buildSnapshot(movie, { userRating: null });
+    el.movieStage.querySelectorAll('[data-award-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.awardToggle;
+        openAwardKey = openAwardKey === key ? null : key;
+        const container = el.movieStage.querySelector('#awardsBlock');
+        if (container) {
+          container.outerHTML = renderAwardsSection(movie);
+          bindMovieCardAwardToggles(movie);
+        }
+      });
+    });
+  }
+
+  function bindMovieCardAwardToggles(movie) {
+    el.movieStage.querySelectorAll('[data-award-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.awardToggle;
+        openAwardKey = openAwardKey === key ? null : key;
+        const container = el.movieStage.querySelector('#awardsBlock');
+        if (container) {
+          container.outerHTML = renderAwardsSection(movie);
+          bindMovieCardAwardToggles(movie);
+        }
+      });
+    });
+  }
+
+  /* -------------------- ACTIONS: WATCHED / IGNORED -------------------- */
+  function showStampOverlay(type) {
+    document.querySelectorAll('.action-stamp-overlay').forEach((n) => n.remove());
+    const overlay = document.createElement('div');
+    overlay.className = 'action-stamp-overlay';
+    overlay.innerHTML = `<div class="action-stamp ${type === 'watched' ? 'is-watched' : 'is-ignored'}">${type === 'watched' ? '✓ Assistido' : 'Ignorado'}</div>`;
+    document.body.appendChild(overlay);
+    setTimeout(() => overlay.remove(), STAMP_HOLD_MS + EXIT_DURATION_MS + 60);
+  }
+
+  function stampAndAdvance(movie, type) {
+    if (!movie || isSpinning) return;
+    const hero = el.movieStage.querySelector('.movie-hero');
+    vibrate(type === 'watched' ? [20, 30, 20] : 22);
+
+    if (type === 'watched') {
+      markWatched(movie);
     } else {
-      delete state.watched[id];
-      state.ignored[id] = buildSnapshot(movie);
+      markIgnored(movie);
     }
 
-    saveState();
-    updateHeaderCounters();
-    renderMyList();
-    renderDataScreen();
-
-    const remaining = getFilteredPool().length;
-    const baseMsg = actionType === 'watched'
-      ? `"${movie.title}" salvo em Já assisti.`
-      : `"${movie.title}" foi ignorado.`;
-
-    const formatToastMsg = (secs) => {
-      if (remaining === 0) return `${baseMsg}\nEra o último filme desse filtro.`;
-      if (remaining === 1) return `${baseMsg}\nMostrando o último filme em ${secs}s…`;
-      return `${baseMsg}\nSorteando outro automaticamente em ${secs}s…`;
+    const doAdvance = () => {
+      renderAll();
+      const nextPool = buildPool();
+      if (nextPool.length > 0) {
+        spinRoulette({ instant: nextPool.length === 1 });
+      } else {
+        currentMovie = null;
+        buildReelPreview([]);
+        renderEmptyStage();
+      }
     };
 
-    const actionLabel = actionType === 'watched' ? 'Dar nota' : 'Desfazer';
-    const actionFn = actionType === 'watched'
-      ? () => {
-          cancelPendingSpin();
-          spinAfterRatingClose = true;
-          openRatingModal(id);
-        }
-      : () => {
-          cancelPendingSpin();
-          delete state.ignored[id];
-          saveState();
-          updateHeaderCounters();
-          renderMyList();
-          renderDataScreen();
-          const { filtered } = updateFiltersUI();
-          currentMovie = movie;
-          renderIdleReel(filtered, movie, true);
-          renderMovieCard(movie, { reveal: true });
-          syncSpinButtonState(filtered.length);
-          showToast('Filme restaurado para a roleta.');
-        };
-
-    const hero = el.movieStage.querySelector('.movie-hero');
-    const waitMs = AUTO_SPIN_DELAY_MS;
-    let secondsLeft = Math.ceil(waitMs / 1000);
-
-    showToast(formatToastMsg(secondsLeft), actionLabel, actionFn, waitMs + 500);
-
-    if (hero) {
-      isActionTransitioning = true;
-      syncSpinButtonState(remaining);
-
-      clearActionStamp();
-      const overlay = document.createElement('div');
-      overlay.className = 'action-stamp-overlay';
-      overlay.setAttribute('aria-hidden', 'true');
-      const stamp = document.createElement('div');
-      stamp.className = `action-stamp ${actionType === 'watched' ? 'is-watched' : 'is-ignored'}`;
-      stamp.textContent = actionType === 'watched' ? '✓ Assistido' : 'Ignorado';
-      overlay.appendChild(stamp);
-      document.body.appendChild(overlay);
-      activeActionStamp = overlay;
-      hero.classList.remove('is-revealing');
-      hero.classList.add('is-stamped');
-
-      if (remaining > 0) {
-        toastCountdownTimer = setInterval(() => {
-          secondsLeft -= 1;
-          if (secondsLeft > 0) {
-            el.toastMessage.textContent = formatToastMsg(secondsLeft);
-          } else {
-            clearToastCountdown();
-          }
-        }, 1000);
-      }
-
-      actionExitTimer = setTimeout(() => {
-        actionExitTimer = null;
-        clearActionStamp();
-        clearToastCountdown();
-        hideToast();
-        isActionTransitioning = false;
-        currentMovie = null;
-        if (activeView === 'sortear') {
-          scrollToRouletteAndSpin();
-        } else {
-          ensureInitialSelection();
-        }
-      }, waitMs);
-    } else {
-      clearToastCountdown();
-      hideToast();
-      currentMovie = null;
-      if (activeView === 'sortear') {
-        scrollToRouletteAndSpin();
-      } else {
-        ensureInitialSelection();
-      }
+    if (prefersReducedMotion() || !hero) {
+      doAdvance();
+      return;
     }
+
+    hero.classList.add('is-stamped');
+    showStampOverlay(type);
+    setTimeout(() => {
+      hero.classList.add('is-exiting');
+      setTimeout(doAdvance, EXIT_DURATION_MS);
+    }, STAMP_HOLD_MS);
   }
 
-  function resetFilters() {
-    filters.onlyStreaming = false;
-    filters.includeRentBuy = false;
-    filters.only1001 = false;
-    if (el.filterOnly1001) el.filterOnly1001.checked = false;
-    filters.providers.clear();
-    filters.genres.clear();
-    filters.countries.clear();
-    filters.decades.clear();
-    for (const key of Object.keys(MULTI_FILTER_CONFIG)) {
-      multiSearchQueries[key] = '';
-      const ms = getMsEls(key);
-      if (ms.search) ms.search.value = '';
-    }
-    el.filterOnlyStreaming.checked = false;
-    el.filterIncludeRentBuy.checked = false;
-    closeAllMultiSelects();
-    handleFilterChange();
+  function markWatched(movie) {
+    const idStr = String(movie.id);
+    state.ignored = state.ignored.filter((i) => String(i.id) !== idStr);
+    state.watched = state.watched.filter((i) => String(i.id) !== idStr);
+    state.watched.unshift(buildSnapshot(movie, { rating: null }));
+    saveState();
+    showToast(`"${movie.title}" adicionado aos Assistidos.`, {
+      actionLabel: 'Avaliar',
+      onAction: () => openRatingModal(movie.id),
+      duration: 5000
+    });
   }
 
-  function clearActionStamp() {
-    if (activeActionStamp) {
-      activeActionStamp.remove();
-      activeActionStamp = null;
-    }
+  function markIgnored(movie) {
+    const idStr = String(movie.id);
+    state.watched = state.watched.filter((i) => String(i.id) !== idStr);
+    state.ignored = state.ignored.filter((i) => String(i.id) !== idStr);
+    state.ignored.unshift(buildSnapshot(movie));
+    saveState();
+    showToast(`"${movie.title}" ignorado.`, {
+      actionLabel: 'Desfazer',
+      onAction: () => undoIgnored(movie.id),
+      duration: 5000
+    });
   }
 
-// ==================== TOAST ====================
-  function clearToastCountdown() {
-    if (toastCountdownTimer !== null) {
-      clearInterval(toastCountdownTimer);
-      toastCountdownTimer = null;
-    }
+  function undoWatched(movieId) {
+    const idStr = String(movieId);
+    const prev = state.watched.find((i) => String(i.id) === idStr);
+    if (!prev) return;
+    state.watched = state.watched.filter((i) => String(i.id) !== idStr);
+    saveState();
+    renderAll();
+    showToast(`"${prev.title}" voltou para a roleta.`);
   }
 
-  function showToast(message, actionLabel = null, actionFn = null, durationMs = null) {
-    if (toastTimer) clearTimeout(toastTimer);
-    clearToastCountdown();
-    el.toastMessage.textContent = message;
-    if (actionLabel && typeof actionFn === 'function') {
-      el.toastAction.textContent = actionLabel;
-      el.toastAction.hidden = false;
-      el.toastAction.onclick = () => {
-        hideToast();
-        actionFn();
-      };
-    } else {
-      el.toastAction.hidden = true;
-      el.toastAction.onclick = null;
-    }
-    el.toast.hidden = false;
-    const ms = durationMs ?? (actionLabel ? 5500 : 3200);
-    toastTimer = setTimeout(hideToast, ms);
+  function undoIgnored(movieId) {
+    const idStr = String(movieId);
+    const prev = state.ignored.find((i) => String(i.id) === idStr);
+    if (!prev) return;
+    state.ignored = state.ignored.filter((i) => String(i.id) !== idStr);
+    saveState();
+    renderAll();
+    showToast(`"${prev.title}" voltou para a roleta.`);
   }
 
-  function hideToast() {
-    clearToastCountdown();
-    el.toast.hidden = true;
-    if (toastTimer) {
-      clearTimeout(toastTimer);
-      toastTimer = null;
-    }
+  /* -------------------- MINHA LISTA -------------------- */
+  function getItemLiveRankForSort(item) {
+    const r = getLiveTop500Rank(item.id);
+    return r != null ? r : Number.POSITIVE_INFINITY;
   }
 
-  // ==================== TELA 2: MINHA LISTA ====================
   function renderMyList() {
-    const isWatched = activeListTab === 'watched';
+    const isWatched = state.ui.activeTab === 'watched';
     el.tabWatched.classList.toggle('is-active', isWatched);
     el.tabWatched.setAttribute('aria-selected', String(isWatched));
     el.tabIgnored.classList.toggle('is-active', !isWatched);
     el.tabIgnored.setAttribute('aria-selected', String(!isWatched));
-    el.listSortWrap.hidden = !isWatched;
-    
-    const dict = isWatched ? state.watched : state.ignored;
-    const query = (el.listSearch.value || '').trim().toLowerCase();
-    const sortBy = el.listSort.value;
+    el.countWatchedTab.textContent = String(state.watched.length);
+    el.countIgnoredTab.textContent = String(state.ignored.length);
+    el.listSortWrap.style.display = isWatched ? '' : 'none';
 
-    let items = Object.values(dict);
-    if (query) {
-      items = items.filter((item) =>
-        (item.title || '').toLowerCase().includes(query) ||
-        (item.original_title || '').toLowerCase().includes(query)
-      );
-    }
+    const query = normalizeSearch(el.listSearch.value);
+    const sourceList = isWatched ? state.watched : state.ignored;
 
-    const catalogById = new Map(
-      catalog.movies.map((m) => [String(m.id), m])
-    );
-    const getItemRank = (item) => {
-      const catalogMatch = catalogById.get(String(item.id));
-      const raw = item.rank || catalogMatch?.rank || null;
-      const numeric = Number(raw);
-      return Number.isFinite(numeric) && numeric > 0 ? numeric : Number.POSITIVE_INFINITY;
-    };
-    const compareByRank = (a, b) => {
-      const rankA = getItemRank(a);
-      const rankB = getItemRank(b);
-      if (rankA !== rankB) return rankA - rankB;
-      return new Date(b.markedAt || 0) - new Date(a.markedAt || 0);
-    };
-
-    items.sort((a, b) => {
-      if (!isWatched || sortBy === 'date_desc') {
-        return new Date(b.markedAt || 0) - new Date(a.markedAt || 0);
-      }
-      if (sortBy === 'date_asc') {
-        return new Date(a.markedAt || 0) - new Date(b.markedAt || 0);
-      }
-      if (sortBy === 'rating_desc') {
-        const ra = a.userRating ?? -1;
-        const rb = b.userRating ?? -1;
-        if (rb !== ra) return rb - ra;
-        return compareByRank(a, b);
-      }
-      if (sortBy === 'rating_asc') {
-        const ra = a.userRating ?? 99;
-        const rb = b.userRating ?? 99;
-        if (ra !== rb) return ra - rb;
-        return compareByRank(a, b);
-      }
-      if (sortBy === 'rank_asc') {
-        return compareByRank(a, b);
-      }
-      return (a.title || '').localeCompare(b.title || '', 'pt-BR');
+    let items = sourceList.filter((item) => {
+      if (!query) return true;
+      const hay = normalizeSearch(`${item.title} ${item.original_title || ''} ${item.year || ''}`);
+      return hay.includes(query);
     });
 
+    if (isWatched) {
+      const sort = state.ui.listSort;
+      items = [...items].sort((a, b) => {
+        if (sort === 'score_desc') {
+          const sa = a.rating ?? -1;
+          const sb = b.rating ?? -1;
+          if (sb !== sa) return sb - sa;
+          return (b.date || '').localeCompare(a.date || '');
+        }
+        if (sort === 'score_asc') {
+          const sa = a.rating ?? 99;
+          const sb = b.rating ?? 99;
+          if (sa !== sb) return sa - sb;
+          return (b.date || '').localeCompare(a.date || '');
+        }
+        if (sort === 'rank_asc') {
+          const ra = getItemLiveRankForSort(a);
+          const rb = getItemLiveRankForSort(b);
+          if (ra !== rb) return ra - rb;
+          return (a.title || '').localeCompare(b.title || '', 'pt-BR');
+        }
+        if (sort === 'title_asc') {
+          return (a.title || '').localeCompare(b.title || '', 'pt-BR');
+        }
+        return (b.date || '').localeCompare(a.date || '');
+      });
+    }
+
     if (items.length === 0) {
-      const emptyMsg = query
-        ? 'Nenhum filme encontrado com essa busca.'
-        : (isWatched
-          ? 'Você ainda não marcou nenhum filme como assistido.'
-          : 'Nenhum filme ignorado por enquanto.');
       el.myListContainer.innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <p style="margin:0;">${emptyMsg}</p>
-        </div>
-      `;
+        <div class="empty-state">
+          <h2>${query ? 'Nenhum resultado' : (isWatched ? 'Nenhum filme assistido ainda' : 'Nenhum filme ignorado')}</h2>
+          <p>${query ? 'Tente buscar por outro termo.' : (isWatched ? 'Quando você marcar um filme como assistido, ele aparecerá aqui com as coleções de origem e sua nota.' : 'Filmes ignorados na roleta ficam guardados aqui caso queira restaurá-los depois.')}</p>
+        </div>`;
       return;
     }
 
     el.myListContainer.innerHTML = items.map((item) => {
-      const catalogMatch = catalogById.get(String(item.id));
-      const rankNum = item.rank || catalogMatch?.rank || null;
-      const rankPill = rankNum ? `<span class="list-rank-pill">#${escapeHtml(rankNum)}</span>` : '';
-
-      const isIn1001 = Boolean(item.in_1001_2026 || catalogMatch?.in_1001_2026);
-      const bookPill = isIn1001
-        ? `<span class="list-1001-pill" title="Presente em 1001 Filmes para Ver Antes de Morrer (2026)">1001 (2026)</span>`
-        : '';
-
-      const thumb = item.poster_path
-        ? `<img src="${TMDB_IMG.posterSm}${escapeHtml(item.poster_path)}" alt="" loading="lazy">`
-        : `<div class="list-thumb-fallback">${escapeHtml(item.title)}</div>`;
-
-      const scoreBadge = isWatched
-        ? (item.userRating !== null && item.userRating !== undefined
-          ? `<span class="personal-score-pill">Minha nota: ${Number(item.userRating).toFixed(1).replace('.0', '')}/10</span>`
-          : `<span class="country-chip" style="font-size:0.78rem;">Sem nota</span>`)
-        : '';
-
-      const imdbUrl = getImdbUrl({
-        imdb_id: item.imdb_id || catalogMatch?.imdb_id || null,
-        original_title: item.original_title || catalogMatch?.original_title || item.title,
-        title: item.title
-      });
-
-      const actions = isWatched
-        ? `
-          <button type="button" class="btn-primary btn-sm" data-rate-id="${escapeHtml(item.id)}">${item.userRating != null ? 'Editar nota' : 'Dar nota'}</button>
-          <button type="button" class="btn-secondary btn-sm" data-unwatch-id="${escapeHtml(item.id)}">Desfazer</button>
-          <a href="${escapeHtml(imdbUrl)}" target="_blank" rel="noopener noreferrer" class="btn-imdb btn-sm">IMDb ↗</a>
-        `
-        : `
-          <button type="button" class="btn-accent btn-sm" data-restore-id="${escapeHtml(item.id)}">Restaurar para a roleta</button>
-        `;
+      const match = catalogById.get(String(item.id));
+      const poster = tmdbImg(match?.poster_path || item.poster_path, 'w154');
+      // Dynamic Top 500 rank — NEVER reads item.rank frozen in localStorage
+      const rankNum = getLiveTop500Rank(item.id);
+      const sources = getLiveSources(item);
+      const title = match?.title || item.title || 'Sem título';
+      const year = match?.year || item.year || '';
+      const dateStr = formatDatePt(item.date);
 
       return `
-        <article class="list-item-card">
-          <div class="list-thumb">${thumb}</div>
+        <article class="list-item-card" data-id="${escapeHtml(item.id)}">
+          ${poster
+            ? `<img class="list-thumb" src="${escapeHtml(poster)}" alt="" loading="lazy">`
+            : `<div class="list-thumb-fallback">${rankNum ? `#${rankNum}` : (sources.includes('oscar') ? '★' : '1001')}</div>`}
           <div class="list-item-main">
-            <h3 class="list-item-title">${escapeHtml(item.title)} ${item.year ? `<span style="color:var(--text-muted);font-weight:400;">(${item.year})</span>` : ''}</h3>
+            <h3 class="list-item-title">${escapeHtml(title)}${year ? ` <span class="movie-year">(${year})</span>` : ''}</h3>
             <div class="list-item-meta">
-              ${rankPill}
-              ${bookPill}
-              <span>${isWatched ? 'Assistido' : 'Ignorado'} em ${formatDatePt(item.markedAt)}</span>
-              ${item.vote_average ? `<span>TMDB ${Number(item.vote_average).toFixed(1)}</span>` : ''}
-              ${scoreBadge}
+              ${sources.length ? `<span class="source-chips">${renderSourceChipsHtml(sources, rankNum, { includeOscarIcon: true })}</span>` : ''}
+              ${isWatched && item.rating ? `<span class="personal-score-pill">Nota ${escapeHtml(item.rating)}/10</span>` : ''}
+              <span>${escapeHtml(dateStr)}</span>
             </div>
-            <div class="list-item-actions">${actions}</div>
           </div>
-        </article>
-      `;
+          <div class="list-item-actions">
+            ${isWatched
+              ? `<button type="button" class="btn-secondary btn-sm" data-rate-id="${escapeHtml(item.id)}">${item.rating ? 'Alterar nota' : 'Avaliar'}</button>
+                 <button type="button" class="btn-danger-ghost btn-sm" data-undo-watched="${escapeHtml(item.id)}">Remover</button>`
+              : `<button type="button" class="btn-secondary btn-sm" data-undo-ignored="${escapeHtml(item.id)}">Restaurar</button>`}
+          </div>
+        </article>`;
     }).join('');
 
-    el.myListContainer.querySelectorAll('[data-rate-id]').forEach((btn) => {
-      btn.addEventListener('click', () => openRatingModal(btn.dataset.rateId));
+    el.myListContainer.querySelectorAll('[data-rate-id]').forEach((b) => {
+      b.addEventListener('click', () => openRatingModal(b.dataset.rateId));
     });
-
-    el.myListContainer.querySelectorAll('[data-unwatch-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = String(btn.dataset.unwatchId);
-        const title = state.watched[id]?.title || 'Filme';
-        delete state.watched[id];
-        saveState();
-        updateHeaderCounters();
-        renderMyList();
-        renderDataScreen();
-        const { filtered } = updateFiltersUI();
-        renderIdleReel(filtered, currentMovie, Boolean(currentMovie));
-        showToast(`"${title}" voltou para a roleta.`);
-      });
+    el.myListContainer.querySelectorAll('[data-undo-watched]').forEach((b) => {
+      b.addEventListener('click', () => undoWatched(b.dataset.undoWatched));
     });
-
-    el.myListContainer.querySelectorAll('[data-restore-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = String(btn.dataset.restoreId);
-        const title = state.ignored[id]?.title || 'Filme';
-        delete state.ignored[id];
-        saveState();
-        updateHeaderCounters();
-        renderMyList();
-        renderDataScreen();
-        const { filtered } = updateFiltersUI();
-        renderIdleReel(filtered, currentMovie, Boolean(currentMovie));
-        showToast(`"${title}" foi restaurado para a roleta.`);
-      });
+    el.myListContainer.querySelectorAll('[data-undo-ignored]').forEach((b) => {
+      b.addEventListener('click', () => undoIgnored(b.dataset.undoIgnored));
     });
   }
 
-  // ==================== MODAL DE NOTA PESSOAL ====================
-  function buildRatingQuickButtons() {
-    const btns = [];
-    for (let i = 1; i <= 10; i++) {
-      btns.push(`<button type="button" class="rating-chip" data-quick-rate="${i}">${i}</button>`);
+  /* -------------------- DADOS / ESTATÍSTICAS -------------------- */
+  function renderDataStats() {
+    const tmdbCount = catalog.movies.filter((m) => m.sources.includes('tmdb')).length;
+    const c1001Count = catalog.movies.filter((m) => m.sources.includes('1001')).length;
+    const oscarCount = catalog.movies.filter((m) => m.sources.includes('oscar')).length;
+    const flatrateCount = catalog.movies.filter((m) => (m.watch_br?.flatrate?.length || 0) > 0 || (m.watch_br?.free?.length || 0) > 0).length;
+    const uniqueCountries = new Set();
+    for (const m of catalog.movies) {
+      for (const c of m.origin_countries) uniqueCountries.add(c);
     }
-    el.ratingQuickGrid.innerHTML = btns.join('');
-    el.ratingQuickGrid.querySelectorAll('[data-quick-rate]').forEach((btn) => {
+
+    el.catalogSource.textContent = catalog.isDemo ? 'Demonstração (local)' : catalog.source;
+    el.catalogUpdated.textContent = formatDatePt(catalog.generated_at);
+    el.catalogTotal.textContent = String(catalog.movies.length);
+    el.catalogTmdbCount.textContent = String(tmdbCount);
+    el.catalog1001Count.textContent = String(c1001Count);
+    el.catalogOscarCount.textContent = String(oscarCount);
+    el.catalogPending.textContent = String(getPendingMovies('all').length);
+    el.catalogFlatrateCount.textContent = String(flatrateCount);
+    el.catalogCoverage.textContent = String(uniqueCountries.size);
+
+    const ratedCount = state.watched.filter((i) => Number.isFinite(Number(i.rating)) && Number(i.rating) > 0).length;
+    el.backupWatched.textContent = String(state.watched.length);
+    el.backupRated.textContent = String(ratedCount);
+    el.backupIgnored.textContent = String(state.ignored.length);
+  }
+
+  function renderHeaderCounts() {
+    const pendingAll = getPendingMovies('all').length;
+    el.navWatchedCount.textContent = String(state.watched.length);
+    el.pendingSummary.textContent = pendingAll === 1
+      ? '1 filme pendente'
+      : `${pendingAll} pendentes`;
+    el.demoBanner.hidden = !catalog.isDemo;
+    if (catalog.isDemo) el.demoBannerCount.textContent = String(catalog.movies.length);
+  }
+
+  function renderAll() {
+    renderHeaderCounts();
+    refreshFilterUI({ markDirty: false });
+    renderMyList();
+    renderDataStats();
+  }
+
+  /* -------------------- COLLECTION & FILTER MUTATORS -------------------- */
+  function setCollection(key) {
+    if (!Object.prototype.hasOwnProperty.call(COLLECTION_META, key)) return;
+    if (state.filters.collection === key) return;
+    state.filters.collection = key;
+    if (key !== 'oscar') {
+      state.filters.oscarCategories = [];
+    }
+    saveState();
+    refreshFilterUI({ markDirty: true });
+  }
+
+  function clearNonCollectionFilters() {
+    state.filters.onlyStreaming = true;
+    state.filters.includeRentBuy = false;
+    state.filters.providers = [];
+    state.filters.genres = [];
+    state.filters.countries = [];
+    state.filters.decades = [];
+    state.filters.oscarCategories = [];
+    saveState();
+    refreshFilterUI({ markDirty: true });
+  }
+
+  /* -------------------- MODALS: RATING & IMPORT -------------------- */
+  function buildRatingQuickGrid() {
+    el.ratingQuickGrid.innerHTML = Array.from({ length: 10 }, (_, i) => i + 1)
+      .map((n) => `<button type="button" class="rating-chip" data-score="${n}">${n}</button>`)
+      .join('');
+    el.ratingQuickGrid.querySelectorAll('[data-score]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const val = Number(btn.dataset.quickRate);
-        el.ratingSlider.value = String(val);
-        syncRatingDisplay(val);
+        const score = Number(btn.dataset.score);
+        el.ratingSlider.value = String(score);
+        syncRatingDisplay(score);
       });
     });
   }
 
-  function syncRatingDisplay(val) {
-    el.ratingValueBadge.textContent = val.toFixed(1).replace('.0', '');
-    el.ratingQuickGrid.querySelectorAll('[data-quick-rate]').forEach((btn) => {
-      btn.classList.toggle('is-selected', Number(btn.dataset.quickRate) === val);
+  function syncRatingDisplay(score) {
+    el.ratingValueBadge.textContent = String(score);
+    el.ratingQuickGrid.querySelectorAll('.rating-chip').forEach((chip) => {
+      chip.classList.toggle('is-selected', Number(chip.dataset.score) === Number(score));
     });
   }
 
   function openRatingModal(movieId) {
-    const id = String(movieId);
-    const entry = state.watched[id];
+    const idStr = String(movieId);
+    const entry = state.watched.find((i) => String(i.id) === idStr);
     if (!entry) return;
-    editingRatingMovieId = id;
-    el.ratingMovieLabel.textContent = entry.title;
-    const initial = entry.userRating ?? 8;
+    ratingTargetId = idStr;
+    const match = catalogById.get(idStr);
+    el.ratingMovieLabel.textContent = match?.title || entry.title || 'Filme';
+    const initial = Number(entry.rating) >= 1 ? Math.round(Number(entry.rating)) : 8;
     el.ratingSlider.value = String(initial);
-    syncRatingDisplay(Number(initial));
+    syncRatingDisplay(initial);
+    el.clearRatingBtn.hidden = !entry.rating;
     el.ratingModal.showModal();
   }
 
-  // ==================== TELA 3: CATÁLOGO & DADOS ====================
-  function renderDataScreen() {
-    const countries = new Set();
-    const genres = new Set();
-    let flatrateCount = 0;
-    let book1001Count = 0;
-
-    for (const m of catalog.movies) {
-      for (const c of m.origin_country) countries.add(c);
-      for (const g of m.genres) genres.add(g);
-      if ((m.watch_br?.flatrate || []).length > 0) flatrateCount++;
-      if (m.in_1001_2026) book1001Count++;
-    }
-
-    const sourceNames = {
-      demo_seed: 'Demonstração (exemplo)',
-      'top500.json': 'Catálogo TMDB (top500.json)',
-      cache_local: 'Cache salvo no aparelho'
-    };
-
-    const watchedVals = Object.values(state.watched);
-    const ratedCount = watchedVals.filter((w) => w.userRating !== null && w.userRating !== undefined).length;
-
-    el.catalogSource.textContent = sourceNames[catalog.source] || catalog.source;
-    el.catalogUpdated.textContent = formatDatePt(catalog.updatedAt);
-    el.catalogTotal.textContent = `${catalog.movies.length} filmes`;
-    el.catalogPending.textContent = `${getPendingPool().length}`;
-    el.catalogCoverage.textContent = `${countries.size} países · ${genres.size} gêneros`;
-    el.catalogFlatrateCount.textContent = `${flatrateCount}`;
-    if (el.catalog1001Count) el.catalog1001Count.textContent = `${book1001Count}`;
-
-    el.backupWatched.textContent = `${watchedVals.length}`;
-    el.backupRated.textContent = `${ratedCount}`;
-    el.backupIgnored.textContent = `${Object.keys(state.ignored).length}`;
+  function closeRatingModal() {
+    if (el.ratingModal.open) el.ratingModal.close();
+    ratingTargetId = null;
   }
 
   function exportBackup() {
     const payload = {
       app: 'CineRoleta 500',
-      schemaVersion: 1,
-      exportedAt: new Date().toISOString(),
+      version: 1,
+      exported_at: new Date().toISOString(),
       watched: state.watched,
       ignored: state.ignored
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     const dateSlug = new Date().toISOString().slice(0, 10);
-    a.href = url;
+    a.href = URL.createObjectURL(blob);
     a.download = `cinerolete-backup-${dateSlug}.json`;
-    document.body.appendChild(a);
     a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     el.backupFeedback.classList.remove('is-error');
     el.backupFeedback.textContent = 'Backup exportado com sucesso!';
   }
@@ -2218,131 +2135,339 @@ function cancelPendingSpin() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const data = JSON.parse(String(reader.result));
-        const watched = data.watched && typeof data.watched === 'object' ? data.watched : null;
-        const ignored = data.ignored && typeof data.ignored === 'object' ? data.ignored : null;
-        if (!watched && !ignored) throw new Error('Arquivo inválido.');
-        pendingImportPayload = {
-          watched: watched || {},
-          ignored: ignored || {}
-        };
-        const wCount = Object.keys(pendingImportPayload.watched).length;
-        const iCount = Object.keys(pendingImportPayload.ignored).length;
-        el.importSummaryText.textContent =
-          `O arquivo contém ${wCount} filme(s) assistido(s) e ${iCount} ignorado(s). Como deseja importar?`;
+        const parsed = JSON.parse(String(reader.result || ''));
+        const watched = Array.isArray(parsed?.watched) ? parsed.watched : null;
+        const ignored = Array.isArray(parsed?.ignored) ? parsed.ignored : null;
+        if (!watched || !ignored) {
+          throw new Error('Formato inválido: o arquivo não contém as listas "watched" e "ignored".');
+        }
+        pendingImportPayload = { watched, ignored };
+        el.importSummaryText.textContent = `O backup contém ${watched.length} assistidos e ${ignored.length} ignorados. Como deseja importar?`;
         el.importModal.showModal();
-      } catch (_) {
+      } catch (err) {
         el.backupFeedback.classList.add('is-error');
-        el.backupFeedback.textContent = 'Arquivo JSON inválido. Selecione um backup exportado pelo CineRoleta 500.';
+        el.backupFeedback.textContent = `Erro ao ler backup: ${err.message}`;
       } finally {
         el.importBackupInput.value = '';
       }
     };
-    reader.readAsText(file, 'utf-8');
-  }
-
-  function ensureInitialSelection() {
-    const { filtered } = updateFiltersUI();
-    filtersDirty = false;
-    if (filtered.length === 0) {
-      currentMovie = null;
-      singleFilmOnly = false;
-      renderIdleReel([]);
-      renderMovieCard(null);
-      updateFiltersUI();
-      return;
-    }
-
-    if (filtered.length === 1) {
-      currentMovie = filtered[0];
-      singleFilmOnly = true;
-      renderIdleReel(filtered, currentMovie, true);
-      renderMovieCard(currentMovie, { reveal: false, singleBanner: true });
-      updateFiltersUI();
-      return;
-    }
-
-    singleFilmOnly = false;
-    if (state.lastMovieId && filtered.some((m) => String(m.id) === String(state.lastMovieId))) {
-      currentMovie = filtered.find((m) => String(m.id) === String(state.lastMovieId));
-    } else {
-      currentMovie = pickRandomMovie(filtered);
-      state.lastMovieId = currentMovie.id;
-      saveState();
-    }
-
-    renderIdleReel(filtered, currentMovie, true);
-    renderMovieCard(currentMovie, { reveal: false });
-    updateFiltersUI();
+    reader.readAsText(file);
   }
 
   function applyImport(mode) {
     if (!pendingImportPayload) return;
+    const { watched, ignored } = pendingImportPayload;
+    const cleanEntry = (raw) => {
+      if (!raw || raw.id == null) return null;
+      const r = Number(raw.rating);
+      return {
+        id: raw.id,
+        imdb_id: raw.imdb_id || null,
+        title: sanitizeText(raw.title) || 'Sem título',
+        original_title: sanitizeText(raw.original_title || raw.title),
+        year: Number(raw.year) || null,
+        poster_path: raw.poster_path || null,
+        sources: Array.isArray(raw.sources) ? normalizeSources(raw.sources) : [],
+        oscar_categories: Array.isArray(raw.oscar_categories) ? raw.oscar_categories : [],
+        date: sanitizeText(raw.date) || new Date().toISOString(),
+        ...(Number.isFinite(r) && r >= 1 && r <= 10 ? { rating: Math.round(r) } : (mode === 'replace' ? { rating: null } : {}))
+      };
+    };
+
     if (mode === 'replace') {
-      state.watched = { ...pendingImportPayload.watched };
-      state.ignored = { ...pendingImportPayload.ignored };
+      state.watched = watched.map(cleanEntry).filter(Boolean);
+      state.ignored = ignored.map(cleanEntry).filter(Boolean);
+      el.backupFeedback.textContent = `Backup aplicado: ${state.watched.length} assistidos e ${state.ignored.length} ignorados.`;
     } else {
-      for (const [id, entry] of Object.entries(pendingImportPayload.watched)) {
-        const existing = state.watched[id];
-        state.watched[id] = existing
-          ? { ...existing, ...entry, userRating: entry.userRating ?? existing.userRating ?? null }
-          : entry;
-        delete state.ignored[id];
+      const watchedMap = new Map(state.watched.map((i) => [String(i.id), i]));
+      const ignoredMap = new Map(state.ignored.map((i) => [String(i.id), i]));
+      for (const raw of watched) {
+        const entry = cleanEntry(raw);
+        if (!entry) continue;
+        const k = String(entry.id);
+        const existing = watchedMap.get(k);
+        if (existing) {
+          watchedMap.set(k, {
+            ...existing,
+            ...entry,
+            rating: entry.rating != null ? entry.rating : (existing.rating ?? null)
+          });
+        } else {
+          watchedMap.set(k, entry);
+        }
+        ignoredMap.delete(k);
       }
-      for (const [id, entry] of Object.entries(pendingImportPayload.ignored)) {
-        if (!state.watched[id]) state.ignored[id] = entry;
+      for (const raw of ignored) {
+        const entry = cleanEntry(raw);
+        if (!entry) continue;
+        const k = String(entry.id);
+        if (!watchedMap.has(k) && !ignoredMap.has(k)) {
+          ignoredMap.set(k, entry);
+        }
       }
+      state.watched = Array.from(watchedMap.values());
+      state.ignored = Array.from(ignoredMap.values());
+      el.backupFeedback.textContent = `Backup mesclado: ${state.watched.length} assistidos e ${state.ignored.length} ignorados.`;
     }
-    pendingImportPayload = null;
-    saveState();
-    el.importModal.close();
-    updateHeaderCounters();
-    ensureInitialSelection();
-    renderMyList();
-    renderDataScreen();
+
     el.backupFeedback.classList.remove('is-error');
-    el.backupFeedback.textContent = mode === 'replace'
-      ? 'Histórico substituído pelo backup!'
-      : 'Backup mesclado com sucesso!';
+    saveState();
+    pendingImportPayload = null;
+    if (el.importModal.open) el.importModal.close();
+    renderAll();
+    const pool = buildPool();
+    buildReelPreview(pool, currentMovie);
+    if (pool.length === 0) renderEmptyStage();
   }
 
-  // ==================== COMPARTILHAR & INSTALAR ====================
-  async function copyShareLink() {
-    const link = window.location.href.split('#')[0];
+  /* -------------------- TOAST -------------------- */
+  function showToast(message, { actionLabel = null, onAction = null, duration = 3600 } = {}) {
+    if (toastTimer) clearTimeout(toastTimer);
+    el.toastMessage.textContent = message;
+    if (actionLabel && typeof onAction === 'function') {
+      el.toastAction.textContent = actionLabel;
+      el.toastAction.hidden = false;
+      el.toastAction.onclick = () => {
+        el.toast.hidden = true;
+        onAction();
+      };
+    } else {
+      el.toastAction.hidden = true;
+      el.toastAction.onclick = null;
+    }
+    el.toast.hidden = false;
+    toastTimer = setTimeout(() => {
+      el.toast.hidden = true;
+    }, duration);
+  }
+
+  /* -------------------- NAVIGATION -------------------- */
+  function navigateTo(viewName) {
+    const valid = ['sortear', 'lista', 'dados'].includes(viewName) ? viewName : 'sortear';
+    document.querySelectorAll('.view-section').forEach((sec) => {
+      sec.hidden = sec.id !== `view-${valid}`;
+    });
+    document.querySelectorAll('.nav-btn, .nav-m-btn').forEach((btn) => {
+      const act = btn.dataset.view === valid;
+      btn.classList.toggle('is-active', act);
+      if (act) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    if (valid === 'lista') renderMyList();
+    if (valid === 'dados') renderDataStats();
+    if (valid === 'sortear') {
+      requestAnimationFrame(() => {
+        if (!isSpinning) buildReelPreview(buildPool(), currentMovie);
+      });
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* -------------------- LOAD CATALOG -------------------- */
+  async function loadCatalog() {
     try {
-      await navigator.clipboard.writeText(link);
-      el.shareFeedback.classList.remove('is-error');
-      el.shareFeedback.textContent = 'Link copiado para a área de transferência!';
-    } catch (_) {
-      el.shareFeedback.classList.add('is-error');
-      el.shareFeedback.textContent = `Copie manualmente: ${link}`;
-    }
-  }
-
-  async function shareApp() {
-    const link = window.location.href.split('#')[0];
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'CineRoleta 500',
-          text: 'Bora sortear um filme entre os 500 melhores da TMDB!',
-          url: link
-        });
-        el.shareFeedback.textContent = '';
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+      const res = await fetch(CATALOG_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const remote = await res.json();
+      if (!remote || !Array.isArray(remote.movies) || remote.movies.length === 0) {
+        throw new Error('Catálogo vazio');
       }
+      applyCatalog(remote, false);
+      // Only mirror small catalogs into localStorage to avoid 5MB quota errors
+      try {
+        const serialized = JSON.stringify(remote);
+        if (serialized.length < CATALOG_CACHE_MAX_BYTES) {
+          localStorage.setItem(CATALOG_CACHE_KEY, serialized);
+        } else {
+          localStorage.removeItem(CATALOG_CACHE_KEY);
+        }
+      } catch {
+        localStorage.removeItem(CATALOG_CACHE_KEY);
+      }
+      return;
+    } catch {
+      // Fallback: localStorage cache (older small catalog), else DEMO
+      try {
+        const cached = localStorage.getItem(CATALOG_CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed?.movies) && parsed.movies.length > 0) {
+            applyCatalog(parsed, false);
+            return;
+          }
+        }
+      } catch {
+        // ignore
+      }
+      applyCatalog(DEMO_CATALOG, true);
     }
-    await copyShareLink();
   }
 
-  function setupPwaInstall() {
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-    if (isIos && !isStandalone) {
-      el.iosInstallHint.hidden = false;
+  /* -------------------- EVENTS -------------------- */
+  function bindEvents() {
+    // Navigation
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.view));
+    });
+    document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateTo('sortear');
+    });
+
+    // Collection Selector
+    el.collectionBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.collection-btn');
+      if (!btn || !btn.dataset.collection) return;
+      setCollection(btn.dataset.collection);
+      vibrate(8);
+    });
+
+    // Filters toggle & clear
+    el.toggleFiltersBtn.addEventListener('click', () => {
+      state.ui.filtersCollapsed = !state.ui.filtersCollapsed;
+      saveState();
+      refreshFilterUI({ markDirty: false });
+    });
+
+    el.clearFiltersBtn.addEventListener('click', clearNonCollectionFilters);
+
+    el.filterOnlyStreaming.addEventListener('change', () => {
+      state.filters.onlyStreaming = el.filterOnlyStreaming.checked;
+      saveState();
+      refreshFilterUI({ markDirty: true });
+    });
+
+    el.filterIncludeRentBuy.addEventListener('change', () => {
+      state.filters.includeRentBuy = el.filterIncludeRentBuy.checked;
+      saveState();
+      refreshFilterUI({ markDirty: true });
+    });
+
+    // Multi-select wiring
+    for (const dim of ['provider', 'genre', 'country', 'decade', 'oscar']) {
+      const trig = document.getElementById(`msTrigger-${dim}`);
+      const clearBtn = document.getElementById(`msClear-${dim}`);
+      const doneBtn = document.getElementById(`msDone-${dim}`);
+      const searchEl = document.getElementById(`msSearch-${dim}`);
+      const optionsEl = document.getElementById(`msOptions-${dim}`);
+
+      trig?.addEventListener('click', () => toggleMultiSelect(dim));
+      doneBtn?.addEventListener('click', () => closeAllMultiSelects());
+      clearBtn?.addEventListener('click', () => {
+        state.filters[FILTER_META[dim].key] = [];
+        saveState();
+        refreshFilterUI({ markDirty: true });
+      });
+      searchEl?.addEventListener('input', () => rebuildMultiSelect(dim));
+      optionsEl?.addEventListener('change', (e) => {
+        const input = e.target;
+        if (!(input instanceof HTMLInputElement) || input.type !== 'checkbox') return;
+        const key = FILTER_META[dim].key;
+        const val = input.value;
+        const cur = new Set(state.filters[key]);
+        if (input.checked) cur.add(val);
+        else cur.delete(val);
+        state.filters[key] = Array.from(cur);
+        saveState();
+        refreshFilterUI({ markDirty: true });
+      });
     }
+
+    // Active chips removal
+    el.activeFilterChips.addEventListener('click', (e) => {
+      const btn = e.target.closest('.active-chip-remove');
+      if (!btn) return;
+      const dim = btn.dataset.dim;
+      const val = btn.dataset.value;
+      const key = FILTER_META[dim]?.key;
+      if (!key) return;
+      state.filters[key] = state.filters[key].filter((v) => v !== val);
+      saveState();
+      refreshFilterUI({ markDirty: true });
+    });
+
+    // Close multi-selects on outside click / Escape
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.multi-select')) closeAllMultiSelects();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllMultiSelects();
+    });
+
+    // Roulette controls
+    el.spinBtn.addEventListener('click', () => spinRoulette());
+    el.rouletteViewport.addEventListener('click', () => {
+      if (isSpinning && typeof spinCancelFn === 'function') spinCancelFn();
+    });
+
+    // Minha Lista
+    el.tabWatched.addEventListener('click', () => {
+      state.ui.activeTab = 'watched';
+      saveState();
+      renderMyList();
+    });
+    el.tabIgnored.addEventListener('click', () => {
+      state.ui.activeTab = 'ignored';
+      saveState();
+      renderMyList();
+    });
+    el.listSearch.addEventListener('input', () => renderMyList());
+    el.listSort.value = state.ui.listSort;
+    el.listSort.addEventListener('change', () => {
+      state.ui.listSort = el.listSort.value;
+      saveState();
+      renderMyList();
+    });
+
+    // Dados & Backup
+    el.exportBackupBtn.addEventListener('click', exportBackup);
+    el.importBackupInput.addEventListener('change', (e) => handleImportFile(e.target.files?.[0]));
+    el.resetDataBtn.addEventListener('click', () => {
+      const ok = window.confirm('Tem certeza que deseja zerar todos os assistidos, notas e ignorados deste dispositivo?');
+      if (!ok) return;
+      state = defaultState();
+      saveState();
+      currentMovie = null;
+      openAwardKey = null;
+      renderAll();
+      const pool = buildPool();
+      buildReelPreview(pool, null);
+      if (pool.length > 0) spinRoulette({ instant: true });
+      else renderEmptyStage();
+      el.backupFeedback.classList.remove('is-error');
+      el.backupFeedback.textContent = 'Todos os dados foram zerados.';
+    });
+
+    // Share & Install PWA
+    el.shareAppBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'CineRoleta 500',
+        text: 'Sorteie filmes entre Top 500 TMDB, 1001 Filmes (2026) e vencedores do Oscar!',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          el.shareFeedback.textContent = 'Compartilhado!';
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          el.shareFeedback.textContent = 'Link copiado para a área de transferência!';
+        }
+      } catch {
+        el.shareFeedback.textContent = '';
+      }
+    });
+
+    el.copyLinkBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        el.shareFeedback.classList.remove('is-error');
+        el.shareFeedback.textContent = 'Link copiado!';
+      } catch {
+        el.shareFeedback.classList.add('is-error');
+        el.shareFeedback.textContent = 'Não foi possível copiar automaticamente.';
+      }
+    });
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -2350,270 +2475,86 @@ function cancelPendingSpin() {
       el.installAppBtn.hidden = false;
     });
 
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      el.installAppBtn.hidden = true;
-      showToast('CineRoleta 500 instalado na tela inicial!');
-    });
-
     el.installAppBtn.addEventListener('click', async () => {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') el.installAppBtn.hidden = true;
       deferredInstallPrompt = null;
-      el.installAppBtn.hidden = true;
     });
 
-    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-  }
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
+    if (isIos && !isStandalone) el.iosInstallHint.hidden = false;
 
-  // ==================== NAVEGAÇÃO ====================
-  function navigateTo(view) {
-    if (!['sortear', 'lista', 'dados'].includes(view)) view = 'sortear';
-    if (isSpinning) finishSpinImmediately();
-    activeView = view;
-    closeAllMultiSelects();
-    if (view !== 'sortear') clearActionStamp();
-
-    document.querySelectorAll('.view').forEach((sec) => {
-      const active = sec.id === `view-${view}`;
-      sec.hidden = !active;
-      sec.classList.toggle('is-active', active);
-    });
-
-    document.querySelectorAll('[data-nav]').forEach((btn) => {
-      if (btn.classList.contains('brand')) return;
-      btn.classList.toggle('is-active', btn.dataset.nav === view);
-    });
-
-    if (view === 'sortear' && activeReelItems.length > 0) {
-      requestAnimationFrame(() => applyTrackOffset(getTrackOffsetForIndex(activeReelIndex)));
-    }
-    if (view === 'lista') renderMyList();
-    if (view === 'dados') renderDataScreen();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
-
-  // ==================== BIND DE EVENTOS ====================
-  function bindMultiSelectEvents() {
-    for (const [key, cfg] of Object.entries(MULTI_FILTER_CONFIG)) {
-      const ms = getMsEls(key);
-      if (!ms.root) continue;
-
-      ms.trigger?.addEventListener('click', () => {
-        const willOpen = !ms.root.classList.contains('is-open');
-        closeAllMultiSelects(willOpen ? key : null);
-        ms.root.classList.toggle('is-open', willOpen);
-        ms.trigger.setAttribute('aria-expanded', String(willOpen));
-        if (ms.panel) ms.panel.hidden = !willOpen;
-      });
-
-      ms.done?.addEventListener('click', () => closeAllMultiSelects());
-
-      ms.clear?.addEventListener('click', () => {
-        filters[cfg.filterProp].clear();
-        handleFilterChange();
-      });
-
-      ms.search?.addEventListener('input', () => {
-        multiSearchQueries[key] = ms.search.value || '';
-        renderMultiSelect(key, latestEntriesByKey[key], hasOtherFilterActive(key));
-      });
-
-      ms.options?.addEventListener('change', (e) => {
-        const target = e.target;
-        if (!(target instanceof HTMLInputElement) || target.type !== 'checkbox') return;
-        const val = target.value;
-        if (target.checked) {
-          filters[cfg.filterProp].add(val);
-        } else {
-          filters[cfg.filterProp].delete(val);
-        }
-        handleFilterChange();
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.multi-select')) {
-        closeAllMultiSelects();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeAllMultiSelects();
-      }
-    });
-  }
-
-  function bindEvents() {
-    document.querySelectorAll('[data-nav]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        if (btn.tagName === 'A') e.preventDefault();
-        const target = btn.dataset.nav;
-        history.replaceState(null, '', `#${target}`);
-        navigateTo(target);
-      });
-    });
-
-    // Filtros — não sorteiam automaticamente
-    el.filterOnlyStreaming.checked = false;
-    el.filterOnlyStreaming.addEventListener('change', () => {
-      filters.onlyStreaming = el.filterOnlyStreaming.checked;
-      handleFilterChange();
-    });
-
-    if (el.filterOnly1001) {
-      el.filterOnly1001.checked = false;
-      el.filterOnly1001.addEventListener('change', () => {
-        filters.only1001 = el.filterOnly1001.checked;
-        handleFilterChange();
-      });
-    }
-
-    el.filterIncludeRentBuy.addEventListener('change', () => {
-      filters.includeRentBuy = el.filterIncludeRentBuy.checked;
-      const validProviders = new Set();
-      for (const m of getPendingPool()) {
-        for (const p of getMovieProviders(m, filters.includeRentBuy)) {
-          validProviders.add(p);
-        }
-      }
-      for (const p of Array.from(filters.providers)) {
-        if (!validProviders.has(p)) filters.providers.delete(p);
-      }
-      handleFilterChange();
-    });
-
-    bindMultiSelectEvents();
-
-    el.clearFiltersBtn.addEventListener('click', resetFilters);
-
-    el.toggleFiltersBtn.addEventListener('click', () => {
-      const collapsed = el.filtersBody.classList.toggle('is-collapsed');
-      if (collapsed) closeAllMultiSelects();
-      el.toggleFiltersBtn.setAttribute('aria-expanded', String(!collapsed));
-      el.toggleFiltersBtn.textContent = collapsed ? 'Mostrar filtros' : 'Ocultar';
-    });
-
-    el.spinBtn.addEventListener('click', () => startRouletteSpin('full'));
-
-    // Toque na roleta durante o giro pula direto para o resultado
-    el.rouletteViewport.addEventListener('click', () => {
-      if (isSpinning) finishSpinImmediately();
-    });
-
-    // Mantém a esteira centralizada ao redimensionar ou rotacionar a tela
-    window.addEventListener('resize', () => {
-      if (isSpinning || activeView !== 'sortear' || activeReelItems.length === 0) return;
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        applyTrackOffset(getTrackOffsetForIndex(activeReelIndex));
-      }, 90);
-    });
-
-    // Minha Lista
-    el.tabWatched.addEventListener('click', () => {
-      activeListTab = 'watched';
-      renderMyList();
-    });
-    el.tabIgnored.addEventListener('click', () => {
-      activeListTab = 'ignored';
-      renderMyList();
-    });
-    el.listSearch.addEventListener('input', renderMyList);
-    el.listSort.addEventListener('change', renderMyList);
-
-    // Modal de Nota
+    // Rating modal
+    buildRatingQuickGrid();
     el.ratingSlider.addEventListener('input', () => syncRatingDisplay(Number(el.ratingSlider.value)));
-    el.closeRatingModal.addEventListener('click', () => el.ratingModal.close());
-    el.ratingModal.addEventListener('click', (e) => { if (e.target === el.ratingModal) el.ratingModal.close(); });
-    el.ratingModal.addEventListener('close', () => {
-      if (!spinAfterRatingClose) return;
-      spinAfterRatingClose = false;
-      clearActionStamp();
-      const hero = el.movieStage.querySelector('.movie-hero');
-      if (hero) hero.classList.remove('is-stamped');
-      currentMovie = null;
-      if (activeView === 'sortear') {
-        scrollToRouletteAndSpin();
-      } else {
-        ensureInitialSelection();
-      }
-    });
-    el.importModal.addEventListener('click', (e) => {
-      if (e.target === el.importModal) { pendingImportPayload = null; el.importModal.close(); }
-    });
-    el.clearRatingBtn.addEventListener('click', () => {
-      if (editingRatingMovieId && state.watched[editingRatingMovieId]) {
-        state.watched[editingRatingMovieId].userRating = null;
-        saveState();
-        renderMyList();
-        renderDataScreen();
-      }
-      el.ratingModal.close();
-    });
+    el.closeRatingModal.addEventListener('click', closeRatingModal);
     el.ratingForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (editingRatingMovieId && state.watched[editingRatingMovieId]) {
-        state.watched[editingRatingMovieId].userRating = Number(el.ratingSlider.value);
+      if (!ratingTargetId) return closeRatingModal();
+      const item = state.watched.find((i) => String(i.id) === ratingTargetId);
+      if (item) {
+        item.rating = Math.max(1, Math.min(10, Math.round(Number(el.ratingSlider.value))));
         saveState();
         renderMyList();
-        renderDataScreen();
-        showToast('Nota salva!');
+        renderDataStats();
+        showToast(`Nota ${item.rating}/10 salva!`);
       }
-      el.ratingModal.close();
+      closeRatingModal();
+    });
+    el.clearRatingBtn.addEventListener('click', () => {
+      if (!ratingTargetId) return closeRatingModal();
+      const item = state.watched.find((i) => String(i.id) === ratingTargetId);
+      if (item) {
+        item.rating = null;
+        saveState();
+        renderMyList();
+        renderDataStats();
+        showToast('Nota removida.');
+      }
+      closeRatingModal();
     });
 
-    // Tela 3: Backup, Compartilhar
-    el.exportBackupBtn.addEventListener('click', exportBackup);
-    el.importBackupInput.addEventListener('change', (e) => handleImportFile(e.target.files?.[0]));
+    // Import modal
+    el.closeImportModal.addEventListener('click', () => el.importModal.close());
+    el.importCancelBtn.addEventListener('click', () => el.importModal.close());
     el.importMergeBtn.addEventListener('click', () => applyImport('merge'));
     el.importReplaceBtn.addEventListener('click', () => applyImport('replace'));
-    el.importCancelBtn.addEventListener('click', () => { pendingImportPayload = null; el.importModal.close(); });
-    el.closeImportModal.addEventListener('click', () => { pendingImportPayload = null; el.importModal.close(); });
 
-    el.resetDataBtn.addEventListener('click', () => {
-      const ok = window.confirm('Tem certeza? Isso vai apagar seus filmes assistidos, ignorados e notas salvas neste aparelho. Exporte um backup antes se quiser guardar.');
-      if (!ok) return;
-      cancelPendingSpin();
-      state = createEmptyState();
-      saveState();
-      updateHeaderCounters();
-      ensureInitialSelection();
-      renderMyList();
-      renderDataScreen();
-      el.backupFeedback.classList.remove('is-error');
-      el.backupFeedback.textContent = 'Histórico local apagado.';
-    });
-
-    el.shareAppBtn.addEventListener('click', shareApp);
-    el.copyLinkBtn.addEventListener('click', copyShareLink);
-
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (['sortear', 'lista', 'dados'].includes(hash)) navigateTo(hash);
+    // Re-center reel on viewport resize
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!isSpinning) buildReelPreview(buildPool(), currentMovie);
+      }, 140);
     });
   }
 
-  // ==================== INICIALIZAÇÃO ====================
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // non-fatal
+      });
+    });
+  }
+
   async function init() {
-    buildRatingQuickButtons();
     bindEvents();
-    setupPwaInstall();
+    registerServiceWorker();
+    await loadCatalog();
+    renderAll();
 
-    await initCatalog();
-    updateHeaderCounters();
-    ensureInitialSelection();
-    renderDataScreen();
-
-    const hash = window.location.hash.replace('#', '');
-    if (['sortear', 'lista', 'dados'].includes(hash)) {
-      navigateTo(hash);
+    const pool = buildPool();
+    lastPoolIdsKey = pool.map((m) => m.id).sort((a, b) => a - b).join(',');
+    if (pool.length > 0) {
+      spinRoulette({ instant: true });
+    } else {
+      buildReelPreview([]);
+      renderEmptyStage();
     }
   }
 

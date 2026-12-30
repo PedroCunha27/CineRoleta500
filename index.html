@@ -74,9 +74,16 @@
             </div>
           </div>
 
-          <div id="filtersBody" class="filters-body">
-            <!-- Toggle obrigatório: desligado por padrão e SEM texto auxiliar embaixo -->
-            <div class="toggle-options-group">
+            <div class="toggle-row">
+              <label class="switch-label" for="filterOnlyStreaming">
+                <span>Apenas em algum streaming no Brasil</span>
+                <span class="switch">
+                  <input type="checkbox" id="filterOnlyStreaming">
+                  <span class="slider" aria-hidden="true"></span>
+                </span>
+              </label>
+
+              <div class="toggle-options-group">
                 <label class="checkbox-inline" for="filterOnly1001">
                   <input type="checkbox" id="filterOnly1001">
                   <span>1001 Filmes (2026) <span id="filterOnly1001Count" class="filter-inline-count" hidden></span></span>
@@ -87,6 +94,7 @@
                   <span>Incluir aluguel e compra</span>
                 </label>
               </div>
+            </div>
 
             <div class="filters-grid">
               <!-- Streaming no Brasil (multi-seleção) -->

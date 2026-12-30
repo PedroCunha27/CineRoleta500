@@ -2,16 +2,18 @@
 // Busca os 500 melhores filmes da TMDB (movie/top_rated) em pt-BR,
 // coleta posição no ranking (rank), direção (directors), elenco principal (4),
 // imdb_id, países, gêneros e onde assistir no BR (JustWatch),
-// enriquece com premiações (Oscar, Competição Oficial de Cannes e Golden Globe - cinema),
+// enriquece com premiações (Oscar - categorias principais incl. Best Casting,
+// Competição Oficial de Cannes e Golden Globe - cinema),
+// cruza com a lista local "1001 Filmes (edição 2026)" se o CSV existir em data/sources/,
 // aplica limpeza NÃO-DESTRUTIVA dos streamings e salva em data/top500.json.
 //
-// Fontes de premiações:
+// Fontes:
 // - Oscar: https://github.com/DLu/oscar_data (oscars.csv, BSD-2-Clause)
-// - Cannes e Golden Globe (cinema): https://github.com/fluzao/film-awards-db (data/awards-db.csv, MIT)
+// - Cannes e Golden Globe (cinema): https://github.com/fluzao/film-awards-db (data/awards-db.csv)
+// - 1001 Filmes 2026 (opcional): data/sources/1001-filmes-2026.csv (numero,titulo,ano)
 // - Fallback opcional (filmes recentes sem registro no CSV do Oscar): OMDb API (Secret OMDB_API_KEY)
 //
 // Requisitos: Node.js 20+ e variável de ambiente TMDB_API_KEY (v3 API Key ou v4 Read Access Token).
-// Nunca coloque chaves diretamente neste arquivo!
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -22,13 +24,22 @@ const MIN_VOTE_COUNT = 400;
 const MAX_PAGES = 50;
 const BATCH_SIZE = 5;
 const BATCH_DELAY_MS = 250;
+const RESOLVE_BATCH_SIZE = 4;
+const RESOLVE_DELAY_MS = 260;
+
 const OUT_FILE = path.resolve(process.cwd(), 'data', 'top500.json');
+const SOURCES_DIR = path.resolve(process.cwd(), 'data', 'sources');
+const LIST_1001_CSV = path.join(SOURCES_DIR, '1001-filmes-2026.csv');
+const LIST_1001_CACHE = path.join(SOURCES_DIR, '1001-filmes-2026-resolved.json');
+const LIST_1001_UNMATCHED = path.join(SOURCES_DIR, '1001-filmes-2026-unmatched.json');
 
 const OSCAR_CSV_URL = 'https://raw.githubusercontent.com/DLu/oscar_data/main/oscars.csv';
 const FILM_AWARDS_CSV_URL = 'https://raw.githubusercontent.com/fluzao/film-awards-db/main/data/awards-db.csv';
 
 const API_KEY = (process.env.TMDB_API_KEY || '').trim();
 const OMDB_API_KEY = (process.env.OMDB_API_KEY || '').trim();
+// Defina false se quiser voltar a contar todas as categorias competitivas (incl. curtas)
+const OSCAR_MAIN_ONLY = true;
 
 if (!API_KEY) {
   console.error('Erro: defina a variável de ambiente TMDB_API_KEY (ou o Secret TMDB_API_KEY no GitHub).');
@@ -75,10 +86,20 @@ async function fetchJson(endpoint, params = {}, attempt = 1) {
   return res.json();
 }
 
+async function fileExists(filePath) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ==================== PARSER CSV (ZERO DEPENDÊNCIAS, AUTO-DELIMITADOR) ====================
 function detectDelimiter(headerLine) {
   let tabs = 0;
   let commas = 0;
+  let semis = 0;
   let inQuotes = false;
   for (let i = 0; i < headerLine.length; i++) {
     const ch = headerLine[i];
@@ -88,9 +109,12 @@ function detectDelimiter(headerLine) {
     } else if (!inQuotes) {
       if (ch === '\t') tabs++;
       else if (ch === ',') commas++;
+      else if (ch === ';') semis++;
     }
   }
-  return tabs > commas ? '\t' : ',';
+  if (tabs > commas && tabs > semis) return '\t';
+  if (semis > commas) return ';';
+  return ',';
 }
 
 function parseCsvRows(text) {
@@ -161,19 +185,241 @@ async function fetchText(url, label) {
   return res.text();
 }
 
+// ==================== RESOLUÇÃO DO CSV "1001 FILMES (EDIÇÃO 2026)" ====================
+function normalizeTitleForSearch(raw) {
+  return String(raw || '')
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/…/g, '...')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeTitleForCompare(raw) {
+  return normalizeTitleForSearch(raw)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function stripDiacritics(raw) {
+  return normalizeTitleForSearch(raw)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function scoreSearchCandidate(candidate, targetNorm, targetYear) {
+  const titles = [candidate.title, candidate.original_title]
+    .filter(Boolean)
+    .map(normalizeTitleForCompare);
+
+  const exactMatch = titles.includes(targetNorm);
+  const partialMatch = !exactMatch && titles.some((t) =>
+    t && targetNorm && (t.startsWith(targetNorm) || targetNorm.startsWith(t))
+  );
+
+  const candYear = candidate.release_date ? Number(String(candidate.release_date).slice(0, 4)) : null;
+  const yearDiff = (candYear && targetYear) ? Math.abs(candYear - targetYear) : 99;
+
+  if (!exactMatch && !partialMatch && yearDiff > 1) return -1;
+
+  let score = 0;
+  if (exactMatch) score += 100;
+  else if (partialMatch) score += 55;
+
+  if (yearDiff === 0) score += 60;
+  else if (yearDiff === 1) score += 35;
+  else if (yearDiff === 2) score += 10;
+  else score -= 40;
+
+  // Desempate sutil por relevância na TMDB
+  score += Math.min(20, Math.log10((candidate.vote_count || 0) + 1) * 5);
+  return score;
+}
+
+async function resolveSingle1001Movie(title, year) {
+  const cleanTitle = normalizeTitleForSearch(title);
+  const asciiTitle = stripDiacritics(title);
+  const targetNorm = normalizeTitleForCompare(title);
+
+  const attempts = [
+    { query: cleanTitle, year, language: 'en-US', include_adult: false },
+    { query: cleanTitle, language: 'en-US', include_adult: false }
+  ];
+  if (asciiTitle.toLowerCase() !== cleanTitle.toLowerCase()) {
+    attempts.push({ query: asciiTitle, year, language: 'en-US', include_adult: false });
+    attempts.push({ query: asciiTitle, language: 'en-US', include_adult: false });
+  }
+
+  let best = null;
+  let bestScore = -1;
+
+  for (const params of attempts) {
+    const data = await fetchJson('/search/movie', params);
+    const results = data?.results || [];
+    for (const c of results.slice(0, 10)) {
+      const s = scoreSearchCandidate(c, targetNorm, year);
+      if (s > bestScore) {
+        bestScore = s;
+        best = c;
+      }
+    }
+    if (bestScore >= 145) break; // Match exato + mesmo ano
+  }
+
+  if (!best || bestScore < 80) return null;
+
+  return {
+    tmdb_id: best.id,
+    matched_title: best.original_title || best.title,
+    matched_year: best.release_date ? Number(String(best.release_date).slice(0, 4)) : null,
+    score: Math.round(bestScore)
+  };
+}
+
+async function load1001ListMap() {
+  const byTmdbId = new Map();
+  let csvLoaded = false;
+  let totalInCsv = 0;
+  let resolvedCount = 0;
+  let unmatchedCount = 0;
+  let newlyResolved = 0;
+
+  if (!(await fileExists(LIST_1001_CSV))) {
+    console.log(`  1001 Filmes: arquivo não encontrado em ${LIST_1001_CSV} (pulando cruzamento).`);
+    return { byTmdbId, csvLoaded, totalInCsv, resolvedCount, unmatchedCount, newlyResolved };
+  }
+
+  const csvText = await fs.readFile(LIST_1001_CSV, 'utf-8');
+  const { items } = parseCsvRows(csvText);
+  csvLoaded = true;
+  totalInCsv = items.length;
+
+  let cache = {};
+  if (await fileExists(LIST_1001_CACHE)) {
+    try {
+      cache = JSON.parse(await fs.readFile(LIST_1001_CACHE, 'utf-8')) || {};
+    } catch {
+      cache = {};
+    }
+  }
+
+  const pending = [];
+  for (const row of items) {
+    const numero = Number(row.numero || row.number || 0) || null;
+    const titulo = String(row.titulo || row.title || '').trim();
+    const ano = Number(row.ano || row.year || 0) || null;
+    if (!titulo) continue;
+
+    const key = `${numero ?? ''}|${normalizeTitleForSearch(titulo)}|${ano ?? ''}`;
+    const cached = cache[key];
+    if (cached && (cached.tmdb_id || cached.status === 'unmatched')) {
+      if (cached.tmdb_id) {
+        byTmdbId.set(Number(cached.tmdb_id), { numero, titulo, ano });
+        resolvedCount++;
+      } else {
+        unmatchedCount++;
+      }
+    } else {
+      pending.push({ key, numero, titulo, ano });
+    }
+  }
+
+  if (pending.length > 0) {
+    console.log(`  1001 Filmes: resolvendo ${pending.length} títulos pendentes na TMDB (com cache)...`);
+    const unmatchedList = [];
+
+    for (let i = 0; i < pending.length; i += RESOLVE_BATCH_SIZE) {
+      const slice = pending.slice(i, i + RESOLVE_BATCH_SIZE);
+      await Promise.all(
+        slice.map(async (entry) => {
+          try {
+            const match = await resolveSingle1001Movie(entry.titulo, entry.ano);
+            if (match) {
+              cache[entry.key] = {
+                numero: entry.numero,
+                titulo: entry.titulo,
+                ano: entry.ano,
+                tmdb_id: match.tmdb_id,
+                matched_title: match.matched_title,
+                matched_year: match.matched_year,
+                score: match.score
+              };
+              byTmdbId.set(Number(match.tmdb_id), {
+                numero: entry.numero,
+                titulo: entry.titulo,
+                ano: entry.ano
+              });
+              resolvedCount++;
+              newlyResolved++;
+            } else {
+              cache[entry.key] = {
+                numero: entry.numero,
+                titulo: entry.titulo,
+                ano: entry.ano,
+                tmdb_id: null,
+                status: 'unmatched'
+              };
+              unmatchedCount++;
+              unmatchedList.push({ numero: entry.numero, titulo: entry.titulo, ano: entry.ano });
+            }
+          } catch (err) {
+            console.warn(`  Aviso ao buscar "${entry.titulo}" (${entry.ano}): ${err.message}`);
+          }
+        })
+      );
+
+      const done = Math.min(i + RESOLVE_BATCH_SIZE, pending.length);
+      if (done % 100 === 0 || done === pending.length) {
+        console.log(`    1001 Filmes progresso: ${done}/${pending.length}`);
+      }
+      await sleep(RESOLVE_DELAY_MS);
+    }
+
+    await fs.mkdir(SOURCES_DIR, { recursive: true });
+    await fs.writeFile(LIST_1001_CACHE, JSON.stringify(cache, null, 2), 'utf-8');
+    await fs.writeFile(LIST_1001_UNMATCHED, JSON.stringify(unmatchedList, null, 2), 'utf-8');
+  }
+
+  console.log(`  1001 Filmes: ${resolvedCount}/${totalInCsv} resolvidos (novos nesta execução: ${newlyResolved} | sem match: ${unmatchedCount}).`);
+  return { byTmdbId, csvLoaded, totalInCsv, resolvedCount, unmatchedCount, newlyResolved };
+}
+
 // ==================== CARGA DE PREMIAÇÕES ====================
 const EXCLUDED_OSCAR_CLASSES = new Set(['scitech', 'special']);
 const CANNES_EXCLUDE_REGEX = /(un\s*certain\s*regard|out\s+of\s+competition|hors\s+comp|midnight|cannes\s+premiere|special\s+screening|short\s*film|\bshort\b|cam[eé]ra\s*d['’]?or|cin[eé]fondation|la\s+cinef|classics|critics['’]?\s*week|directors['’]?\s*fortnight|acid|l['’]?[oœ]eil)/i;
+
+// Categorias principais do Oscar — inclui Melhor Elenco (Best Casting / Achievement in Casting, 98ª cerimônia em março/2026)
+const MAIN_OSCAR_CATEGORY_REGEX = /\b(best\s*picture|outstanding\s*picture|outstanding\s*production|unique\s*and\s*artistic\s*picture|directing|best\s*director|actor|actress|writing|screenplay|best\s*casting|achievement\s*in\s*casting|\bcasting\b|international\s*feature|foreign\s*language|animated\s*feature|documentary\s*(?:feature|\(feature\))|cinematography|film\s*editing|production\s*design|art\s*direction|costume\s*design|makeup\s*and\s*hairstyling|makeup|original\s*score|music\s*\(original\s*score\)|original\s*song|music\s*\(original\s*song\)|sound\b|sound\s*editing|sound\s*mixing|visual\s*effects|special\s*effects)\b/i;
+const SHORT_CATEGORY_REGEX = /\bshort\b/i;
 
 function normalizeImdbId(raw) {
   const id = String(raw || '').trim().toLowerCase();
   return /^tt\d+$/.test(id) ? id : null;
 }
 
+function isMainOscarRow(row) {
+  const cls = String(row.Class || '').trim().toLowerCase();
+  if (cls && EXCLUDED_OSCAR_CLASSES.has(cls)) return false;
+
+  if (!OSCAR_MAIN_ONLY) return true;
+
+  const cat = String(row.Category || '').trim();
+  const canon = String(row.CanonicalCategory || '').trim();
+  const combined = `${canon} | ${cat}`;
+
+  if (SHORT_CATEGORY_REGEX.test(combined)) return false;
+  return MAIN_OSCAR_CATEGORY_REGEX.test(combined);
+}
+
 async function loadOscarMap() {
   const map = new Map();
   let maxCeremony = 0;
   let loaded = false;
+  const includedCats = new Set();
+  const excludedCats = new Set();
 
   try {
     const text = await fetchText(OSCAR_CSV_URL, 'DLu/oscar_data');
@@ -182,8 +428,16 @@ async function loadOscarMap() {
     let rowsUsed = 0;
 
     for (const row of items) {
+      const catLabel = String(row.CanonicalCategory || row.Category || '').trim();
       const cls = String(row.Class || '').trim().toLowerCase();
       if (cls && EXCLUDED_OSCAR_CLASSES.has(cls)) continue;
+
+      if (!isMainOscarRow(row)) {
+        if (catLabel) excludedCats.add(catLabel);
+        continue;
+      }
+
+      if (catLabel) includedCats.add(catLabel);
 
       const ceremonyNum = Number(row.Ceremony || 0);
       if (Number.isFinite(ceremonyNum) && ceremonyNum > maxCeremony) {
@@ -206,7 +460,11 @@ async function loadOscarMap() {
     }
 
     loaded = true;
-    console.log(`  Oscar (DLu/oscar_data, delim=${delimLabel}): ${rowsUsed} linhas competitivas, ${map.size} filmes, até a ${maxCeremony}ª cerimônia.`);
+    console.log(`  Oscar (DLu/oscar_data, delim=${delimLabel}, mainOnly=${OSCAR_MAIN_ONLY}): ${rowsUsed} linhas, ${map.size} filmes, até a ${maxCeremony}ª cerimônia.`);
+    console.log(`  Oscar categorias INCLUÍDAS (${includedCats.size}): ${Array.from(includedCats).sort().join(' | ')}`);
+    if (excludedCats.size > 0) {
+      console.log(`  Oscar categorias EXCLUÍDAS (${excludedCats.size}): ${Array.from(excludedCats).sort().join(' | ')}`);
+    }
     if (maxCeremony > 0 && maxCeremony < 98) {
       console.warn(`  Aviso: DLu/oscar_data está na ${maxCeremony}ª cerimônia (antes da 98ª de março/2026).`);
     }
@@ -218,8 +476,8 @@ async function loadOscarMap() {
 }
 
 async function loadFilmAwardsDbMaps() {
-  const cannesMap = new Map(); // imdb_id -> { wins: number, years: Set<string> }
-  const globeMap = new Map();  // imdb_id -> { wins: number, noms: number }
+  const cannesMap = new Map();
+  const globeMap = new Map();
   let maxGlobeYear = 0;
   let maxCannesYear = 0;
   let loaded = false;
@@ -284,8 +542,6 @@ async function loadFilmAwardsDbMaps() {
   return { cannesMap, globeMap, loaded, maxGlobeYear, maxCannesYear };
 }
 
-// Fallback opcional para filmes recentes que ainda não entraram no CSV do Oscar.
-// Obs.: a string "Awards" da OMDb informa OU vitórias OU indicações do Oscar, nunca ambas juntas quando há vitória.
 async function fetchOmdbOscarFallback(imdbId) {
   if (!OMDB_API_KEY || !imdbId) return null;
   try {
@@ -406,10 +662,11 @@ function cleanBucket(list, metrics) {
 }
 
 async function main() {
-  console.log('1/4 Carregando bases de premiações (Oscar, Cannes e Golden Globe)...');
-  const [oscarData, filmAwardsData] = await Promise.all([
+  console.log('1/4 Carregando bases de premiações e lista 1001 Filmes (se presente)...');
+  const [oscarData, filmAwardsData, list1001] = await Promise.all([
     loadOscarMap(),
-    loadFilmAwardsDbMaps()
+    loadFilmAwardsDbMaps(),
+    load1001ListMap()
   ]);
 
   console.log(`2/4 Buscando lista dos ${TARGET_COUNT} melhores filmes (movie/top_rated)...`);
@@ -453,6 +710,7 @@ async function main() {
   const movies = [];
   const metrics = { channelsRemoved: 0, renamed: 0, deduped: 0 };
   let omdbFallbacksUsed = 0;
+  let in1001Count = 0;
 
   for (let i = 0; i < targetIds.length; i += BATCH_SIZE) {
     const slice = targetIds.slice(i, i + BATCH_SIZE);
@@ -504,7 +762,6 @@ async function main() {
 
         let awards = buildMovieAwards(imdbId, oscarData.map, filmAwardsData.cannesMap, filmAwardsData.globeMap);
 
-        // Fallback opcional via OMDb apenas se OMDB_API_KEY estiver configurada e o filme recente não tiver Oscar no CSV
         if (OMDB_API_KEY && imdbId && (year || 0) >= 2025 && !awards?.oscar) {
           const omdbOscar = await fetchOmdbOscarFallback(imdbId);
           if (omdbOscar) {
@@ -512,6 +769,9 @@ async function main() {
             omdbFallbacksUsed += 1;
           }
         }
+
+        const entry1001 = list1001.byTmdbId.get(Number(d.id)) || null;
+        if (entry1001) in1001Count++;
 
         const movieObj = {
           id: d.id,
@@ -535,6 +795,10 @@ async function main() {
         };
 
         if (awards) movieObj.awards = awards;
+        if (entry1001) {
+          movieObj.in_1001 = true;
+          movieObj.rank_1001 = entry1001.numero;
+        }
         return movieObj;
       })
     );
@@ -605,11 +869,19 @@ async function main() {
         withCannes,
         withGoldenGlobe,
         oscarLoaded: oscarData.loaded,
+        oscarMainOnly: OSCAR_MAIN_ONLY,
         oscarMaxCeremony: oscarData.maxCeremony || null,
         filmAwardsLoaded: filmAwardsData.loaded,
         cannesMaxYear: filmAwardsData.maxCannesYear || null,
         goldenGlobeMaxYear: filmAwardsData.maxGlobeYear || null,
         omdbFallbacksUsed
+      },
+      list1001: {
+        csvLoaded: list1001.csvLoaded,
+        totalInCsv: list1001.totalInCsv,
+        resolvedInTmdb: list1001.resolvedCount,
+        unmatched: list1001.unmatchedCount,
+        inTop500: in1001Count
       }
     },
     movies
@@ -622,7 +894,10 @@ async function main() {
   console.log(`Arquivo salvo: ${OUT_FILE}`);
   console.log(`Total de filmes mantidos: ${movies.length}`);
   console.log(`Principais países (sem perda): ${topCountries.map(([k, v]) => `${k}=${v}`).join(', ')}`);
-  console.log(`Premiações no Top 500: ${withAnyAward} filmes (Oscar: ${withOscar} | Cannes Comp. Oficial: ${withCannes} | Golden Globe cinema: ${withGoldenGlobe}${omdbFallbacksUsed ? ` | OMDb fallback: ${omdbFallbacksUsed}` : ''})`);
+  console.log(`Premiações no Top 500: ${withAnyAward} filmes (Oscar main=${OSCAR_MAIN_ONLY}: ${withOscar} | Cannes Comp. Oficial: ${withCannes} | Golden Globe cinema: ${withGoldenGlobe}${omdbFallbacksUsed ? ` | OMDb fallback: ${omdbFallbacksUsed}` : ''})`);
+  if (list1001.csvLoaded) {
+    console.log(`1001 Filmes (edição 2026) no Top 500: ${in1001Count} filmes.`);
+  }
   console.log(`Com assinatura no BR: ${withFlatrate} | Com alguma opção (incl. aluguel/compra): ${withAnyStream} | Sem opção listada: ${withoutAnyStream}`);
   console.log(`Limpeza de provedores: ${metrics.channelsRemoved} Channel/Canal removidos, ${metrics.renamed} padronizados, ${metrics.deduped} duplicatas mescladas.`);
 }

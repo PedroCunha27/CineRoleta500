@@ -1,10 +1,5 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-
-const execFileAsync = promisify(execFile);
 
 const API_KEY = (process.env.TMDB_API_KEY || '').trim();
 if (!API_KEY) {
@@ -15,34 +10,30 @@ if (!API_KEY) {
 const TMDB_API = 'https://api.themoviedb.org/3';
 const OSCARS_CSV_URL = 'https://raw.githubusercontent.com/DLu/oscar_data/main/oscars.csv';
 const AWARDS_CSV_URL = 'https://raw.githubusercontent.com/fluzao/film-awards-db/main/data/awards-db.csv';
-const LIST_1001_PDF_URL = 'https://www.matthewhunt.com/blog/text/1001movies2026.pdf';
 
 const DATA_DIR = path.resolve('data');
 const OUT_FILE = path.join(DATA_DIR, 'top500.json');
 const CACHE_FILE = path.join(DATA_DIR, 'title-id-cache.json');
 
+const CSV_1001_CANDIDATES = [
+  path.join(DATA_DIR, '1001-filmes-2026.csv'),
+  path.resolve('1001-filmes-2026.csv')
+];
+
 const CONCURRENCY = 5;
 const REQUEST_DELAY_MS = 140;
 
 const SPECIAL_1001_MAP = {
-  'DUNE I–II|2021': [{ title: 'Dune', year: 2021 }, { title: 'Dune: Part Two', year: 2024 }],
-  'DUNE I-II|2021': [{ title: 'Dune', year: 2021 }, { title: 'Dune: Part Two', year: 2024 }],
-  'DUNE I–II|2024': [{ title: 'Dune', year: 2021 }, { title: 'Dune: Part Two', year: 2024 }],
-  'DR. MABUSE, DER SPIELER PARTS 1 AND 2|1922': [{ title: 'Dr. Mabuse, the Gambler', year: 1922 }],
-  'IVAN THE TERRIBLE PARTS 1 AND 2|1944': [
-    { title: 'Ivan the Terrible, Part I', year: 1944 },
-    { title: 'Ivan the Terrible, Part II', year: 1958 }
-  ],
-  'OAKLAHOMA!|1955': [{ title: 'Oklahoma!', year: 1955 }],
-  'LA REGLE DU JEU|1939': [{ title: 'The Rules of the Game', year: 1939 }],
-  'A BOUT DE SOUFFLE|1959': [{ title: 'Breathless', year: 1960 }],
-  'LE VOYAGE DANS LA LUNE|1902': [{ title: 'A Trip to the Moon', year: 1902 }],
-  'THE BICYCLE THIEF|1948': [{ title: 'Bicycle Thieves', year: 1948 }],
   'KEEPER OF PROMISES|1962': [{ title: 'O Pagador de Promessas', year: 1962 }],
   'BARREN LIVES|1963': [{ title: 'Vidas Secas', year: 1963 }],
   'BLACK GOD, WHITE DEVIL|1964': [{ title: 'Deus e o Diabo na Terra do Sol', year: 1964 }],
   'EARTH ENTRANCED|1967': [{ title: 'Terra em Transe', year: 1967 }],
-  'LIMITE|1931': [{ title: 'Limite', year: 1931 }]
+  'LIMITE|1931': [{ title: 'Limite', year: 1931 }],
+  'LA REGLE DU JEU|1939': [{ title: 'The Rules of the Game', year: 1939 }],
+  'A BOUT DE SOUFFLE|1959': [{ title: 'Breathless', year: 1960 }],
+  'LE VOYAGE DANS LA LUNE|1902': [{ title: 'A Trip to the Moon', year: 1902 }],
+  'THE BICYCLE THIEF|1948': [{ title: 'Bicycle Thieves', year: 1948 }],
+  'OAKLAHOMA!|1955': [{ title: 'Oklahoma!', year: 1955 }]
 };
 
 const OSCAR_DETAIL_PT = {
@@ -89,8 +80,17 @@ const CANNES_PT = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function normText(s) {
+function cleanSearchQuery(s) {
   return String(s || '')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2026/g, '...')
+    .replace(/[\u2013\u2014]/g, '-')
+    .trim();
+}
+
+function normText(s) {
+  return cleanSearchQuery(s)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/gi, ' ')
@@ -111,6 +111,87 @@ function cleanProviders(list) {
     out.push({ id: p.provider_id, name: p.provider_name.trim(), logo_path: p.logo_path || null });
   }
   return out;
+}
+
+function detectDelimiter(text) {
+  const clean = text.replace(/^\uFEFF/, '');
+  const firstLineEnd = clean.search(/\r?\n/);
+  const headerLine = firstLineEnd === -1 ? clean : clean.slice(0, firstLineEnd);
+
+  const counts = { '\t': 0, ',': 0, ';': 0 };
+  let inQuotes = false;
+  for (let i = 0; i < headerLine.length; i++) {
+    const ch = headerLine[i];
+    if (ch === '"') {
+      if (inQuotes && headerLine[i + 1] === '"') i++;
+      else inQuotes = !inQuotes;
+    } else if (!inQuotes && Object.prototype.hasOwnProperty.call(counts, ch)) {
+      counts[ch] += 1;
+    }
+  }
+
+  let best = ',';
+  let max = -1;
+  for (const [delim, count] of Object.entries(counts)) {
+    if (count > max) {
+      max = count;
+      best = delim;
+    }
+  }
+  return best;
+}
+
+function parseCsv(text, forcedDelimiter = null) {
+  const clean = text.replace(/^\uFEFF/, '');
+  const delimiter = forcedDelimiter || detectDelimiter(clean);
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (clean[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === delimiter) {
+      row.push(field);
+      field = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
+      row.push(field);
+      field = '';
+      if (row.length > 1 || row[0] !== '') rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+
+  if (field.length || row.length) {
+    row.push(field);
+    if (row.length > 1 || row[0] !== '') rows.push(row);
+  }
+
+  if (rows.length === 0) return { delimiter, header: [], rows: [] };
+  const header = rows[0].map((h) => h.replace(/^\uFEFF/, '').trim());
+  const dataRows = rows.slice(1).map((cols) => {
+    const obj = {};
+    for (let i = 0; i < header.length; i++) obj[header[i]] = cols[i] ?? '';
+    return obj;
+  });
+
+  return { delimiter, header, rows: dataRows };
 }
 
 async function fetchText(url, retries = 3) {
@@ -151,50 +232,8 @@ async function tmdbGet(endpoint, params = {}, retries = 4) {
   throw new Error(`TMDB ${endpoint} excedeu tentativas`);
 }
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; }
-        else inQuotes = false;
-      } else {
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ',') {
-      row.push(field);
-      field = '';
-    } else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && text[i + 1] === '\n') i++;
-      row.push(field);
-      field = '';
-      if (row.length > 1 || row[0] !== '') rows.push(row);
-      row = [];
-    } else {
-      field += ch;
-    }
-  }
-  if (field.length || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  if (rows.length === 0) return [];
-  const header = rows[0].map((h) => h.replace(/^\uFEFF/, '').trim());
-  return rows.slice(1).map((cols) => {
-    const obj = {};
-    for (let i = 0; i < header.length; i++) obj[header[i]] = cols[i] ?? '';
-    return obj;
-  });
-}
-
 function classifyMainOscarCategory(canonical, rawCategory, cls) {
-  if (cls === 'SciTech') return null;
+  if (String(cls || '').trim() === 'SciTech') return null;
   const c = String(canonical || '').trim().toUpperCase();
   const r = String(rawCategory || '').trim().toUpperCase();
 
@@ -278,22 +317,45 @@ async function runPool(items, concurrency, fn) {
   return results;
 }
 
-async function extract1001Entries() {
-  const tmpPdf = path.join(os.tmpdir(), '1001movies2026.pdf');
-  const res = await fetch(LIST_1001_PDF_URL, { headers: { 'User-Agent': 'CineRoleta-GitHub-Action/1.0' } });
-  if (!res.ok) throw new Error(`PDF 1001 HTTP ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  await fs.writeFile(tmpPdf, buf);
-  const { stdout } = await execFileAsync('pdftotext', [tmpPdf, '-'], { maxBuffer: 10 * 1024 * 1024 });
+async function read1001FromCsv() {
+  let csvPath = null;
+  for (const candidate of CSV_1001_CANDIDATES) {
+    try {
+      await fs.access(candidate);
+      csvPath = candidate;
+      break;
+    } catch {
+      // continua procurando
+    }
+  }
+
+  if (!csvPath) {
+    throw new Error(`CSV não encontrado. Esperado em: ${CSV_1001_CANDIDATES.join(' ou ')}`);
+  }
+
+  const text = await fs.readFile(csvPath, 'utf8');
+  const { delimiter, header, rows } = parseCsv(text);
+  console.log(`CSV 1001 lido (${csvPath}): delimitador=${JSON.stringify(delimiter)}, colunas=[${header.join(', ')}], linhas=${rows.length}`);
+
+  const findCol = (names) => header.find((h) => names.includes(h.toLowerCase()));
+  const titleCol = findCol(['titulo', 'title']);
+  const yearCol = findCol(['ano', 'year']);
+  const idCol = findCol(['tmdb_id', 'tmdbid']);
+
+  if (!titleCol || !yearCol) {
+    throw new Error(`Colunas obrigatórias não encontradas no CSV 1001 (achei: ${header.join(', ')}).`);
+  }
 
   const entries = [];
   const seen = new Set();
-  const re = /([A-Z0-9][^()\n\r]{1,110}?)\s*\((\d{4})\)/g;
-  for (const match of stdout.replace(/\s+/g, ' ').matchAll(re)) {
-    const rawTitle = match[1].replace(/\bPage\s+\d+\b/gi, '').trim();
-    const year = Number(match[2]);
-    if (!rawTitle || year < 1895 || year > 2027) continue;
-    if (/1001 MOVIES YOU MUST SEE/i.test(rawTitle)) continue;
+
+  for (const row of rows) {
+    const rawTitle = String(row[titleCol] || '').trim();
+    const year = Number(String(row[yearCol] || '').trim());
+    const rawTmdbId = idCol ? Number(String(row[idCol] || '').trim()) : null;
+    const tmdbId = Number.isFinite(rawTmdbId) && rawTmdbId > 0 ? Math.trunc(rawTmdbId) : null;
+
+    if (!rawTitle || !Number.isFinite(year) || year < 1895 || year > 2027) continue;
 
     const overrideKey = `${rawTitle.toUpperCase()}|${year}`;
     const mapped = SPECIAL_1001_MAP[overrideKey] || [{ title: rawTitle, year }];
@@ -301,51 +363,73 @@ async function extract1001Entries() {
       const k = `${normText(item.title)}|${item.year}`;
       if (!seen.has(k)) {
         seen.add(k);
-        entries.push(item);
+        entries.push({ title: item.title, year: item.year, tmdbId });
       }
     }
   }
+
   return entries;
 }
 
 async function resolveTmdbBySearch(title, year, cache) {
   const key = `1001|${normText(title)}|${year}`;
-  if (Object.prototype.hasOwnProperty.call(cache, key)) return cache[key];
+  if (Object.prototype.hasOwnProperty.call(cache, key) && cache[key]) return cache[key];
 
   let best = null;
   const targetNorm = normText(title);
+  const cleanedTitle = cleanSearchQuery(title);
+  const noParensTitle = cleanedTitle.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const asciiTitle = cleanedTitle.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  const trySearch = async (useYear) => {
-    const params = { query: title, language: 'en-US', include_adult: 'false', page: 1 };
-    if (useYear) params.year = year;
+  const trySearch = async (queryText, useYear) => {
+    if (!queryText) return;
+    const params = { query: queryText, language: 'en-US', include_adult: 'false', page: 1 };
+    if (useYear) params.primary_release_year = year;
     const data = await tmdbGet('/search/movie', params);
     const list = data.results || [];
     for (const m of list) {
       const mYear = m.release_date ? Number(m.release_date.slice(0, 4)) : null;
       const yearDiff = mYear ? Math.abs(mYear - year) : 99;
       if (yearDiff > 2) continue;
-      const titleMatch = normText(m.title) === targetNorm || normText(m.original_title) === targetNorm;
-      const partialMatch = normText(m.title).includes(targetNorm) || targetNorm.includes(normText(m.title));
+
+      const tEn = normText(m.title);
+      const tOrig = normText(m.original_title);
+      const titleMatch = tEn === targetNorm || tOrig === targetNorm;
+      const partialMatch =
+        tEn.includes(targetNorm) || targetNorm.includes(tEn) ||
+        tOrig.includes(targetNorm) || targetNorm.includes(tOrig);
+
       const score =
         (titleMatch ? 100 : partialMatch ? 40 : 0) +
-        (yearDiff === 0 ? 50 : yearDiff === 1 ? 25 : 5) +
+        (yearDiff === 0 ? 80 : yearDiff === 1 ? 35 : 10) +
         Math.min(20, (m.popularity || 0) / 5);
+
       if (!best || score > best.score) best = { id: m.id, score };
     }
   };
 
-  await trySearch(true);
-  if (!best) await trySearch(false);
-  cache[key] = best ? best.id : null;
-  return cache[key];
+  await trySearch(cleanedTitle, true);
+  if (!best || best.score < 120) await trySearch(cleanedTitle, false);
+  if ((!best || best.score < 120) && noParensTitle !== cleanedTitle) {
+    await trySearch(noParensTitle, true);
+  }
+  if ((!best || best.score < 120) && asciiTitle !== cleanedTitle) {
+    await trySearch(asciiTitle, true);
+  }
+
+  if (best && best.score >= 80) {
+    cache[key] = best.id;
+    return best.id;
+  }
+  return null;
 }
 
 async function resolveTmdbByImdb(imdbId, cache) {
   const key = `imdb|${imdbId}`;
-  if (Object.prototype.hasOwnProperty.call(cache, key)) return cache[key];
+  if (Object.prototype.hasOwnProperty.call(cache, key) && cache[key]) return cache[key];
   const data = await tmdbGet(`/find/${encodeURIComponent(imdbId)}`, { external_source: 'imdb_id' });
   const id = data.movie_results?.[0]?.id || null;
-  cache[key] = id;
+  if (id) cache[key] = id;
   return id;
 }
 
@@ -358,9 +442,11 @@ async function main() {
   console.log('1/5 Buscando Top 500 TMDB…');
   const top500Ids = [];
   const top500Rank = new Map();
-  for (let p = 1; p <= 25; p++) {
+  for (let p = 1; p <= 30 && top500Ids.length < 500; p++) {
     const data = await tmdbGet('/movie/top_rated', { language: 'pt-BR', page: p });
-    for (const m of data.results || []) {
+    const results = data.results || [];
+    if (results.length === 0) break;
+    for (const m of results) {
       if (!top500Rank.has(m.id) && top500Ids.length < 500) {
         top500Ids.push(m.id);
         top500Rank.set(m.id, top500Ids.length);
@@ -368,23 +454,29 @@ async function main() {
     }
     await sleep(REQUEST_DELAY_MS);
   }
-  console.log(`Top 500 coletado: ${top500Ids.length} filmes.`);
+  console.log(`Top 500 coletado: ${top500Ids.length} filmes únicos.`);
 
   // 2) Oscar CSV (DLu/oscar_data)
   console.log('2/5 Baixando Oscar CSV (DLu/oscar_data)…');
-  const oscarByImdb = new Map(); // imdbId -> { mainCats: Set, wins, noms, details: [] }
+  const oscarByImdb = new Map();
   const oscarWinnerImdbs = new Set();
   try {
     const oscarText = await fetchText(OSCARS_CSV_URL);
-    const rows = parseCsv(oscarText);
+    const { delimiter, header, rows } = parseCsv(oscarText);
+    console.log(`Oscar CSV: delimitador=${JSON.stringify(delimiter)}, colunas=[${header.join(', ')}], linhas=${rows.length}`);
+
     for (const row of rows) {
-      if (row.Class === 'SciTech') continue;
-      const filmIds = String(row.FilmId || '').split('|').map((s) => s.trim()).filter((s) => /^tt\d+$/.test(s));
+      if (String(row.Class || '').trim() === 'SciTech') continue;
+      const filmIds = String(row.FilmId || '')
+        .split('|')
+        .map((s) => s.trim())
+        .filter((s) => /^tt\d+$/.test(s));
       if (filmIds.length === 0) continue;
-      const winner = String(row.Winner).toLowerCase() === 'true';
+
+      const winner = String(row.Winner || '').trim().toLowerCase() === 'true';
       const mainCat = classifyMainOscarCategory(row.CanonicalCategory, row.Category, row.Class);
       const label = translateOscarLabel(row.CanonicalCategory, row.Category, row.Class);
-      const year = String(row.Year || '').slice(0, 4);
+      const year = String(row.Year || '').trim().slice(0, 4);
       const nominee = String(row.Nominees || '').replace(/\|/g, ', ').trim();
 
       for (const imdbId of filmIds) {
@@ -410,23 +502,28 @@ async function main() {
     console.warn('AVISO: falha ao baixar Oscar CSV:', err.message);
   }
 
-  // 3) 1001 Filmes (edição 2026)
-  console.log('3/5 Baixando e extraindo 1001 Filmes (2026)…');
+  // 3) 1001 Filmes (CSV local)
+  console.log('3/5 Lendo 1001 Filmes do CSV local…');
   const ids1001 = new Set();
+  const unresolved1001 = [];
   try {
-    const entries1001 = await extract1001Entries();
-    console.log(`Entradas extraídas do PDF 1001: ${entries1001.length}`);
+    const entries1001 = await read1001FromCsv();
+    console.log(`Entradas carregadas do CSV 1001: ${entries1001.length}`);
     await runPool(entries1001, CONCURRENCY, async (item) => {
       try {
-        const id = await resolveTmdbBySearch(item.title, item.year, cache);
+        const id = item.tmdbId || await resolveTmdbBySearch(item.title, item.year, cache);
         if (id) ids1001.add(id);
+        else unresolved1001.push(`${item.title} (${item.year})`);
       } catch (err) {
-        console.warn(`Falha busca 1001 "${item.title}" (${item.year}):`, err.message);
+        unresolved1001.push(`${item.title} (${item.year}) [erro: ${err.message}]`);
       }
     });
     console.log(`1001 Filmes resolvidos na TMDB: ${ids1001.size}`);
+    if (unresolved1001.length > 0) {
+      console.warn(`Não resolvidos (${unresolved1001.length}): ${unresolved1001.slice(0, 25).join(' | ')}`);
+    }
   } catch (err) {
-    console.warn('AVISO: falha no PDF 1001; preservando IDs anteriores se existirem:', err.message);
+    console.warn('AVISO: falha no CSV 1001; preservando IDs anteriores se existirem:', err.message);
     for (const m of prevCatalog.movies || []) {
       if (Array.isArray(m.sources) && m.sources.includes('1001')) ids1001.add(m.id);
     }
@@ -449,6 +546,7 @@ async function main() {
         console.warn(`Falha /find ${imdbId}:`, err.message);
       }
     });
+    console.log(`Oscar resolvidos na TMDB: ${idsOscarMain.size}`);
   } else {
     for (const m of prevCatalog.movies || []) {
       if (Array.isArray(m.sources) && m.sources.includes('oscar')) {
@@ -468,7 +566,9 @@ async function main() {
   const globeByImdb = new Map();
   try {
     const awardsText = await fetchText(AWARDS_CSV_URL);
-    const rows = parseCsv(awardsText);
+    const { delimiter, rows } = parseCsv(awardsText);
+    console.log(`Awards DB CSV: delimitador=${JSON.stringify(delimiter)}, linhas=${rows.length}`);
+
     const addRow = (map, key, row, label) => {
       if (!key) return;
       if (!map.has(key)) map.set(key, { wins: 0, noms: 0, details: [], seen: new Set() });
@@ -479,7 +579,12 @@ async function main() {
       e.seen.add(dk);
       e.noms += 1;
       if (isWin) e.wins += 1;
-      e.details.push({ category: label, year: row.ceremony_year || '', winner: isWin, nominee: (row.nominees || '').replace(/\|/g, ', ') });
+      e.details.push({
+        category: label,
+        year: row.ceremony_year || '',
+        winner: isWin,
+        nominee: (row.nominees || '').replace(/\|/g, ', ')
+      });
     };
 
     for (const row of rows) {

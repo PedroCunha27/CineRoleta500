@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinerolete-500-shell-v9';
+const CACHE_NAME = 'cinerolete-500-shell-v10';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ const SHELL_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/favicon.svg'
+  './icons/favicon.svg',
+  './icons/awards/oscar.svg',
+  './icons/awards/cannes.svg',
+  './icons/awards/golden-globe.svg'
 ];
 
 self.addEventListener('install', (event) => {

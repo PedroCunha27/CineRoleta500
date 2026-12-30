@@ -1,0 +1,4649 @@
+[
+  {
+    "numero": 13,
+    "titulo": "Anatomy of a Fall",
+    "ano": 2023,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 915935,
+        "title": "Anatomia de uma Queda",
+        "original_title": "Anatomie d'une chute",
+        "release_year": 2023,
+        "popularity": 13.4362,
+        "score": 86.3
+      }
+    ]
+  },
+  {
+    "numero": 14,
+    "titulo": "RRR",
+    "ano": 2022,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 579974,
+        "title": "RRR: Revolta, Rebelião, Revolução",
+        "original_title": "రౌద్రం రణం రుధిరం",
+        "release_year": 2022,
+        "popularity": 12.5933,
+        "score": 126.3
+      }
+    ]
+  },
+  {
+    "numero": 21,
+    "titulo": "Lovers Rock",
+    "ano": 2020,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 113089,
+        "title": "The Story of Lovers Rock",
+        "original_title": "The Story of Lovers Rock",
+        "release_year": 2011,
+        "popularity": 0.4517,
+        "score": 40
+      },
+      {
+        "tmdb_id": 341225,
+        "title": "情人石",
+        "original_title": "情人石",
+        "release_year": 1964,
+        "popularity": 0.4633,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "numero": 22,
+    "titulo": "Portrait of a Lady on Fire",
+    "ano": 2019,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 531428,
+        "title": "Retrato de uma Jovem em Chamas",
+        "original_title": "Portrait de la jeune fille en feu",
+        "release_year": 2019,
+        "popularity": 15.4016,
+        "score": 86.5
+      }
+    ]
+  },
+  {
+    "numero": 24,
+    "titulo": "Parasite",
+    "ano": 2019,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1493942,
+        "title": "Parasites",
+        "original_title": "Parasites",
+        "release_year": 2019,
+        "popularity": 0.7079,
+        "score": 120.1
+      },
+      {
+        "tmdb_id": 496243,
+        "title": "Parasita",
+        "original_title": "기생충",
+        "release_year": 2019,
+        "popularity": 49.1931,
+        "score": 89.9
+      },
+      {
+        "tmdb_id": 1100466,
+        "title": "封印映像44 寄生虫",
+        "original_title": "封印映像44 寄生虫",
+        "release_year": 2019,
+        "popularity": 0.2326,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 34,
+    "titulo": "Son of Saul",
+    "ano": 2015,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 336050,
+        "title": "Filho de Saul",
+        "original_title": "Saul fia",
+        "release_year": 2015,
+        "popularity": 2.5121,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 38,
+    "titulo": "Blue Is the Warmest Color",
+    "ano": 2013,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 152584,
+        "title": "Azul É A Cor Mais Quente",
+        "original_title": "La Vie d'Adèle - Chapitres 1 et 2",
+        "release_year": 2013,
+        "popularity": 5.9737,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 39,
+    "titulo": "The Great Beauty",
+    "ano": 2013,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 179144,
+        "title": "A Grande Beleza",
+        "original_title": "La grande bellezza",
+        "release_year": 2013,
+        "popularity": 4.1933,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 44,
+    "titulo": "Nostalgia for the Light",
+    "ano": 2010,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 72721,
+        "title": "Nostalgia da Luz",
+        "original_title": "Nostalgia de la luz",
+        "release_year": 2010,
+        "popularity": 1.1555,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 47,
+    "titulo": "Let the Right One In",
+    "ano": 2008,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 13310,
+        "title": "Deixa Ela Entrar",
+        "original_title": "Låt den rätte komma in",
+        "release_year": 2008,
+        "popularity": 6.2231,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 51,
+    "titulo": "Paranormal Activity",
+    "ano": 2007,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 23827,
+        "title": "Atividade Paranormal",
+        "original_title": "Paranormal Activity",
+        "release_year": 2009,
+        "popularity": 7.1621,
+        "score": 120.7
+      },
+      {
+        "tmdb_id": 1592452,
+        "title": "Atividade Paranormal 8",
+        "original_title": "Paranormal Activity",
+        "release_year": 2027,
+        "popularity": 3.7477,
+        "score": 100.4
+      },
+      {
+        "tmdb_id": 1234414,
+        "title": "Paranormal Activity",
+        "original_title": "Paranormal Activity",
+        "release_year": 2024,
+        "popularity": 0.1294,
+        "score": 100
+      }
+    ]
+  },
+  {
+    "numero": 52,
+    "titulo": "The Lives of Others",
+    "ano": 2006,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 582,
+        "title": "A Vida dos Outros",
+        "original_title": "Das Leben der Anderen",
+        "release_year": 2006,
+        "popularity": 9.526,
+        "score": 86
+      }
+    ]
+  },
+  {
+    "numero": 53,
+    "titulo": "Pan’s Labyrinth",
+    "ano": 2006,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1417,
+        "title": "O Labirinto do Fauno",
+        "original_title": "El laberinto del fauno",
+        "release_year": 2006,
+        "popularity": 13.0436,
+        "score": 86.3
+      }
+    ]
+  },
+  {
+    "numero": 55,
+    "titulo": "Downfall",
+    "ano": 2004,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 613,
+        "title": "A Queda! As Últimas Horas de Hitler",
+        "original_title": "Der Untergang",
+        "release_year": 2004,
+        "popularity": 7.4348,
+        "score": 85.7
+      },
+      {
+        "tmdb_id": 94302,
+        "title": "Tod im Führerbunker - Die Geschichte von Hitlers Untergang",
+        "original_title": "Tod im Führerbunker - Die Geschichte von Hitlers Untergang",
+        "release_year": 2004,
+        "popularity": 1.208,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 57,
+    "titulo": "Head-On",
+    "ano": 2004,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 363,
+        "title": "Contra a Parede",
+        "original_title": "Gegen die Wand",
+        "release_year": 2004,
+        "popularity": 2.5816,
+        "score": 85.3
+      },
+      {
+        "tmdb_id": 1737917,
+        "title": "All The Films I Wanna Make, I Make In My Head",
+        "original_title": "All The Films I Wanna Make, I Make In My Head",
+        "release_year": 2004,
+        "popularity": 0.0844,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 63,
+    "titulo": "City of God",
+    "ano": 2002,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 598,
+        "title": "Cidade de Deus",
+        "original_title": "Cidade de Deus",
+        "release_year": 2002,
+        "popularity": 15.0905,
+        "score": 86.5
+      }
+    ]
+  },
+  {
+    "numero": 65,
+    "titulo": "Russian Ark",
+    "ano": 2002,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 16646,
+        "title": "Arca Russa",
+        "original_title": "Русский ковчег",
+        "release_year": 2002,
+        "popularity": 3.4591,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 66,
+    "titulo": "Spirited Away",
+    "ano": 2001,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 129,
+        "title": "A Viagem de Chihiro",
+        "original_title": "千と千尋の神隠し",
+        "release_year": 2001,
+        "popularity": 46.6752,
+        "score": 89.7
+      },
+      {
+        "tmdb_id": 535075,
+        "title": "千と千尋の神隠し 公開直前スペシャル！",
+        "original_title": "千と千尋の神隠し 公開直前スペシャル！",
+        "release_year": 2001,
+        "popularity": 1.8752,
+        "score": 80.2
+      }
+    ]
+  },
+  {
+    "numero": 68,
+    "titulo": "Crouching Tiger, Hidden Dragon",
+    "ano": 2000,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1535928,
+        "title": "The Making of 'Crouching Tiger, Hidden Dragon'",
+        "original_title": "The Making of 'Crouching Tiger, Hidden Dragon'",
+        "release_year": 2000,
+        "popularity": 0.4892,
+        "score": 120
+      },
+      {
+        "tmdb_id": 146,
+        "title": "O Tigre e o Dragão",
+        "original_title": "卧虎藏龍",
+        "release_year": 2000,
+        "popularity": 20.9622,
+        "score": 87.1
+      }
+    ]
+  },
+  {
+    "numero": 73,
+    "titulo": "The Gleaners and I",
+    "ano": 2000,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 44379,
+        "title": "Os Catadores e Eu",
+        "original_title": "Les Glaneurs et la Glaneuse",
+        "release_year": 2000,
+        "popularity": 2.4595,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 75,
+    "titulo": "All About My Mother",
+    "ano": 1999,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 99,
+        "title": "Tudo Sobre Minha Mãe",
+        "original_title": "Todo sobre mi madre",
+        "release_year": 1999,
+        "popularity": 4.3932,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 77,
+    "titulo": "Audition",
+    "ano": 1999,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 29545,
+        "title": "Auditions from Beyond",
+        "original_title": "Auditions from Beyond",
+        "release_year": 1999,
+        "popularity": 0.5924,
+        "score": 120.1
+      }
+    ]
+  },
+  {
+    "numero": 83,
+    "titulo": "Ring",
+    "ano": 1998,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 9706,
+        "title": "Ring: Espiral",
+        "original_title": "らせん",
+        "release_year": 1998,
+        "popularity": 4.2239,
+        "score": 125.4
+      },
+      {
+        "tmdb_id": 37536,
+        "title": "Ringmaster",
+        "original_title": "Ringmaster",
+        "release_year": 1998,
+        "popularity": 1.8949,
+        "score": 125.2
+      },
+      {
+        "tmdb_id": 1376880,
+        "title": "Ringa Mania",
+        "original_title": "Ringa Mania",
+        "release_year": 1998,
+        "popularity": 1.3749,
+        "score": 120.1
+      }
+    ]
+  },
+  {
+    "numero": 84,
+    "titulo": "The Celebration",
+    "ano": 1998,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 309,
+        "title": "Festa de Família",
+        "original_title": "Festen",
+        "release_year": 1998,
+        "popularity": 5.1077,
+        "score": 85.5
+      },
+      {
+        "tmdb_id": 23940,
+        "title": "Andrew Lloyd Webber: The Royal Albert Hall Celebration",
+        "original_title": "Andrew Lloyd Webber: The Royal Albert Hall Celebration",
+        "release_year": 1998,
+        "popularity": 0.6229,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 87,
+    "titulo": "Run Lola Run",
+    "ano": 1998,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 104,
+        "title": "Corra, Lola, Corra",
+        "original_title": "Lola rennt",
+        "release_year": 1998,
+        "popularity": 6.6419,
+        "score": 85.7
+      }
+    ]
+  },
+  {
+    "numero": 89,
+    "titulo": "Taste of Cherry",
+    "ano": 1997,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 30020,
+        "title": "Gosto de Cereja",
+        "original_title": "طعم گيلاس",
+        "release_year": 1997,
+        "popularity": 4.8258,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 92,
+    "titulo": "Open Your Eyes",
+    "ano": 1997,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1902,
+        "title": "Preso na Escuridão",
+        "original_title": "Abre los ojos",
+        "release_year": 1997,
+        "popularity": 3.7958,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 105,
+    "titulo": "Three Lives and Only One Death",
+    "ano": 1996,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 55049,
+        "title": "Três Vidas & Uma Só Morte",
+        "original_title": "Trois vies et une seule mort",
+        "release_year": 1996,
+        "popularity": 1.557,
+        "score": 80.2
+      }
+    ]
+  },
+  {
+    "numero": 109,
+    "titulo": "Zero Kelvin",
+    "ano": 1995,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 85589,
+        "title": "Zero Kelvin - Sem Limites",
+        "original_title": "Kjærlighetens kjøtere",
+        "release_year": 1995,
+        "popularity": 0.7507,
+        "score": 120.1
+      }
+    ]
+  },
+  {
+    "numero": 116,
+    "titulo": "Cyclo",
+    "ano": 1995,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 36266,
+        "title": "Entre a Inocência e o Crime",
+        "original_title": "Xích lô",
+        "release_year": 1995,
+        "popularity": 4.1966,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 117,
+    "titulo": "Dilwale Dulhania Le Jayenge",
+    "ano": 1995,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 19404,
+        "title": "Dilwale vai levar a noiva",
+        "original_title": "दिलवाले दुल्हनिया ले जायेंगे",
+        "release_year": 1995,
+        "popularity": 9.3904,
+        "score": 85.9
+      }
+    ]
+  },
+  {
+    "numero": 118,
+    "titulo": "Underground",
+    "ano": 1995,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11902,
+        "title": "Underground - Mentiras de Guerra",
+        "original_title": "Подземље",
+        "release_year": 1995,
+        "popularity": 4.5718,
+        "score": 125.5
+      },
+      {
+        "tmdb_id": 106603,
+        "title": "Notas de Um Subsolo",
+        "original_title": "Notes from Underground",
+        "release_year": 1995,
+        "popularity": 0.6726,
+        "score": 120.1
+      },
+      {
+        "tmdb_id": 82155,
+        "title": "Hell Bento: Uncovering the Japanese Underground",
+        "original_title": "Hell Bento: Uncovering the Japanese Underground",
+        "release_year": 1995,
+        "popularity": 0.2208,
+        "score": 120
+      }
+    ]
+  },
+  {
+    "numero": 119,
+    "titulo": "The White Balloon",
+    "ano": 1995,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 46785,
+        "title": "O Balão Branco",
+        "original_title": "بادکنک سفید",
+        "release_year": 1995,
+        "popularity": 2.2981,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 125,
+    "titulo": "The Kingdom",
+    "ano": 1994,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 605348,
+        "title": "The Kingdom of Zydeco",
+        "original_title": "The Kingdom of Zydeco",
+        "release_year": 1994,
+        "popularity": 0.3115,
+        "score": 120
+      },
+      {
+        "tmdb_id": 109526,
+        "title": "クレヨンしんちゃん ブリブリ王国の秘宝",
+        "original_title": "クレヨンしんちゃん ブリブリ王国の秘宝",
+        "release_year": 1994,
+        "popularity": 5.3256,
+        "score": 85.5
+      },
+      {
+        "tmdb_id": 22137,
+        "title": "O Reino",
+        "original_title": "Riget",
+        "release_year": 1994,
+        "popularity": 2.5977,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 126,
+    "titulo": "Chungking Express",
+    "ano": 1994,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11104,
+        "title": "Amores Expressos",
+        "original_title": "重慶森林",
+        "release_year": 1994,
+        "popularity": 16.1958,
+        "score": 86.6
+      }
+    ]
+  },
+  {
+    "numero": 127,
+    "titulo": "Dear Diary",
+    "ano": 1993,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 25403,
+        "title": "Caro Diário",
+        "original_title": "Caro diario",
+        "release_year": 1993,
+        "popularity": 2.0069,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 129,
+    "titulo": "Through the Olive Trees",
+    "ano": 1994,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 47104,
+        "title": "Através das Oliveiras",
+        "original_title": "زیر درختان زیتون",
+        "release_year": 1994,
+        "popularity": 3.3528,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 138,
+    "titulo": "Three Colours: Red",
+    "ano": 1994,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 110,
+        "title": "A Fraternidade é Vermelha",
+        "original_title": "Trois couleurs : Rouge",
+        "release_year": 1994,
+        "popularity": 5.9021,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 142,
+    "titulo": "Wild Reeds",
+    "ano": 1994,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26933,
+        "title": "Rosas Selvagens",
+        "original_title": "Les Roseaux sauvages",
+        "release_year": 1994,
+        "popularity": 1.5211,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 147,
+    "titulo": "The Wedding Banquet",
+    "ano": 1993,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 9261,
+        "title": "O Banquete de Casamento",
+        "original_title": "囍宴",
+        "release_year": 1993,
+        "popularity": 4.6898,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 150,
+    "titulo": "Farewell My Concubine",
+    "ano": 1993,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10997,
+        "title": "Adeus, Minha Concubina",
+        "original_title": "霸王别姬",
+        "release_year": 1993,
+        "popularity": 19.3673,
+        "score": 86.9
+      }
+    ]
+  },
+  {
+    "numero": 151,
+    "titulo": "Three Colours: Blue",
+    "ano": 1993,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 108,
+        "title": "A Liberdade é Azul",
+        "original_title": "Trois couleurs : Bleu",
+        "release_year": 1993,
+        "popularity": 5.788,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 154,
+    "titulo": "The Blue Kite",
+    "ano": 1993,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 44162,
+        "title": "O Sonho Azul",
+        "original_title": "蓝风筝",
+        "release_year": 1994,
+        "popularity": 2.4232,
+        "score": 50.2
+      }
+    ]
+  },
+  {
+    "numero": 155,
+    "titulo": "The Puppetmaster",
+    "ano": 1993,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 96712,
+        "title": "Mestre das Marionetes",
+        "original_title": "戲夢人生",
+        "release_year": 1993,
+        "popularity": 2.3406,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 158,
+    "titulo": "Man Bites Dog",
+    "ano": 1992,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10086,
+        "title": "Aconteceu Perto da Sua Casa",
+        "original_title": "C'est arrivé près de chez vous",
+        "release_year": 1992,
+        "popularity": 2.1332,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 161,
+    "titulo": "A Tale of Winter",
+    "ano": 1992,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10241,
+        "title": "Conto de Inverno",
+        "original_title": "Conte d'hiver",
+        "release_year": 1992,
+        "popularity": 2.3647,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 168,
+    "titulo": "Raise the Red Lantern",
+    "ano": 1991,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10404,
+        "title": "Lanternas Vermelhas",
+        "original_title": "大红灯笼高高挂",
+        "release_year": 1991,
+        "popularity": 7.1329,
+        "score": 85.7
+      }
+    ]
+  },
+  {
+    "numero": 170,
+    "titulo": "The Double Life of Véronique",
+    "ano": 1991,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1600,
+        "title": "A Dupla Vida de Véronique",
+        "original_title": "La Double Vie de Véronique",
+        "release_year": 1991,
+        "popularity": 3.7189,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 176,
+    "titulo": "Once Upon a Time in China",
+    "ano": 1991,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10617,
+        "title": "Era Uma Vez na China",
+        "original_title": "黃飛鴻",
+        "release_year": 1991,
+        "popularity": 7.597,
+        "score": 85.8
+      }
+    ]
+  },
+  {
+    "numero": 179,
+    "titulo": "A Brighter Summer Day",
+    "ano": 1991,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 15804,
+        "title": "Um Dia Quente de Verão",
+        "original_title": "牯嶺街少年殺人事件",
+        "release_year": 1991,
+        "popularity": 7.7178,
+        "score": 85.8
+      }
+    ]
+  },
+  {
+    "numero": 193,
+    "titulo": "No Fear, No Die",
+    "ano": 1990,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 97041,
+        "title": "Dane-se a Morte",
+        "original_title": "S'en fout la mort",
+        "release_year": 1990,
+        "popularity": 0.9637,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 195,
+    "titulo": "A City of Sadness",
+    "ano": 1989,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 49982,
+        "title": "A Cidade das Tristezas",
+        "original_title": "悲情城市",
+        "release_year": 1989,
+        "popularity": 4.2162,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 200,
+    "titulo": "The Asthenic Syndrome",
+    "ano": 1989,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 97039,
+        "title": "Síndrome Astênica",
+        "original_title": "Астенический синдром",
+        "release_year": 1989,
+        "popularity": 1.3397,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 202,
+    "titulo": "The Killer",
+    "ano": 1989,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 436083,
+        "title": "Teenage Mutant Ninja Turtles: Case of the Killer Pizzas",
+        "original_title": "Teenage Mutant Ninja Turtles: Case of the Killer Pizzas",
+        "release_year": 1989,
+        "popularity": 0.6612,
+        "score": 120.1
+      },
+      {
+        "tmdb_id": 10835,
+        "title": "O Matador",
+        "original_title": "喋血雙雄",
+        "release_year": 1989,
+        "popularity": 6.3415,
+        "score": 85.6
+      },
+      {
+        "tmdb_id": 31606,
+        "title": "Entrega Mortal",
+        "original_title": "The Package",
+        "release_year": 1989,
+        "popularity": 3.0148,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 216,
+    "titulo": "Dekalog",
+    "ano": 1989,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 51110,
+        "title": "Decálogo, quatro",
+        "original_title": "Dekalog, cztery",
+        "release_year": 1989,
+        "popularity": 2.5242,
+        "score": 125.3
+      },
+      {
+        "tmdb_id": 118663,
+        "title": "Decálogo, três",
+        "original_title": "Dekalog, trzy",
+        "release_year": 1989,
+        "popularity": 2.2633,
+        "score": 125.2
+      },
+      {
+        "tmdb_id": 118665,
+        "title": "Decálogo, cinco",
+        "original_title": "Dekalog, pięć",
+        "release_year": 1989,
+        "popularity": 1.7258,
+        "score": 125.2
+      }
+    ]
+  },
+  {
+    "numero": 219,
+    "titulo": "Grave of the Fireflies",
+    "ano": 1988,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 12477,
+        "title": "Túmulo dos Vagalumes",
+        "original_title": "火垂るの墓",
+        "release_year": 1988,
+        "popularity": 0.0185,
+        "score": 85
+      }
+    ]
+  },
+  {
+    "numero": 222,
+    "titulo": "A Tale of the Wind",
+    "ano": 1988,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 316387,
+        "title": "The Wind in the Willows: A Tale of Two Toads",
+        "original_title": "The Wind in the Willows: A Tale of Two Toads",
+        "release_year": 1989,
+        "popularity": 0.6264,
+        "score": 45.1
+      },
+      {
+        "tmdb_id": 97035,
+        "title": "Uma História do Vento",
+        "original_title": "Une histoire de vent",
+        "release_year": 1989,
+        "popularity": 0.4081,
+        "score": 45
+      }
+    ]
+  },
+  {
+    "numero": 228,
+    "titulo": "The Vanishing",
+    "ano": 1988,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 8740,
+        "title": "O Silêncio do Lago",
+        "original_title": "Spoorloos",
+        "release_year": 1988,
+        "popularity": 15.5471,
+        "score": 86.6
+      },
+      {
+        "tmdb_id": 1172278,
+        "title": "Lenyapnya Ilmu Misteri",
+        "original_title": "Lenyapnya Ilmu Misteri",
+        "release_year": 1988,
+        "popularity": 0.3797,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 229,
+    "titulo": "Women on the Verge of a Nervous Breakdown",
+    "ano": 1988,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 4203,
+        "title": "Mulheres à Beira de um Ataque de Nervos",
+        "original_title": "Mujeres al borde de un ataque de nervios",
+        "release_year": 1988,
+        "popularity": 2.2416,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 234,
+    "titulo": "Red Sorghum",
+    "ano": 1988,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42006,
+        "title": "Sorgo Vermelho",
+        "original_title": "红高粱",
+        "release_year": 1988,
+        "popularity": 4.1668,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 239,
+    "titulo": "Babette’s Feast",
+    "ano": 1987,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11832,
+        "title": "A Festa de Babette",
+        "original_title": "Babettes gæstebud",
+        "release_year": 1987,
+        "popularity": 3.5668,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 242,
+    "titulo": "A Chinese Ghost Story",
+    "ano": 1987,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 30421,
+        "title": "Uma História Chinesa de Fantasmas",
+        "original_title": "倩女幽魂",
+        "release_year": 1987,
+        "popularity": 5.0453,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 245,
+    "titulo": "Wings of Desire",
+    "ano": 1987,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 144,
+        "title": "Asas do Desejo",
+        "original_title": "Der Himmel über Berlin",
+        "release_year": 1987,
+        "popularity": 5.1459,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 246,
+    "titulo": "Project A: Part II",
+    "ano": 1987,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 21521,
+        "title": "Projeto China 2: A Vingança",
+        "original_title": "A計劃續集",
+        "release_year": 1987,
+        "popularity": 4.7204,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 250,
+    "titulo": "The Horse Thief",
+    "ano": 1986,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42018,
+        "title": "O Ladrão de Cavalos",
+        "original_title": "盗马贼",
+        "release_year": 1986,
+        "popularity": 1.1152,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 258,
+    "titulo": "Peking Opera Blues",
+    "ano": 1986,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 39776,
+        "title": "Sonhos da Ópera de Pequim",
+        "original_title": "刀馬旦",
+        "release_year": 1986,
+        "popularity": 3.4167,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 259,
+    "titulo": "The Decline of the American Empire",
+    "ano": 1986,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 18499,
+        "title": "O Declínio do Império Americano",
+        "original_title": "Le Déclin de l'empire américain",
+        "release_year": 1986,
+        "popularity": 0.7905,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 272,
+    "titulo": "Vagabond",
+    "ano": 1985,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 67021,
+        "title": "The Young Vagabond",
+        "original_title": "少年蘇乞兒",
+        "release_year": 1985,
+        "popularity": 1.0249,
+        "score": 120.1
+      },
+      {
+        "tmdb_id": 44018,
+        "title": "Os Renegados",
+        "original_title": "Sans toit ni loi",
+        "release_year": 1985,
+        "popularity": 2.4438,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 232043,
+        "title": "الصعاليك",
+        "original_title": "الصعاليك",
+        "release_year": 1985,
+        "popularity": 0.4659,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 281,
+    "titulo": "Come and See",
+    "ano": 1985,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 25237,
+        "title": "Vá e Veja",
+        "original_title": "Иди и смотри",
+        "release_year": 1985,
+        "popularity": 10.2054,
+        "score": 86
+      },
+      {
+        "tmdb_id": 725554,
+        "title": "Рассказ о фильме «Иди и смотри»",
+        "original_title": "Рассказ о фильме «Иди и смотри»",
+        "release_year": 1985,
+        "popularity": 1.0466,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 283,
+    "titulo": "The Time to Live and the Time to Die",
+    "ano": 1985,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 45999,
+        "title": "Um Tempo para Viver, um Tempo para Morrer",
+        "original_title": "童年往事",
+        "release_year": 1985,
+        "popularity": 3.2087,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 302,
+    "titulo": "The 4th Man",
+    "ano": 1983,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 29140,
+        "title": "O Quarto Homem",
+        "original_title": "De vierde man",
+        "release_year": 1983,
+        "popularity": 1.1351,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 305,
+    "titulo": "The Ballad of Narayama",
+    "ano": 1983,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42113,
+        "title": "A Balada de Narayama",
+        "original_title": "楢山節考",
+        "release_year": 1983,
+        "popularity": 4.0901,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 313,
+    "titulo": "A Question of Silence",
+    "ano": 1982,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 96529,
+        "title": "Uma Questão de Silêncio",
+        "original_title": "De stilte rond Christine M.",
+        "release_year": 1982,
+        "popularity": 0.5406,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 314,
+    "titulo": "The Night of the Shooting Stars",
+    "ano": 1982,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42130,
+        "title": "A Noite de São Lourenço",
+        "original_title": "La notte di San Lorenzo",
+        "release_year": 1982,
+        "popularity": 1.0457,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 315,
+    "titulo": "Fanny and Alexander",
+    "ano": 1982,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5961,
+        "title": "Fanny & Alexander",
+        "original_title": "Fanny och Alexander",
+        "release_year": 1982,
+        "popularity": 4.7327,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 322,
+    "titulo": "The Road",
+    "ano": 1982,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1062318,
+        "title": "The Road to Patriation",
+        "original_title": "The Road to Patriation",
+        "release_year": 1982,
+        "popularity": 0.5014,
+        "score": 120.1
+      },
+      {
+        "tmdb_id": 767464,
+        "title": "On the Road to Hollywood",
+        "original_title": "On the Road to Hollywood",
+        "release_year": 1982,
+        "popularity": 0.2658,
+        "score": 120
+      },
+      {
+        "tmdb_id": 52556,
+        "title": "O Caminho",
+        "original_title": "Yol",
+        "release_year": 1982,
+        "popularity": 2.1181,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 324,
+    "titulo": "Too Early / Too Late",
+    "ano": 1981,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 97032,
+        "title": "Cedo Demais/Tarde Demais",
+        "original_title": "Trop tôt, trop tard",
+        "release_year": 1982,
+        "popularity": 0.6254,
+        "score": 45.1
+      },
+      {
+        "tmdb_id": 1287888,
+        "title": "מוקדם מדי לשתוק, מאוחר מדי לשיר",
+        "original_title": "מוקדם מדי לשתוק, מאוחר מדי לשיר",
+        "release_year": 1995,
+        "popularity": 0.3074,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "numero": 326,
+    "titulo": "The Evil Dead",
+    "ano": 1981,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 764,
+        "title": "Uma Noite Alucinante: A Morte do Demônio",
+        "original_title": "The Evil Dead",
+        "release_year": 1983,
+        "popularity": 12.3499,
+        "score": 121.2
+      },
+      {
+        "tmdb_id": 1393029,
+        "title": "Life After Dead: The Ladies of the Evil Dead",
+        "original_title": "Life After Dead: The Ladies of the Evil Dead",
+        "release_year": 2007,
+        "popularity": 0.9149,
+        "score": 40.1
+      },
+      {
+        "tmdb_id": 1814049,
+        "title": "The Trap Door: Berk vs The Evil Dead",
+        "original_title": "The Trap Door: Berk vs The Evil Dead",
+        "release_year": 2026,
+        "popularity": 0.4816,
+        "score": 40
+      }
+    ]
+  },
+  {
+    "numero": 329,
+    "titulo": "Man of Iron",
+    "ano": 1981,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 225,
+        "title": "O Homem de Ferro",
+        "original_title": "Człowiek z żelaza",
+        "release_year": 1981,
+        "popularity": 1.6049,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 343,
+    "titulo": "The Last Metro",
+    "ano": 1980,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1716,
+        "title": "O Último Metrô",
+        "original_title": "Le Dernier Métro",
+        "release_year": 1980,
+        "popularity": 2.2064,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 349,
+    "titulo": "The Tin Drum",
+    "ano": 1979,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 659,
+        "title": "O Tambor",
+        "original_title": "Die Blechtrommel",
+        "release_year": 1979,
+        "popularity": 5.8287,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 351,
+    "titulo": "Christ Stopped at Eboli",
+    "ano": 1979,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42169,
+        "title": "Cristo Parou em Éboli",
+        "original_title": "Cristo si è fermato a Eboli",
+        "release_year": 1979,
+        "popularity": 0.7351,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 362,
+    "titulo": "Nosferatu the Vampyre",
+    "ano": 1979,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 6404,
+        "title": "Nosferatu, o Vampiro da Noite",
+        "original_title": "Nosferatu – Phantom der Nacht",
+        "release_year": 1979,
+        "popularity": 3.7315,
+        "score": 85.4
+      },
+      {
+        "tmdb_id": 373210,
+        "title": "The Making of Nosferatu",
+        "original_title": "The Making of Nosferatu",
+        "release_year": 1979,
+        "popularity": 0.7678,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 363,
+    "titulo": "The Marriage of Maria Braun",
+    "ano": 1979,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 661,
+        "title": "O Casamento de Maria Braun",
+        "original_title": "Die Ehe der Maria Braun",
+        "release_year": 1979,
+        "popularity": 1.4743,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 365,
+    "titulo": "The 36th Chamber of Shaolin",
+    "ano": 1978,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11841,
+        "title": "A Câmara 36 de Shaolin",
+        "original_title": "少林三十六房",
+        "release_year": 1978,
+        "popularity": 4.3357,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 371,
+    "titulo": "The Tree of Wooden Clogs",
+    "ano": 1978,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 31542,
+        "title": "A Árvore dos Tamancos",
+        "original_title": "L'albero degli zoccoli",
+        "release_year": 1978,
+        "popularity": 1.2021,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 375,
+    "titulo": "Soldier of Orange",
+    "ano": 1977,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 633,
+        "title": "Soldado de Laranja",
+        "original_title": "Soldaat van Oranje",
+        "release_year": 1977,
+        "popularity": 1.9154,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 379,
+    "titulo": "Man of Marble",
+    "ano": 1977,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 224,
+        "title": "O Homem de Mármore",
+        "original_title": "Człowiek z marmuru",
+        "release_year": 1977,
+        "popularity": 1.5229,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 384,
+    "titulo": "The American Friend",
+    "ano": 1977,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11222,
+        "title": "O Amigo Americano",
+        "original_title": "Der amerikanische Freund",
+        "release_year": 1977,
+        "popularity": 1.6162,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 390,
+    "titulo": "The Ascent",
+    "ano": 1977,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 50183,
+        "title": "A Ascensão",
+        "original_title": "Восхождение",
+        "release_year": 1977,
+        "popularity": 3.4763,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 391,
+    "titulo": "In the Realm of the Senses",
+    "ano": 1976,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5879,
+        "title": "O Império dos Sentidos",
+        "original_title": "愛のコリーダ",
+        "release_year": 1976,
+        "popularity": 12.454,
+        "score": 86.2
+      }
+    ]
+  },
+  {
+    "numero": 403,
+    "titulo": "Cria!",
+    "ano": 1976,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 51857,
+        "title": "Cría Cuervos",
+        "original_title": "Cría cuervos",
+        "release_year": 1976,
+        "popularity": 2.5464,
+        "score": 125.3
+      }
+    ]
+  },
+  {
+    "numero": 404,
+    "titulo": "Salò, or the 120 Days of Sodom",
+    "ano": 1975,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1523709,
+        "title": "Backstage sul set di Salò",
+        "original_title": "Backstage sul set di Salò",
+        "release_year": 1975,
+        "popularity": 0.393,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 406,
+    "titulo": "Fox and His Friends",
+    "ano": 1975,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42254,
+        "title": "O Direito do Mais Forte é a Liberdade",
+        "original_title": "Faustrecht der Freiheit",
+        "release_year": 1975,
+        "popularity": 0.8804,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 407,
+    "titulo": "Manila in the Claws of Light",
+    "ano": 1975,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 70580,
+        "title": "Manila nas Garras de Néon",
+        "original_title": "Maynila sa mga Kuko ng Liwanag",
+        "release_year": 1975,
+        "popularity": 1.3217,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 412,
+    "titulo": "The Travelling Players",
+    "ano": 1975,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 689,
+        "title": "A Viagem dos Comediantes",
+        "original_title": "Ο θίασος",
+        "release_year": 1975,
+        "popularity": 1.8089,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 413,
+    "titulo": "Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles",
+    "ano": 1975,
+    "motivo": "nao_encontrado",
+    "candidatos": []
+  },
+  {
+    "numero": 416,
+    "titulo": "Ali: Fear Eats the Soul",
+    "ano": 1974,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 216,
+        "title": "O Medo Devora a Alma",
+        "original_title": "Angst essen Seele auf",
+        "release_year": 1974,
+        "popularity": 2.1671,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 417,
+    "titulo": "Céline and Julie Go Boating",
+    "ano": 1974,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 27019,
+        "title": "Céline e Julie Vão de Barco",
+        "original_title": "Céline et Julie vont en bateau",
+        "release_year": 1974,
+        "popularity": 1.8268,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 423,
+    "titulo": "Mirror",
+    "ano": 1975,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1155002,
+        "title": "Mirroring",
+        "original_title": "Mirroring",
+        "release_year": 1975,
+        "popularity": 0.1434,
+        "score": 120
+      },
+      {
+        "tmdb_id": 592733,
+        "title": "Performer/Audience/Mirror",
+        "original_title": "Performer/Audience/Mirror",
+        "release_year": 1975,
+        "popularity": 0.0548,
+        "score": 120
+      },
+      {
+        "tmdb_id": 1396,
+        "title": "O Espelho",
+        "original_title": "Зеркало",
+        "release_year": 1975,
+        "popularity": 6.4209,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 430,
+    "titulo": "Fantastic Planet",
+    "ano": 1973,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 16306,
+        "title": "Planeta Fantástico",
+        "original_title": "La Planète sauvage",
+        "release_year": 1973,
+        "popularity": 2.5737,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 432,
+    "titulo": "The Spirit of the Beehive",
+    "ano": 1973,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 4495,
+        "title": "O Espírito da Colméia",
+        "original_title": "El espíritu de la colmena",
+        "release_year": 1973,
+        "popularity": 2.5049,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 433,
+    "titulo": "Turkish Delight",
+    "ano": 1973,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 21035,
+        "title": "Louca Paixão",
+        "original_title": "Turks Fruit",
+        "release_year": 1973,
+        "popularity": 2.2502,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 435,
+    "titulo": "F for Fake",
+    "ano": 1973,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 43003,
+        "title": "Verdades e Mentiras",
+        "original_title": "Vérités et Mensonges",
+        "release_year": 1973,
+        "popularity": 2.3697,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 439,
+    "titulo": "Day for Night",
+    "ano": 1973,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1675,
+        "title": "A Noite Americana",
+        "original_title": "La Nuit américaine",
+        "release_year": 1973,
+        "popularity": 2.8192,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 449,
+    "titulo": "The Mother and the Whore",
+    "ano": 1973,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 48693,
+        "title": "A Mãe e a Puta",
+        "original_title": "La Maman et la Putain",
+        "release_year": 1973,
+        "popularity": 1.8792,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 457,
+    "titulo": "The Bitter Tears of Petra von Kant",
+    "ano": 1972,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10310,
+        "title": "As Lágrimas Amargas de Petra Von Kant",
+        "original_title": "Die bitteren Tränen der Petra von Kant",
+        "release_year": 1972,
+        "popularity": 1.3966,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 458,
+    "titulo": "Last Tango in Paris",
+    "ano": 1972,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1643,
+        "title": "Último Tango em Paris",
+        "original_title": "Ultimo tango a Parigi",
+        "release_year": 1972,
+        "popularity": 4.2127,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 460,
+    "titulo": "The Discreet Charm of the Bourgeoisie",
+    "ano": 1972,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 4593,
+        "title": "O Discreto Charme da Burguesia",
+        "original_title": "Le Charme discret de la bourgeoisie",
+        "release_year": 1972,
+        "popularity": 2.6874,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 461,
+    "titulo": "Cries and Whispers",
+    "ano": 1972,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 10238,
+        "title": "Gritos e Sussurros",
+        "original_title": "Viskningar och rop",
+        "release_year": 1972,
+        "popularity": 3.0812,
+        "score": 85.3
+      },
+      {
+        "tmdb_id": 1730991,
+        "title": "Viskningar och Rop: En Film om Hur en Film Blir Till",
+        "original_title": "Viskningar och Rop: En Film om Hur en Film Blir Till",
+        "release_year": 1972,
+        "popularity": 0.4685,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 464,
+    "titulo": "Aguirre, the Wrath of God",
+    "ano": 1972,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 2000,
+        "title": "Aguirre, a Cólera dos Deuses",
+        "original_title": "Aguirre, der Zorn Gottes",
+        "release_year": 1972,
+        "popularity": 3.0593,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 469,
+    "titulo": "Murmur of the Heart",
+    "ano": 1971,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42501,
+        "title": "O Sopro Do Coração",
+        "original_title": "Le Souffle au cœur",
+        "release_year": 1971,
+        "popularity": 3.3158,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 475,
+    "titulo": "Red Psalm",
+    "ano": 1972,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 86732,
+        "title": "Salmo Vermelho",
+        "original_title": "Még kér a nép",
+        "release_year": 1972,
+        "popularity": 1.0196,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 480,
+    "titulo": "WR: Mysteries of the Organism",
+    "ano": 1971,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42529,
+        "title": "W.R. - Mistérios do Organismo",
+        "original_title": "W.R. - Misterije organizma",
+        "release_year": 1971,
+        "popularity": 0.7901,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 484,
+    "titulo": "The Sorrow and the Pity",
+    "ano": 1969,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1262519,
+        "title": "« Le Chagrin et la Pitié » : La France de Vichy dynamitée",
+        "original_title": "« Le Chagrin et la Pitié » : La France de Vichy dynamitée",
+        "release_year": 2024,
+        "popularity": 0.4075,
+        "score": 0
+      }
+    ]
+  },
+  {
+    "numero": 488,
+    "titulo": "The Garden of the Finzi-Continis",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 4789,
+        "title": "O Jardim dos Finzi Contini",
+        "original_title": "Il giardino dei Finzi Contini",
+        "release_year": 1970,
+        "popularity": 1.3914,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 494,
+    "titulo": "The Bird with the Crystal Plumage",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 20345,
+        "title": "O Pássaro das Plumas de Cristal",
+        "original_title": "L'uccello dalle piume di cristallo",
+        "release_year": 1970,
+        "popularity": 1.8752,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 497,
+    "titulo": "The Ear",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 35002,
+        "title": "Quando os Dinossauros Dominavam a Terra",
+        "original_title": "When Dinosaurs Ruled the Earth",
+        "release_year": 1970,
+        "popularity": 1.325,
+        "score": 125.1
+      },
+      {
+        "tmdb_id": 340000,
+        "title": "The Eye Hears, the Ear Sees",
+        "original_title": "The Eye Hears, the Ear Sees",
+        "release_year": 1970,
+        "popularity": 0.2813,
+        "score": 120
+      },
+      {
+        "tmdb_id": 1234561,
+        "title": "The Earth: Coastlines",
+        "original_title": "The Earth: Coastlines",
+        "release_year": 1970,
+        "popularity": 0.0667,
+        "score": 120
+      }
+    ]
+  },
+  {
+    "numero": 498,
+    "titulo": "The Spider’s Stratagem",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42595,
+        "title": "A Estratégia da Aranha",
+        "original_title": "Strategia del ragno",
+        "release_year": 1970,
+        "popularity": 1.4594,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 502,
+    "titulo": "The Butcher",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 2912,
+        "title": "O Açougueiro",
+        "original_title": "Le Boucher",
+        "release_year": 1970,
+        "popularity": 1.8862,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 88374,
+        "title": "Bloodthirsty Butchers",
+        "original_title": "Bloodthirsty Butchers",
+        "release_year": 1970,
+        "popularity": 0.324,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 503,
+    "titulo": "The Conformist",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 8416,
+        "title": "O Conformista",
+        "original_title": "Il conformista",
+        "release_year": 1971,
+        "popularity": 2.9397,
+        "score": 50.3
+      },
+      {
+        "tmdb_id": 768100,
+        "title": "In the Shade of the Conformist",
+        "original_title": "In the Shade of the Conformist",
+        "release_year": 2011,
+        "popularity": 0.6887,
+        "score": 40.1
+      },
+      {
+        "tmdb_id": 48614,
+        "title": "Cowboys: The Conformist",
+        "original_title": "Cowboys: The Conformist",
+        "release_year": 1991,
+        "popularity": 0.2152,
+        "score": 40
+      }
+    ]
+  },
+  {
+    "numero": 505,
+    "titulo": "My Night at Maud’s",
+    "ano": 1969,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 48831,
+        "title": "Minha Noite com Ela",
+        "original_title": "Ma nuit chez Maud",
+        "release_year": 1969,
+        "popularity": 2.0407,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 511,
+    "titulo": "A Touch of Zen",
+    "ano": 1970,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 44154,
+        "title": "A Tocha de Zen",
+        "original_title": "俠女",
+        "release_year": 1970,
+        "popularity": 3.7376,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 514,
+    "titulo": "The Color of Pomegranates",
+    "ano": 1969,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26302,
+        "title": "A Cor da Romã",
+        "original_title": "Նռան գույնը",
+        "release_year": 1969,
+        "popularity": 3.7151,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 519,
+    "titulo": "Shame",
+    "ano": 1968,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 84945,
+        "title": "Brand of Shame",
+        "original_title": "Brand of Shame",
+        "release_year": 1968,
+        "popularity": 0.8836,
+        "score": 120.1
+      },
+      {
+        "tmdb_id": 26372,
+        "title": "Vergonha",
+        "original_title": "Skammen",
+        "release_year": 1968,
+        "popularity": 2.1068,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 1632771,
+        "title": "昭和元禄ハレンチ節",
+        "original_title": "昭和元禄ハレンチ節",
+        "release_year": 1968,
+        "popularity": 1.0036,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 523,
+    "titulo": "Hour of the Wolf",
+    "ano": 1968,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 18333,
+        "title": "A Hora do Lobo",
+        "original_title": "Vargtimmen",
+        "release_year": 1968,
+        "popularity": 2.691,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 525,
+    "titulo": "Memories of Underdevelopment",
+    "ano": 1968,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 47576,
+        "title": "Memórias do Subdesenvolvimento",
+        "original_title": "Memorias del subdesarrollo",
+        "release_year": 1968,
+        "popularity": 0.7288,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 531,
+    "titulo": "Once Upon a Time in the West",
+    "ano": 1968,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 335,
+        "title": "Era uma Vez no Oeste",
+        "original_title": "C'era una volta il West",
+        "release_year": 1968,
+        "popularity": 13.8737,
+        "score": 86.4
+      }
+    ]
+  },
+  {
+    "numero": 533,
+    "titulo": "Viy",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 57230,
+        "title": "Viy - A Lenda do Monstro",
+        "original_title": "Вий",
+        "release_year": 1967,
+        "popularity": 3.7694,
+        "score": 125.4
+      }
+    ]
+  },
+  {
+    "numero": 536,
+    "titulo": "The Firemen’s Ball",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 38442,
+        "title": "O Baile dos Bombeiros",
+        "original_title": "Hoří, má panenko",
+        "release_year": 1967,
+        "popularity": 2.0886,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 539,
+    "titulo": "Entranced Earth",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 67062,
+        "title": "Terra em Transe",
+        "original_title": "Terra em Transe",
+        "release_year": 1967,
+        "popularity": 1.5548,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 540,
+    "titulo": "Closely Watched Trains",
+    "ano": 1966,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 789,
+        "title": "Trens Estreitamente Vigiados",
+        "original_title": "Ostře sledované vlaky",
+        "release_year": 1966,
+        "popularity": 1.1486,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 543,
+    "titulo": "Weekend",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 567708,
+        "title": "Lust Weekend",
+        "original_title": "Lust Weekend",
+        "release_year": 1967,
+        "popularity": 0.2874,
+        "score": 120
+      },
+      {
+        "tmdb_id": 8075,
+        "title": "Week-End à Francesa",
+        "original_title": "Week End",
+        "release_year": 1967,
+        "popularity": 2.4779,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 78815,
+        "title": "Jeu de massacre",
+        "original_title": "Jeu de massacre",
+        "release_year": 1967,
+        "popularity": 1.2445,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 544,
+    "titulo": "The Young Girls of Rochefort",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 2433,
+        "title": "Duas Garotas Românticas",
+        "original_title": "Les Demoiselles de Rochefort",
+        "release_year": 1967,
+        "popularity": 3.2363,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 547,
+    "titulo": "The Red and the White",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 52885,
+        "title": "Vermelhos e brancos",
+        "original_title": "Csillagosok, Katonák",
+        "release_year": 1967,
+        "popularity": 0.6328,
+        "score": 85.1
+      },
+      {
+        "tmdb_id": 88264,
+        "title": "The White Bus",
+        "original_title": "The White Bus",
+        "release_year": 1967,
+        "popularity": 1.0046,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 551,
+    "titulo": "2 or 3 Things I Know About Her",
+    "ano": 1967,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 8074,
+        "title": "Duas ou Três Coisas Que Eu Sei Dela",
+        "original_title": "2 ou 3 choses que je sais d'elle",
+        "release_year": 1967,
+        "popularity": 1.2221,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 556,
+    "titulo": "The Good, the Bad and the Ugly",
+    "ano": 1966,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 429,
+        "title": "Três Homens em Conflito",
+        "original_title": "Il buono, il brutto, il cattivo",
+        "release_year": 1966,
+        "popularity": 40.2996,
+        "score": 89
+      }
+    ]
+  },
+  {
+    "numero": 558,
+    "titulo": "Come Drink with Me",
+    "ano": 1966,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26259,
+        "title": "O Grande Mestre Beberrão",
+        "original_title": "大醉俠",
+        "release_year": 1966,
+        "popularity": 2.9961,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 559,
+    "titulo": "Daisies",
+    "ano": 1966,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 46919,
+        "title": "As Pequenas Margaridas",
+        "original_title": "Sedmikrásky",
+        "release_year": 1966,
+        "popularity": 2.9367,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 563,
+    "titulo": "The Golden Thread",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 86303,
+        "title": "Subarnarekha",
+        "original_title": "সুবর্ণরেখা",
+        "release_year": 1965,
+        "popularity": 1.5906,
+        "score": 80.2
+      }
+    ]
+  },
+  {
+    "numero": 566,
+    "titulo": "The Saragossa Manuscript",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 8785,
+        "title": "O Manuscrito de Saragoça",
+        "original_title": "Rękopis znaleziony w Saragossie",
+        "release_year": 1966,
+        "popularity": 0.8799,
+        "score": 50.1
+      }
+    ]
+  },
+  {
+    "numero": 569,
+    "titulo": "Chimes at Midnight",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 986,
+        "title": "Falstaff - O Toque da Meia-Noite",
+        "original_title": "Campanadas a medianoche",
+        "release_year": 1965,
+        "popularity": 2.4274,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 571,
+    "titulo": "The Man Who Had His Hair Cut Short",
+    "ano": 1966,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 86482,
+        "title": "O Homem da Cabeça Raspada",
+        "original_title": "De man die zijn haar kort liet knippen",
+        "release_year": 1966,
+        "popularity": 0.2902,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 573,
+    "titulo": "The Battle of Algiers",
+    "ano": 1966,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 17295,
+        "title": "A Batalha de Argel",
+        "original_title": "La battaglia di Algeri",
+        "release_year": 1966,
+        "popularity": 3.7209,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 574,
+    "titulo": "Juliet of the Spirits",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 19120,
+        "title": "Julieta dos Espíritos",
+        "original_title": "Giulietta degli spiriti",
+        "release_year": 1965,
+        "popularity": 1.6092,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 575,
+    "titulo": "Tokyo Olympiad",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 43618,
+        "title": "Olimpíadas de Tóquio",
+        "original_title": "東京オリンピック",
+        "release_year": 1965,
+        "popularity": 2.2131,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 578,
+    "titulo": "The Shop on Main Street",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 25905,
+        "title": "A Pequena Loja na Rua Principal",
+        "original_title": "Obchod na korze",
+        "release_year": 1965,
+        "popularity": 1.8414,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 579,
+    "titulo": "The Gospel According to St. Matthew",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 24192,
+        "title": "O Evangelho Segundo São Mateus",
+        "original_title": "Il vangelo secondo Matteo",
+        "release_year": 1965,
+        "popularity": 1.3908,
+        "score": 50.1
+      }
+    ]
+  },
+  {
+    "numero": 580,
+    "titulo": "Onibaba",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 3763,
+        "title": "Onibaba - A Mulher Demônio",
+        "original_title": "鬼婆",
+        "release_year": 1964,
+        "popularity": 4.8216,
+        "score": 125.5
+      },
+      {
+        "tmdb_id": 1283938,
+        "title": "Onibaba : Film Location",
+        "original_title": "Onibaba : Film Location",
+        "release_year": 1964,
+        "popularity": 0.9962,
+        "score": 120.1
+      }
+    ]
+  },
+  {
+    "numero": 583,
+    "titulo": "The Umbrellas of Cherbourg",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5967,
+        "title": "Os Guarda-Chuvas do Amor",
+        "original_title": "Les Parapluies de Cherbourg",
+        "release_year": 1964,
+        "popularity": 4.4874,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 585,
+    "titulo": "Black God, White Devil",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 67612,
+        "title": "Deus e o Diabo na Terra do Sol",
+        "original_title": "Deus e o Diabo na Terra do Sol",
+        "release_year": 1964,
+        "popularity": 1.3393,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 587,
+    "titulo": "Before the Revolution",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42788,
+        "title": "Antes da Revolução",
+        "original_title": "Prima della rivoluzione",
+        "release_year": 1964,
+        "popularity": 0.8123,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 591,
+    "titulo": "Shadows of Forgotten Ancestors",
+    "ano": 1965,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26782,
+        "title": "Os Cavalos de Fogo",
+        "original_title": "Тіні забутих предків",
+        "release_year": 1965,
+        "popularity": 3.6601,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 592,
+    "titulo": "Woman in the Dunes",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 16672,
+        "title": "A Mulher da Areia",
+        "original_title": "砂の女",
+        "release_year": 1964,
+        "popularity": 5.5069,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 593,
+    "titulo": "Red Desert",
+    "ano": 1964,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26638,
+        "title": "O Deserto Vermelho",
+        "original_title": "Il deserto rosso",
+        "release_year": 1964,
+        "popularity": 2.1053,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 597,
+    "titulo": "An Actor’s Revenge",
+    "ano": 1963,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 27197,
+        "title": "A Vingança do Ator",
+        "original_title": "雪之丞変化",
+        "release_year": 1963,
+        "popularity": 2.5885,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 603,
+    "titulo": "Contempt",
+    "ano": 1963,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 266,
+        "title": "O Desprezo",
+        "original_title": "Le Mépris",
+        "release_year": 1963,
+        "popularity": 5.0358,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 605,
+    "titulo": "Barren Lives",
+    "ano": 1963,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 836,
+        "title": "Vidas Secas",
+        "original_title": "Vidas Secas",
+        "release_year": 1963,
+        "popularity": 0.9646,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 606,
+    "titulo": "The Leopard",
+    "ano": 1963,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1040,
+        "title": "O Leopardo",
+        "original_title": "Il gattopardo",
+        "release_year": 1963,
+        "popularity": 4.7357,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 608,
+    "titulo": "The House Is Black",
+    "ano": 1963,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 44065,
+        "title": "A Casa é Escura",
+        "original_title": "خانه سیاه است",
+        "release_year": 1963,
+        "popularity": 1.2877,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 611,
+    "titulo": "Passenger",
+    "ano": 1963,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 25939,
+        "title": "A Passageira",
+        "original_title": "Pasażerka",
+        "release_year": 1963,
+        "popularity": 1.7962,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 616,
+    "titulo": "Jules and Jim",
+    "ano": 1962,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1628,
+        "title": "Jules e Jim - Uma Mulher Para Dois",
+        "original_title": "Jules et Jim",
+        "release_year": 1962,
+        "popularity": 2.9931,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 617,
+    "titulo": "The Exterminating Angel",
+    "ano": 1962,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 29264,
+        "title": "O Anjo Exterminador",
+        "original_title": "El ángel exterminador",
+        "release_year": 1962,
+        "popularity": 3.2975,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 620,
+    "titulo": "The Given Word",
+    "ano": 1962,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 59990,
+        "title": "O Pagador de Promessas",
+        "original_title": "O Pagador de Promessas",
+        "release_year": 1962,
+        "popularity": 0.9465,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 626,
+    "titulo": "An Autumn Afternoon",
+    "ano": 1962,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 50759,
+        "title": "A Rotina Tem Seu Encanto",
+        "original_title": "秋刀魚の味",
+        "release_year": 1962,
+        "popularity": 3.5294,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 627,
+    "titulo": "Vivre Sa Vie",
+    "ano": 1962,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1626,
+        "title": "Viver a Vida",
+        "original_title": "Vivre sa vie: film en douze tableaux",
+        "release_year": 1962,
+        "popularity": 2.9664,
+        "score": 125.3
+      }
+    ]
+  },
+  {
+    "numero": 629,
+    "titulo": "Cléo from 5 to 7",
+    "ano": 1962,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 499,
+        "title": "Cléo das 5 às 7",
+        "original_title": "Cléo de 5 à 7",
+        "release_year": 1962,
+        "popularity": 4.3787,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 630,
+    "titulo": "Last Year at Marienbad",
+    "ano": 1961,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 4024,
+        "title": "O Ano Passado em Marienbad",
+        "original_title": "L'Année dernière à Marienbad",
+        "release_year": 1961,
+        "popularity": 2.5975,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 631,
+    "titulo": "Chronicle of a Summer",
+    "ano": 1961,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 84972,
+        "title": "Crônica de um Verão",
+        "original_title": "Chronique d'un été (Paris 1960)",
+        "release_year": 1961,
+        "popularity": 0.9806,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 632,
+    "titulo": "Through a Glass Darkly",
+    "ano": 1961,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11602,
+        "title": "Através de um Espelho",
+        "original_title": "Såsom i en spegel",
+        "release_year": 1961,
+        "popularity": 1.4577,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 643,
+    "titulo": "Black Sunday",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 27632,
+        "title": "A Máscara do Demônio",
+        "original_title": "La maschera del demonio",
+        "release_year": 1960,
+        "popularity": 2.9361,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 645,
+    "titulo": "Shoot the Piano Player",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 1818,
+        "title": "Atirem no Pianista",
+        "original_title": "Tirez sur le pianiste",
+        "release_year": 1960,
+        "popularity": 2.1728,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 647,
+    "titulo": "The Cloud-Capped Star",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 59239,
+        "title": "Estrela Encoberta de Nuvens",
+        "original_title": "মেঘে ঢাকা তারা",
+        "release_year": 1960,
+        "popularity": 1.4888,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 648,
+    "titulo": "The Housemaid",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 42506,
+        "title": "Hanyo, a Empregada",
+        "original_title": "하녀",
+        "release_year": 1960,
+        "popularity": 3.1355,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 651,
+    "titulo": "Breathless",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 269,
+        "title": "Acossado",
+        "original_title": "À bout de souffle",
+        "release_year": 1960,
+        "popularity": 6.8785,
+        "score": 85.7
+      }
+    ]
+  },
+  {
+    "numero": 653,
+    "titulo": "Rocco and His Brothers",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 8422,
+        "title": "Rocco e Seus Irmãos",
+        "original_title": "Rocco e i suoi fratelli",
+        "release_year": 1960,
+        "popularity": 3.8015,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 657,
+    "titulo": "Eyes Without a Face",
+    "ano": 1960,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 31417,
+        "title": "Os Olhos Sem Rosto",
+        "original_title": "Les Yeux sans visage",
+        "release_year": 1960,
+        "popularity": 3.4524,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 658,
+    "titulo": "Floating Weeds",
+    "ano": 1959,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 46918,
+        "title": "Ervas Flutuantes",
+        "original_title": "浮草",
+        "release_year": 1959,
+        "popularity": 3.3191,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 660,
+    "titulo": "Apur Sansar",
+    "ano": 1959,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 896,
+        "title": "O Mundo de Apu",
+        "original_title": "অপুর সংসার",
+        "release_year": 1959,
+        "popularity": 2.255,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 661,
+    "titulo": "Shadows",
+    "ano": 1958,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 74315,
+        "title": "The Invisible Avenger",
+        "original_title": "The Invisible Avenger",
+        "release_year": 1958,
+        "popularity": 0.6198,
+        "score": 80.1
+      },
+      {
+        "tmdb_id": 529773,
+        "title": "Kölgələr Sürünür",
+        "original_title": "Kölgələr Sürünür",
+        "release_year": 1958,
+        "popularity": 0.5481,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 664,
+    "titulo": "Black Orpheus",
+    "ano": 1959,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 40423,
+        "title": "Orfeu Negro",
+        "original_title": "Orfeu Negro",
+        "release_year": 1959,
+        "popularity": 2.0006,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 668,
+    "titulo": "The 400 Blows",
+    "ano": 1959,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 147,
+        "title": "Os Incompreendidos",
+        "original_title": "Les Quatre Cents Coups",
+        "release_year": 1959,
+        "popularity": 6.1659,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 673,
+    "titulo": "The Music Room",
+    "ano": 1958,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 822,
+        "title": "A Sala de Música",
+        "original_title": "জলসাঘর",
+        "release_year": 1958,
+        "popularity": 2.3914,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 674,
+    "titulo": "Cairo Station",
+    "ano": 1958,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 47324,
+        "title": "Estação Central de Cairo",
+        "original_title": "باب الحديد",
+        "release_year": 1958,
+        "popularity": 2.8568,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 676,
+    "titulo": "Ashes and Diamonds",
+    "ano": 1958,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5055,
+        "title": "Cinzas e Diamantes",
+        "original_title": "Popiół i diament",
+        "release_year": 1958,
+        "popularity": 2.9956,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 682,
+    "titulo": "Mother India",
+    "ano": 1957,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 917,
+        "title": "Honrarás Tua Mãe (Mãe Índia)",
+        "original_title": "मदर इण्डिया",
+        "release_year": 1957,
+        "popularity": 1.8557,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 685,
+    "titulo": "Aparajito",
+    "ano": 1956,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 897,
+        "title": "O Invencível",
+        "original_title": "অপরাজিত",
+        "release_year": 1956,
+        "popularity": 1.9476,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 686,
+    "titulo": "The Cranes Are Flying",
+    "ano": 1957,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 38360,
+        "title": "Quando Voam as Cegonhas",
+        "original_title": "Летят журавли",
+        "release_year": 1957,
+        "popularity": 4.8836,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 687,
+    "titulo": "Nights of Cabiria",
+    "ano": 1957,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 19426,
+        "title": "Noites de Cabíria",
+        "original_title": "Le notti di Cabiria",
+        "release_year": 1957,
+        "popularity": 2.7705,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 690,
+    "titulo": "Wild Strawberries",
+    "ano": 1957,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 614,
+        "title": "Morangos Silvestres",
+        "original_title": "Smultronstället",
+        "release_year": 1957,
+        "popularity": 4.6313,
+        "score": 85.5
+      },
+      {
+        "tmdb_id": 1627363,
+        "title": "Bakomfilm Smultronstället",
+        "original_title": "Bakomfilm Smultronstället",
+        "release_year": 1957,
+        "popularity": 1.4269,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 692,
+    "titulo": "The Seventh Seal",
+    "ano": 1957,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 490,
+        "title": "O Sétimo Selo",
+        "original_title": "Det sjunde inseglet",
+        "release_year": 1957,
+        "popularity": 9.435,
+        "score": 85.9
+      }
+    ]
+  },
+  {
+    "numero": 695,
+    "titulo": "Throne of Blood",
+    "ano": 1957,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 3777,
+        "title": "Trono Manchado de Sangue",
+        "original_title": "蜘蛛巣城",
+        "release_year": 1957,
+        "popularity": 5.5621,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 701,
+    "titulo": "A Man Escaped",
+    "ano": 1956,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 15244,
+        "title": "Um Condenado à Morte Escapou",
+        "original_title": "Un condamné à mort s'est échappé",
+        "release_year": 1956,
+        "popularity": 2.2051,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 704,
+    "titulo": "The Burmese Harp",
+    "ano": 1956,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 33319,
+        "title": "A Harpa da Birmânia",
+        "original_title": "ビルマの竪琴",
+        "release_year": 1956,
+        "popularity": 2.8255,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 709,
+    "titulo": "Smiles of a Summer Night",
+    "ano": 1955,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 11700,
+        "title": "Sorrisos de uma Noite de Amor",
+        "original_title": "Sommarnattens leende",
+        "release_year": 1955,
+        "popularity": 3.4865,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 717,
+    "titulo": "Night and Fog",
+    "ano": 1956,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 803,
+        "title": "Noite e Neblina",
+        "original_title": "Nuit et Brouillard",
+        "release_year": 1956,
+        "popularity": 4.1372,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 719,
+    "titulo": "Hill 24 Doesn’t Answer",
+    "ano": 1955,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 84850,
+        "title": "Colina 24 Não Responde",
+        "original_title": "גבעה 24 אינה עונה",
+        "release_year": 1955,
+        "popularity": 0.3024,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 720,
+    "titulo": "The Mad Masters",
+    "ano": 1955,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 84820,
+        "title": "Os Mestres Loucos",
+        "original_title": "Les Maîtres fous",
+        "release_year": 1955,
+        "popularity": 0.5488,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 725,
+    "titulo": "Pather Panchali",
+    "ano": 1955,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5801,
+        "title": "A Canção da Estrada",
+        "original_title": "পথের পাঁচালী",
+        "release_year": 1955,
+        "popularity": 3.7623,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 730,
+    "titulo": "Sansho the Bailiff",
+    "ano": 1954,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 20532,
+        "title": "Intendente Sansho",
+        "original_title": "山椒大夫",
+        "release_year": 1954,
+        "popularity": 3.9614,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 731,
+    "titulo": "Seven Samurai",
+    "ano": 1954,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 346,
+        "title": "Os Sete Samurais",
+        "original_title": "七人の侍",
+        "release_year": 1954,
+        "popularity": 18.436,
+        "score": 86.8
+      }
+    ]
+  },
+  {
+    "numero": 737,
+    "titulo": "Diabolique",
+    "ano": 1955,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 827,
+        "title": "As Diabólicas",
+        "original_title": "Les Diaboliques",
+        "release_year": 1955,
+        "popularity": 2.9449,
+        "score": 125.3
+      },
+      {
+        "tmdb_id": 28296,
+        "title": "Os Amores Secretos de Eva",
+        "original_title": "Queen Bee",
+        "release_year": 1955,
+        "popularity": 1.5377,
+        "score": 80.2
+      }
+    ]
+  },
+  {
+    "numero": 744,
+    "titulo": "Journey to Italy",
+    "ano": 1954,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 2748,
+        "title": "Viagem à Itália",
+        "original_title": "Viaggio in Italia",
+        "release_year": 1954,
+        "popularity": 2.1455,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 745,
+    "titulo": "Ugetsu",
+    "ano": 1953,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 14696,
+        "title": "Contos da Lua Vaga",
+        "original_title": "雨月物語",
+        "release_year": 1953,
+        "popularity": 4.5316,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 747,
+    "titulo": "Tokyo Story",
+    "ano": 1953,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 18148,
+        "title": "Era Uma Vez em Tóquio",
+        "original_title": "東京物語",
+        "release_year": 1953,
+        "popularity": 8.6631,
+        "score": 85.9
+      }
+    ]
+  },
+  {
+    "numero": 750,
+    "titulo": "The Wages of Fear",
+    "ano": 1953,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 204,
+        "title": "O Salário do Medo",
+        "original_title": "Le Salaire de la peur",
+        "release_year": 1953,
+        "popularity": 5.1766,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 751,
+    "titulo": "The Earrings of Madame de…",
+    "ano": 1953,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 27030,
+        "title": "Desejos Proibidos",
+        "original_title": "Madame de…",
+        "release_year": 1953,
+        "popularity": 1.0603,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 752,
+    "titulo": "Monsieur Hulot’s Holiday",
+    "ano": 1953,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 778,
+        "title": "As Férias do Sr. Hulot",
+        "original_title": "Les vacances de Monsieur Hulot",
+        "release_year": 1953,
+        "popularity": 1.7292,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 755,
+    "titulo": "Summer with Monika",
+    "ano": 1953,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 47735,
+        "title": "Monika e o Desejo",
+        "original_title": "Sommaren med Monika",
+        "release_year": 1953,
+        "popularity": 2.0374,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 756,
+    "titulo": "The Golden Coach",
+    "ano": 1952,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 56167,
+        "title": "A Carruagem de Ouro",
+        "original_title": "Le Carrosse d'or",
+        "release_year": 1952,
+        "popularity": 1.5113,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 759,
+    "titulo": "Ikiru",
+    "ano": 1952,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 3782,
+        "title": "Viver",
+        "original_title": "生きる",
+        "release_year": 1952,
+        "popularity": 8.8745,
+        "score": 85.9
+      }
+    ]
+  },
+  {
+    "numero": 763,
+    "titulo": "Forbidden Games",
+    "ano": 1952,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5000,
+        "title": "Brinquedo Proibido",
+        "original_title": "Jeux interdits",
+        "release_year": 1952,
+        "popularity": 3.2292,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 766,
+    "titulo": "Diary of a Country Priest",
+    "ano": 1951,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 43376,
+        "title": "Diário de um Pároco de Aldeia",
+        "original_title": "Journal d'un curé de campagne",
+        "release_year": 1951,
+        "popularity": 1.1153,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 776,
+    "titulo": "The Young and the Damned",
+    "ano": 1950,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 800,
+        "title": "Os Esquecidos",
+        "original_title": "Los olvidados",
+        "release_year": 1950,
+        "popularity": 2.5654,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 783,
+    "titulo": "Orpheus",
+    "ano": 1950,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 4558,
+        "title": "Orfeu",
+        "original_title": "Orphée",
+        "release_year": 1950,
+        "popularity": 3.4622,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 801,
+    "titulo": "Spring in a Small Town",
+    "ano": 1948,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 21058,
+        "title": "Primavera Numa Pequena Cidade",
+        "original_title": "小城之春",
+        "release_year": 1948,
+        "popularity": 1.9123,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 802,
+    "titulo": "Force of Evil",
+    "ano": 1948,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26744,
+        "title": "A Força do Mal",
+        "original_title": "Force of Evil",
+        "release_year": 1950,
+        "popularity": 1.6501,
+        "score": 120.2
+      },
+      {
+        "tmdb_id": 860154,
+        "title": "Force of Evil",
+        "original_title": "Force of Evil",
+        "release_year": 1989,
+        "popularity": 0.4809,
+        "score": 100
+      },
+      {
+        "tmdb_id": 284319,
+        "title": "The Force of Evil",
+        "original_title": "The Force of Evil",
+        "release_year": 1977,
+        "popularity": 0.4585,
+        "score": 40
+      }
+    ]
+  },
+  {
+    "numero": 805,
+    "titulo": "Bicycle Thieves",
+    "ano": 1948,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5156,
+        "title": "Ladrões de Bicicleta",
+        "original_title": "Ladri di biciclette",
+        "release_year": 1948,
+        "popularity": 5.4144,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 818,
+    "titulo": "Beauty and the Beast",
+    "ano": 1946,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 648,
+        "title": "A Bela e a Fera",
+        "original_title": "La Belle et la Bête",
+        "release_year": 1946,
+        "popularity": 4.594,
+        "score": 85.5
+      }
+    ]
+  },
+  {
+    "numero": 820,
+    "titulo": "Paisan",
+    "ano": 1946,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 8429,
+        "title": "Paisà",
+        "original_title": "Paisà",
+        "release_year": 1946,
+        "popularity": 2.3882,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 822,
+    "titulo": "Rome, Open City",
+    "ano": 1945,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 307,
+        "title": "Roma, Cidade Aberta",
+        "original_title": "Roma città aperta",
+        "release_year": 1945,
+        "popularity": 3.6911,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 825,
+    "titulo": "Children of Paradise",
+    "ano": 1945,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 2457,
+        "title": "O Boulevard do Crime",
+        "original_title": "Les Enfants du Paradis",
+        "release_year": 1945,
+        "popularity": 2.7278,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 830,
+    "titulo": "Ivan the Terrible, Part I",
+    "ano": 1944,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 9797,
+        "title": "Ivan, o Terrível - Parte I",
+        "original_title": "Иван Грозный",
+        "release_year": 1944,
+        "popularity": 2.7549,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 833,
+    "titulo": "Henry V",
+    "ano": 1944,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 22638,
+        "title": "Henrique V",
+        "original_title": "The Chronicle History of King Henry the Fifth with His Battell Fought at Agincourt in France",
+        "release_year": 1944,
+        "popularity": 1.2373,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 838,
+    "titulo": "Obsession",
+    "ano": 1943,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5155,
+        "title": "Obsessão",
+        "original_title": "Ossessione",
+        "release_year": 1943,
+        "popularity": 1.7903,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 116712,
+        "title": "Os Mistérios da Vida",
+        "original_title": "Flesh and Fantasy",
+        "release_year": 1943,
+        "popularity": 0.9494,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 871,
+    "titulo": "The Story of the Last Chrysanthemum",
+    "ano": 1939,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 46069,
+        "title": "Crisântemos Tardios",
+        "original_title": "残菊物語",
+        "release_year": 1939,
+        "popularity": 2.6418,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 872,
+    "titulo": "The Rules of the Game",
+    "ano": 1939,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 776,
+        "title": "A Regra do Jogo",
+        "original_title": "La Règle du jeu",
+        "release_year": 1939,
+        "popularity": 2.2698,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 876,
+    "titulo": "Daybreak",
+    "ano": 1939,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 27053,
+        "title": "Trágico Amanhecer",
+        "original_title": "Le jour se lève",
+        "release_year": 1939,
+        "popularity": 1.3159,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 884,
+    "titulo": "Olympia Part One: Festival of the Nations",
+    "ano": 1938,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 677,
+        "title": "Olimpíadas e Mocidade Olímpica - Parte 1: Festa das Nações",
+        "original_title": "Olympia - Fest der Völker",
+        "release_year": 1938,
+        "popularity": 1.2484,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 886,
+    "titulo": "The Baker’s Wife",
+    "ano": 1938,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 43844,
+        "title": "A Mulher do Padeiro",
+        "original_title": "La Femme du boulanger",
+        "release_year": 1938,
+        "popularity": 0.9859,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 894,
+    "titulo": "Song at Midnight",
+    "ano": 1937,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 30992,
+        "title": "Canção da Noite",
+        "original_title": "夜半歌声",
+        "release_year": 1937,
+        "popularity": 1.2096,
+        "score": 80.1
+      }
+    ]
+  },
+  {
+    "numero": 896,
+    "titulo": "Grand Illusion",
+    "ano": 1937,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 777,
+        "title": "A Grande Ilusão",
+        "original_title": "La Grande Illusion",
+        "release_year": 1937,
+        "popularity": 2.4555,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 899,
+    "titulo": "A Day in the Country",
+    "ano": 1946,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 43878,
+        "title": "Um Dia no Campo",
+        "original_title": "Partie de campagne",
+        "release_year": 1946,
+        "popularity": 1.2986,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 903,
+    "titulo": "The Story of a Cheat",
+    "ano": 1936,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 65642,
+        "title": "O Romance de um Trapaceiro",
+        "original_title": "Le Roman d'un tricheur",
+        "release_year": 1936,
+        "popularity": 0.6107,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 919,
+    "titulo": "The Goddess",
+    "ano": 1934,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 67588,
+        "title": "A Deusa da Primavera",
+        "original_title": "The Goddess of Spring",
+        "release_year": 1934,
+        "popularity": 1.0977,
+        "score": 125.1
+      },
+      {
+        "tmdb_id": 112698,
+        "title": "A Deusa",
+        "original_title": "神女",
+        "release_year": 1934,
+        "popularity": 1.7636,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 1071932,
+        "title": "Inyaah (Jungle Goddess)",
+        "original_title": "Inyaah (Jungle Goddess)",
+        "release_year": 1934,
+        "popularity": 0.1463,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 921,
+    "titulo": "Triumph of the Will",
+    "ano": 1935,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 39266,
+        "title": "O Triunfo da Vontade",
+        "original_title": "Triumph des Willens",
+        "release_year": 1935,
+        "popularity": 2.0474,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 924,
+    "titulo": "Land Without Bread",
+    "ano": 1933,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 91,
+        "title": "Terra sem Pão",
+        "original_title": "Las Hurdes",
+        "release_year": 1933,
+        "popularity": 0.7782,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 927,
+    "titulo": "Zero for Conduct",
+    "ano": 1933,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 44494,
+        "title": "Zero de Conduta",
+        "original_title": "Zéro de conduite : Jeunes diables au collège",
+        "release_year": 1933,
+        "popularity": 1.0044,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 938,
+    "titulo": "Boudu Saved from Drowning",
+    "ano": 1932,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 48365,
+        "title": "Boudu, Salvo das Águas",
+        "original_title": "Boudu sauvé des eaux",
+        "release_year": 1932,
+        "popularity": 0.5431,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 940,
+    "titulo": "Vampyr",
+    "ano": 1932,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 779,
+        "title": "O Vampiro",
+        "original_title": "Vampyr - Der Traum des Allan Grey",
+        "release_year": 1932,
+        "popularity": 2.7542,
+        "score": 125.3
+      }
+    ]
+  },
+  {
+    "numero": 941,
+    "titulo": "M",
+    "ano": 1931,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 832,
+        "title": "M, o Vampiro de Dusseldorf",
+        "original_title": "M - Eine Stadt sucht einen Mörder",
+        "release_year": 1931,
+        "popularity": 4.0709,
+        "score": 125.4
+      },
+      {
+        "tmdb_id": 35545,
+        "title": "Mata Hari",
+        "original_title": "Mata Hari",
+        "release_year": 1931,
+        "popularity": 2.1165,
+        "score": 125.2
+      },
+      {
+        "tmdb_id": 3019,
+        "title": "O Médico e o Monstro",
+        "original_title": "Dr. Jekyll and Mr. Hyde",
+        "release_year": 1931,
+        "popularity": 1.9035,
+        "score": 125.2
+      }
+    ]
+  },
+  {
+    "numero": 949,
+    "titulo": "Earth",
+    "ano": 1930,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 46594,
+        "title": "Terra",
+        "original_title": "Земля",
+        "release_year": 1930,
+        "popularity": 2.1376,
+        "score": 85.2
+      },
+      {
+        "tmdb_id": 975521,
+        "title": "Земя",
+        "original_title": "Земя",
+        "release_year": 1930,
+        "popularity": 0.2634,
+        "score": 80
+      },
+      {
+        "tmdb_id": 334507,
+        "title": "Terra",
+        "original_title": "Земля жаждет",
+        "release_year": 1930,
+        "popularity": 0.1654,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 952,
+    "titulo": "The Blue Angel",
+    "ano": 1930,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 228,
+        "title": "O Anjo Azul",
+        "original_title": "Der blaue Engel",
+        "release_year": 1930,
+        "popularity": 2.6408,
+        "score": 85.3
+      },
+      {
+        "tmdb_id": 956861,
+        "title": "Marlene Dietrich, “Der Blaue Engel” Screen Test",
+        "original_title": "Marlene Dietrich, “Der Blaue Engel” Screen Test",
+        "release_year": 1930,
+        "popularity": 0.1991,
+        "score": 80
+      }
+    ]
+  },
+  {
+    "numero": 955,
+    "titulo": "Pandora’s Box",
+    "ano": 1929,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 905,
+        "title": "A Caixa de Pandora",
+        "original_title": "Die Büchse der Pandora",
+        "release_year": 1929,
+        "popularity": 1.6122,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 956,
+    "titulo": "Man with a Movie Camera",
+    "ano": 1929,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 26317,
+        "title": "Um Homem com uma Câmera",
+        "original_title": "Человек с киноаппаратом",
+        "release_year": 1929,
+        "popularity": 3.8639,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 957,
+    "titulo": "A Throw of Dice",
+    "ano": 1929,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 35454,
+        "title": "Sunita",
+        "original_title": "Prapancha Pash",
+        "release_year": 1929,
+        "popularity": 1.7077,
+        "score": 80.2
+      }
+    ]
+  },
+  {
+    "numero": 958,
+    "titulo": "Storm Over Asia",
+    "ano": 1928,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 84273,
+        "title": "Tempestade Sobre a Ásia",
+        "original_title": "Потомок Чингисхана",
+        "release_year": 1928,
+        "popularity": 1.737,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 961,
+    "titulo": "The Passion of Joan of Arc",
+    "ano": 1928,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 780,
+        "title": "O Martírio de Joana D'Arc",
+        "original_title": "La Passion de Jeanne d'Arc",
+        "release_year": 1928,
+        "popularity": 3.8497,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 967,
+    "titulo": "October (Ten Days that Shook the World)",
+    "ano": 1928,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 697,
+        "title": "Outubro",
+        "original_title": "Октябрь",
+        "release_year": 1928,
+        "popularity": 2.1484,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 972,
+    "titulo": "The Adventures of Prince Achmed",
+    "ano": 1926,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 19354,
+        "title": "As Aventuras do Príncipe Achmed",
+        "original_title": "Die Abenteuer des Prinzen Achmed",
+        "release_year": 1926,
+        "popularity": 1.9948,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 975,
+    "titulo": "Battleship Potemkin",
+    "ano": 1925,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 643,
+        "title": "O Encouraçado Potemkin",
+        "original_title": "Броненосец Потёмкин",
+        "release_year": 1925,
+        "popularity": 5.5957,
+        "score": 85.6
+      }
+    ]
+  },
+  {
+    "numero": 982,
+    "titulo": "Strike",
+    "ano": 1925,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 911900,
+        "title": "Lightnin' Strikes",
+        "original_title": "Lightnin' Strikes",
+        "release_year": 1925,
+        "popularity": 0.3249,
+        "score": 120
+      },
+      {
+        "tmdb_id": 962,
+        "title": "Em Busca do Ouro",
+        "original_title": "The Gold Rush",
+        "release_year": 1925,
+        "popularity": 4.522,
+        "score": 85.5
+      },
+      {
+        "tmdb_id": 44967,
+        "title": "A Greve",
+        "original_title": "Стачка",
+        "release_year": 1925,
+        "popularity": 2.7736,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 983,
+    "titulo": "The Last Laugh",
+    "ano": 1924,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5991,
+        "title": "A Última Gargalhada",
+        "original_title": "Der letzte Mann",
+        "release_year": 1924,
+        "popularity": 2.6515,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 988,
+    "titulo": "Nosferatu",
+    "ano": 1922,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 653,
+        "title": "Nosferatu: Uma Sinfonia de Horror",
+        "original_title": "Nosferatu, eine Symphonie des Grauens",
+        "release_year": 1922,
+        "popularity": 6.6271,
+        "score": 125.7
+      }
+    ]
+  },
+  {
+    "numero": 990,
+    "titulo": "Dr. Mabuse, the Gambler",
+    "ano": 1922,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 5998,
+        "title": "Dr. Mabuse, o Jogador",
+        "original_title": "Dr. Mabuse, der Spieler",
+        "release_year": 1922,
+        "popularity": 1.7681,
+        "score": 85.2
+      }
+    ]
+  },
+  {
+    "numero": 991,
+    "titulo": "The Smiling Madame Beudet",
+    "ano": 1923,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 49452,
+        "title": "A Sorridente Senhora Beudet",
+        "original_title": "La Souriante Madame Beudet",
+        "release_year": 1923,
+        "popularity": 0.7539,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 992,
+    "titulo": "The Phantom Carriage",
+    "ano": 1921,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 58129,
+        "title": "A Carruagem Fantasma",
+        "original_title": "Körkarlen",
+        "release_year": 1921,
+        "popularity": 3.19,
+        "score": 85.3
+      }
+    ]
+  },
+  {
+    "numero": 995,
+    "titulo": "Broken Blossoms",
+    "ano": 1919,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 899,
+        "title": "Lírio Partido",
+        "original_title": "Broken Blossoms or The Yellow Man and the Girl",
+        "release_year": 1919,
+        "popularity": 1.3703,
+        "score": 125.1
+      }
+    ]
+  },
+  {
+    "numero": 996,
+    "titulo": "The Cabinet of Dr. Caligari",
+    "ano": 1920,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 234,
+        "title": "O Gabinete do Dr. Caligari",
+        "original_title": "Das Cabinet des Dr. Caligari",
+        "release_year": 1920,
+        "popularity": 4.2857,
+        "score": 85.4
+      }
+    ]
+  },
+  {
+    "numero": 998,
+    "titulo": "The Vampires or, The Arch Criminals of Paris",
+    "ano": 1915,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 29082,
+        "title": "Os Vampiros",
+        "original_title": "Les Vampires",
+        "release_year": 1915,
+        "popularity": 1.0859,
+        "score": 85.1
+      }
+    ]
+  },
+  {
+    "numero": 1001,
+    "titulo": "A Trip to the Moon",
+    "ano": 1902,
+    "motivo": "baixa_confianca",
+    "candidatos": [
+      {
+        "tmdb_id": 775,
+        "title": "Viagem à Lua",
+        "original_title": "Le Voyage dans la Lune",
+        "release_year": 1902,
+        "popularity": 5.6418,
+        "score": 85.6
+      }
+    ]
+  }
+]

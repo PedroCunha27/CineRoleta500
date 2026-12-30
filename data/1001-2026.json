@@ -2,5006 +2,6007 @@
   {
     "numero": 1,
     "titulo": "Sirāt",
-    "ano": 2025
+    "ano": 2025,
+    "tmdb_id": 1151272
   },
   {
     "numero": 2,
     "titulo": "Weapons",
-    "ano": 2025
+    "ano": 2025,
+    "tmdb_id": 1078605
   },
   {
     "numero": 3,
     "titulo": "Sinners",
-    "ano": 2025
+    "ano": 2025,
+    "tmdb_id": 1233413
   },
   {
     "numero": 4,
     "titulo": "It Was Just an Accident",
-    "ano": 2025
+    "ano": 2025,
+    "tmdb_id": 1691860
   },
   {
     "numero": 5,
     "titulo": "Sorry, Baby",
-    "ano": 2025
+    "ano": 2025,
+    "tmdb_id": 1205515
   },
   {
     "numero": 6,
     "titulo": "One Battle After Another",
-    "ano": 2025
+    "ano": 2025,
+    "tmdb_id": 1054867
   },
   {
     "numero": 7,
     "titulo": "Anora",
-    "ano": 2024
+    "ano": 2024,
+    "tmdb_id": 1064213
   },
   {
     "numero": 8,
     "titulo": "The Brutalist",
-    "ano": 2024
+    "ano": 2024,
+    "tmdb_id": 549509
   },
   {
     "numero": 9,
     "titulo": "Sing Sing",
-    "ano": 2023
+    "ano": 2023,
+    "tmdb_id": 1155828
   },
   {
     "numero": 10,
     "titulo": "The Zone of Interest",
-    "ano": 2023
+    "ano": 2023,
+    "tmdb_id": 467244
   },
   {
     "numero": 11,
     "titulo": "Oppenheimer",
-    "ano": 2023
+    "ano": 2023,
+    "tmdb_id": 872585
   },
   {
     "numero": 12,
     "titulo": "Barbie",
-    "ano": 2023
+    "ano": 2023,
+    "tmdb_id": 346698
   },
   {
     "numero": 13,
     "titulo": "Anatomy of a Fall",
-    "ano": 2023
+    "ano": 2023,
+    "tmdb_id": null
   },
   {
     "numero": 14,
     "titulo": "RRR",
-    "ano": 2022
+    "ano": 2022,
+    "tmdb_id": null
   },
   {
     "numero": 15,
     "titulo": "Aftersun",
-    "ano": 2022
+    "ano": 2022,
+    "tmdb_id": 965150
   },
   {
     "numero": 16,
     "titulo": "Summer of Soul (…Or, When the Revolution Could Not Be Televised)",
-    "ano": 2021
+    "ano": 2021,
+    "tmdb_id": 776527
   },
   {
     "numero": 17,
     "titulo": "Dune",
-    "ano": 2021
+    "ano": 2021,
+    "tmdb_id": 438631
   },
   {
     "numero": 18,
     "titulo": "Nomadland",
-    "ano": 2020
+    "ano": 2020,
+    "tmdb_id": 581734
   },
   {
     "numero": 19,
     "titulo": "Drive My Car",
-    "ano": 2021
+    "ano": 2021,
+    "tmdb_id": 758866
   },
   {
     "numero": 20,
     "titulo": "Quo Vadis, Aida?",
-    "ano": 2020
+    "ano": 2020,
+    "tmdb_id": 728118
   },
   {
     "numero": 21,
     "titulo": "Lovers Rock",
-    "ano": 2020
+    "ano": 2020,
+    "tmdb_id": null
   },
   {
     "numero": 22,
     "titulo": "Portrait of a Lady on Fire",
-    "ano": 2019
+    "ano": 2019,
+    "tmdb_id": null
   },
   {
     "numero": 23,
     "titulo": "For Sama",
-    "ano": 2019
+    "ano": 2019,
+    "tmdb_id": 576017
   },
   {
     "numero": 24,
     "titulo": "Parasite",
-    "ano": 2019
+    "ano": 2019,
+    "tmdb_id": null
   },
   {
     "numero": 25,
     "titulo": "Black Panther",
-    "ano": 2018
+    "ano": 2018,
+    "tmdb_id": 284054
   },
   {
     "numero": 26,
     "titulo": "Get Out",
-    "ano": 2017
+    "ano": 2017,
+    "tmdb_id": 419430
   },
   {
     "numero": 27,
     "titulo": "Call Me by Your Name",
-    "ano": 2017
+    "ano": 2017,
+    "tmdb_id": 398818
   },
   {
     "numero": 28,
     "titulo": "Lady Bird",
-    "ano": 2017
+    "ano": 2017,
+    "tmdb_id": 391713
   },
   {
     "numero": 29,
     "titulo": "Moonlight",
-    "ano": 2016
+    "ano": 2016,
+    "tmdb_id": 376867
   },
   {
     "numero": 30,
     "titulo": "Toni Erdmann",
-    "ano": 2016
+    "ano": 2016,
+    "tmdb_id": 374475
   },
   {
     "numero": 31,
     "titulo": "La La Land",
-    "ano": 2016
+    "ano": 2016,
+    "tmdb_id": 313369
   },
   {
     "numero": 32,
     "titulo": "Mad Max: Fury Road",
-    "ano": 2015
+    "ano": 2015,
+    "tmdb_id": 76341
   },
   {
     "numero": 33,
     "titulo": "Tangerine",
-    "ano": 2015
+    "ano": 2015,
+    "tmdb_id": 308084
   },
   {
     "numero": 34,
     "titulo": "Son of Saul",
-    "ano": 2015
+    "ano": 2015,
+    "tmdb_id": null
   },
   {
     "numero": 35,
     "titulo": "The Grand Budapest Hotel",
-    "ano": 2014
+    "ano": 2014,
+    "tmdb_id": 120467
   },
   {
     "numero": 36,
     "titulo": "Boyhood",
-    "ano": 2014
+    "ano": 2014,
+    "tmdb_id": 85350
   },
   {
     "numero": 37,
     "titulo": "12 Years a Slave",
-    "ano": 2013
+    "ano": 2013,
+    "tmdb_id": 76203
   },
   {
     "numero": 38,
     "titulo": "Blue Is the Warmest Color",
-    "ano": 2013
+    "ano": 2013,
+    "tmdb_id": null
   },
   {
     "numero": 39,
     "titulo": "The Great Beauty",
-    "ano": 2013
+    "ano": 2013,
+    "tmdb_id": null
   },
   {
     "numero": 40,
     "titulo": "Gravity",
-    "ano": 2013
+    "ano": 2013,
+    "tmdb_id": 49047
   },
   {
     "numero": 41,
     "titulo": "The Artist",
-    "ano": 2011
+    "ano": 2011,
+    "tmdb_id": 74643
   },
   {
     "numero": 42,
     "titulo": "The Social Network",
-    "ano": 2010
+    "ano": 2010,
+    "tmdb_id": 37799
   },
   {
     "numero": 43,
     "titulo": "Inception",
-    "ano": 2010
+    "ano": 2010,
+    "tmdb_id": 27205
   },
   {
     "numero": 44,
     "titulo": "Nostalgia for the Light",
-    "ano": 2010
+    "ano": 2010,
+    "tmdb_id": null
   },
   {
     "numero": 45,
     "titulo": "Avatar",
-    "ano": 2009
+    "ano": 2009,
+    "tmdb_id": 19995
   },
   {
     "numero": 46,
     "titulo": "District 9",
-    "ano": 2009
+    "ano": 2009,
+    "tmdb_id": 17654
   },
   {
     "numero": 47,
     "titulo": "Let the Right One In",
-    "ano": 2008
+    "ano": 2008,
+    "tmdb_id": null
   },
   {
     "numero": 48,
     "titulo": "The Dark Knight",
-    "ano": 2008
+    "ano": 2008,
+    "tmdb_id": 155
   },
   {
     "numero": 49,
     "titulo": "The Hurt Locker",
-    "ano": 2008
+    "ano": 2008,
+    "tmdb_id": 12162
   },
   {
     "numero": 50,
     "titulo": "There Will Be Blood",
-    "ano": 2007
+    "ano": 2007,
+    "tmdb_id": 7345
   },
   {
     "numero": 51,
     "titulo": "Paranormal Activity",
-    "ano": 2007
+    "ano": 2007,
+    "tmdb_id": null
   },
   {
     "numero": 52,
     "titulo": "The Lives of Others",
-    "ano": 2006
+    "ano": 2006,
+    "tmdb_id": null
   },
   {
     "numero": 53,
     "titulo": "Pan’s Labyrinth",
-    "ano": 2006
+    "ano": 2006,
+    "tmdb_id": null
   },
   {
     "numero": 54,
     "titulo": "Brokeback Mountain",
-    "ano": 2005
+    "ano": 2005,
+    "tmdb_id": 142
   },
   {
     "numero": 55,
     "titulo": "Downfall",
-    "ano": 2004
+    "ano": 2004,
+    "tmdb_id": null
   },
   {
     "numero": 56,
     "titulo": "Moolaadé",
-    "ano": 2004
+    "ano": 2004,
+    "tmdb_id": 39504
   },
   {
     "numero": 57,
     "titulo": "Head-On",
-    "ano": 2004
+    "ano": 2004,
+    "tmdb_id": null
   },
   {
     "numero": 58,
     "titulo": "Osama",
-    "ano": 2003
+    "ano": 2003,
+    "tmdb_id": 14757
   },
   {
     "numero": 59,
     "titulo": "Good Bye, Lenin!",
-    "ano": 2003
+    "ano": 2003,
+    "tmdb_id": 338
   },
   {
     "numero": 60,
     "titulo": "Oldboy",
-    "ano": 2003
+    "ano": 2003,
+    "tmdb_id": 670
   },
   {
     "numero": 61,
     "titulo": "Aileen: Life and Death of a Serial Killer",
-    "ano": 2003
+    "ano": 2003,
+    "tmdb_id": 37088
   },
   {
     "numero": 62,
     "titulo": "Elephant",
-    "ano": 2003
+    "ano": 2003,
+    "tmdb_id": 1807
   },
   {
     "numero": 63,
     "titulo": "City of God",
-    "ano": 2002
+    "ano": 2002,
+    "tmdb_id": null
   },
   {
     "numero": 64,
     "titulo": "Bowling for Columbine",
-    "ano": 2002
+    "ano": 2002,
+    "tmdb_id": 1430
   },
   {
     "numero": 65,
     "titulo": "Russian Ark",
-    "ano": 2002
+    "ano": 2002,
+    "tmdb_id": null
   },
   {
     "numero": 66,
     "titulo": "Spirited Away",
-    "ano": 2001
+    "ano": 2001,
+    "tmdb_id": null
   },
   {
     "numero": 67,
     "titulo": "The Lord of the Rings: The Fellowship of the Ring",
-    "ano": 2001
+    "ano": 2001,
+    "tmdb_id": 120
   },
   {
     "numero": 68,
     "titulo": "Crouching Tiger, Hidden Dragon",
-    "ano": 2000
+    "ano": 2000,
+    "tmdb_id": null
   },
   {
     "numero": 69,
     "titulo": "Memento",
-    "ano": 2000
+    "ano": 2000,
+    "tmdb_id": 77
   },
   {
     "numero": 70,
     "titulo": "Requiem for a Dream",
-    "ano": 2000
+    "ano": 2000,
+    "tmdb_id": 641
   },
   {
     "numero": 71,
     "titulo": "Gladiator",
-    "ano": 2000
+    "ano": 2000,
+    "tmdb_id": 98
   },
   {
     "numero": 72,
     "titulo": "In the Mood for Love",
-    "ano": 2000
+    "ano": 2000,
+    "tmdb_id": 654086
   },
   {
     "numero": 73,
     "titulo": "The Gleaners and I",
-    "ano": 2000
+    "ano": 2000,
+    "tmdb_id": null
   },
   {
     "numero": 74,
     "titulo": "The Matrix",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": 603
   },
   {
     "numero": 75,
     "titulo": "All About My Mother",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": null
   },
   {
     "numero": 76,
     "titulo": "Beau Travail",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": 14626
   },
   {
     "numero": 77,
     "titulo": "Audition",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": null
   },
   {
     "numero": 78,
     "titulo": "Fight Club",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": 550
   },
   {
     "numero": 79,
     "titulo": "The Sixth Sense",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": 745
   },
   {
     "numero": 80,
     "titulo": "Being John Malkovich",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": 492
   },
   {
     "numero": 81,
     "titulo": "The Blair Witch Project",
-    "ano": 1999
+    "ano": 1999,
+    "tmdb_id": 2667
   },
   {
     "numero": 82,
     "titulo": "Happiness",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": 10683
   },
   {
     "numero": 83,
     "titulo": "Ring",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": null
   },
   {
     "numero": 84,
     "titulo": "The Celebration",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": null
   },
   {
     "numero": 85,
     "titulo": "Buffalo ’66",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": 9464
   },
   {
     "numero": 86,
     "titulo": "Rushmore",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": 11545
   },
   {
     "numero": 87,
     "titulo": "Run Lola Run",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": null
   },
   {
     "numero": 88,
     "titulo": "Saving Private Ryan",
-    "ano": 1998
+    "ano": 1998,
+    "tmdb_id": 857
   },
   {
     "numero": 89,
     "titulo": "Taste of Cherry",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": null
   },
   {
     "numero": 90,
     "titulo": "Titanic",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 597
   },
   {
     "numero": 91,
     "titulo": "The Sweet Hereafter",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 10217
   },
   {
     "numero": 92,
     "titulo": "Open Your Eyes",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": null
   },
   {
     "numero": 93,
     "titulo": "Funny Games",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 10234
   },
   {
     "numero": 94,
     "titulo": "L.A. Confidential",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 2118
   },
   {
     "numero": 95,
     "titulo": "Boogie Nights",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 4995
   },
   {
     "numero": 96,
     "titulo": "Fireworks",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 377255
   },
   {
     "numero": 97,
     "titulo": "The Ice Storm",
-    "ano": 1997
+    "ano": 1997,
+    "tmdb_id": 68924
   },
   {
     "numero": 98,
     "titulo": "Independence Day",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 602
   },
   {
     "numero": 99,
     "titulo": "Breaking the Waves",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 145
   },
   {
     "numero": 100,
     "titulo": "Lone Star",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 26748
   },
   {
     "numero": 101,
     "titulo": "The English Patient",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 409
   },
   {
     "numero": 102,
     "titulo": "Secrets & Lies",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 11159
   },
   {
     "numero": 103,
     "titulo": "Scream",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 4232
   },
   {
     "numero": 104,
     "titulo": "Shine",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 7863
   },
   {
     "numero": 105,
     "titulo": "Three Lives and Only One Death",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": null
   },
   {
     "numero": 106,
     "titulo": "Gabbeh",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 43771
   },
   {
     "numero": 107,
     "titulo": "Fargo",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 275
   },
   {
     "numero": 108,
     "titulo": "Trainspotting",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 627
   },
   {
     "numero": 109,
     "titulo": "Zero Kelvin",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": null
   },
   {
     "numero": 110,
     "titulo": "The Usual Suspects",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 629
   },
   {
     "numero": 111,
     "titulo": "Dead Man",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 922
   },
   {
     "numero": 112,
     "titulo": "Toy Story",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 862
   },
   {
     "numero": 113,
     "titulo": "Heat",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 949
   },
   {
     "numero": 114,
     "titulo": "Safe",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 32646
   },
   {
     "numero": 115,
     "titulo": "Clueless",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 9603
   },
   {
     "numero": 116,
     "titulo": "Cyclo",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": null
   },
   {
     "numero": 117,
     "titulo": "Dilwale Dulhania Le Jayenge",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": null
   },
   {
     "numero": 118,
     "titulo": "Underground",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": null
   },
   {
     "numero": 119,
     "titulo": "The White Balloon",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": null
   },
   {
     "numero": 120,
     "titulo": "Smoke",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 10149
   },
   {
     "numero": 121,
     "titulo": "Se7en",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 807
   },
   {
     "numero": 122,
     "titulo": "Babe",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 9598
   },
   {
     "numero": 123,
     "titulo": "Deseret",
-    "ano": 1996
+    "ano": 1996,
+    "tmdb_id": 97046
   },
   {
     "numero": 124,
     "titulo": "Braveheart",
-    "ano": 1995
+    "ano": 1995,
+    "tmdb_id": 197
   },
   {
     "numero": 125,
     "titulo": "The Kingdom",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": null
   },
   {
     "numero": 126,
     "titulo": "Chungking Express",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": null
   },
   {
     "numero": 127,
     "titulo": "Dear Diary",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": null
   },
   {
     "numero": 128,
     "titulo": "The Shawshank Redemption",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 278
   },
   {
     "numero": 129,
     "titulo": "Through the Olive Trees",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": null
   },
   {
     "numero": 130,
     "titulo": "Forrest Gump",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 13
   },
   {
     "numero": 131,
     "titulo": "Four Weddings and a Funeral",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 712
   },
   {
     "numero": 132,
     "titulo": "Clerks",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 2292
   },
   {
     "numero": 133,
     "titulo": "Satantango",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 31414
   },
   {
     "numero": 134,
     "titulo": "Hoop Dreams",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 14275
   },
   {
     "numero": 135,
     "titulo": "The Adventures of Priscilla, Queen of the Desert",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 2759
   },
   {
     "numero": 136,
     "titulo": "Muriel’s Wedding",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 236
   },
   {
     "numero": 137,
     "titulo": "Natural Born Killers",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 241
   },
   {
     "numero": 138,
     "titulo": "Three Colours: Red",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": null
   },
   {
     "numero": 139,
     "titulo": "Pulp Fiction",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 680
   },
   {
     "numero": 140,
     "titulo": "Heavenly Creatures",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 1024
   },
   {
     "numero": 141,
     "titulo": "Crumb",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 26564
   },
   {
     "numero": 142,
     "titulo": "Wild Reeds",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": null
   },
   {
     "numero": 143,
     "titulo": "The Last Seduction",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 25284
   },
   {
     "numero": 144,
     "titulo": "The Lion King",
-    "ano": 1994
+    "ano": 1994,
+    "tmdb_id": 8587
   },
   {
     "numero": 145,
     "titulo": "Jurassic Park",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 329
   },
   {
     "numero": 146,
     "titulo": "Thirty Two Short Films About Glenn Gould",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 20967
   },
   {
     "numero": 147,
     "titulo": "The Wedding Banquet",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": null
   },
   {
     "numero": 148,
     "titulo": "The Piano",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 713
   },
   {
     "numero": 149,
     "titulo": "Groundhog Day",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 137
   },
   {
     "numero": 150,
     "titulo": "Farewell My Concubine",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": null
   },
   {
     "numero": 151,
     "titulo": "Three Colours: Blue",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": null
   },
   {
     "numero": 152,
     "titulo": "Schindler’s List",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 424
   },
   {
     "numero": 153,
     "titulo": "Short Cuts",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 695
   },
   {
     "numero": 154,
     "titulo": "The Blue Kite",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": null
   },
   {
     "numero": 155,
     "titulo": "The Puppetmaster",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": null
   },
   {
     "numero": 156,
     "titulo": "Philadelphia",
-    "ano": 1993
+    "ano": 1993,
+    "tmdb_id": 9800
   },
   {
     "numero": 157,
     "titulo": "The Crying Game",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 11386
   },
   {
     "numero": 158,
     "titulo": "Man Bites Dog",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": null
   },
   {
     "numero": 159,
     "titulo": "Center Stage",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 68004
   },
   {
     "numero": 160,
     "titulo": "Unforgiven",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 33
   },
   {
     "numero": 161,
     "titulo": "A Tale of Winter",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": null
   },
   {
     "numero": 162,
     "titulo": "Glengarry Glen Ross",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 9504
   },
   {
     "numero": 163,
     "titulo": "Reservoir Dogs",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 500
   },
   {
     "numero": 164,
     "titulo": "The Player",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 10403
   },
   {
     "numero": 165,
     "titulo": "Strictly Ballroom",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 10409
   },
   {
     "numero": 166,
     "titulo": "Romper Stomper",
-    "ano": 1992
+    "ano": 1992,
+    "tmdb_id": 10412
   },
   {
     "numero": 167,
     "titulo": "Hearts of Darkness: A Filmmaker’s Apocalypse",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 4539
   },
   {
     "numero": 168,
     "titulo": "Raise the Red Lantern",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": null
   },
   {
     "numero": 169,
     "titulo": "Tongues Untied",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 97049
   },
   {
     "numero": 170,
     "titulo": "The Double Life of Véronique",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": null
   },
   {
     "numero": 171,
     "titulo": "Delicatessen",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 892
   },
   {
     "numero": 172,
     "titulo": "Terminator 2: Judgment Day",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 280
   },
   {
     "numero": 173,
     "titulo": "The Silence of the Lambs",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 274
   },
   {
     "numero": 174,
     "titulo": "My Own Private Idaho",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 468
   },
   {
     "numero": 175,
     "titulo": "Thelma & Louise",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 1541
   },
   {
     "numero": 176,
     "titulo": "Once Upon a Time in China",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": null
   },
   {
     "numero": 177,
     "titulo": "Slacker",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 14022
   },
   {
     "numero": 178,
     "titulo": "JFK",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 820
   },
   {
     "numero": 179,
     "titulo": "A Brighter Summer Day",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": null
   },
   {
     "numero": 180,
     "titulo": "The Rapture",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 1411
   },
   {
     "numero": 181,
     "titulo": "La Belle Noiseuse",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 12627
   },
   {
     "numero": 182,
     "titulo": "Boyz n the Hood",
-    "ano": 1991
+    "ano": 1991,
+    "tmdb_id": 650
   },
   {
     "numero": 183,
     "titulo": "Europa Europa",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 8996
   },
   {
     "numero": 184,
     "titulo": "Edward Scissorhands",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 162
   },
   {
     "numero": 185,
     "titulo": "Total Recall",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 861
   },
   {
     "numero": 186,
     "titulo": "Archangel",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 85559
   },
   {
     "numero": 187,
     "titulo": "Henry: Portrait of a Serial Killer",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 10692
   },
   {
     "numero": 188,
     "titulo": "Dances with Wolves",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 581
   },
   {
     "numero": 189,
     "titulo": "Pretty Woman",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 114
   },
   {
     "numero": 190,
     "titulo": "King of New York",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 9558
   },
   {
     "numero": 191,
     "titulo": "Close-Up",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 30017
   },
   {
     "numero": 192,
     "titulo": "GoodFellas",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 769
   },
   {
     "numero": 193,
     "titulo": "No Fear, No Die",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": null
   },
   {
     "numero": 194,
     "titulo": "Trust",
-    "ano": 1990
+    "ano": 1990,
+    "tmdb_id": 37291
   },
   {
     "numero": 195,
     "titulo": "A City of Sadness",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": null
   },
   {
     "numero": 196,
     "titulo": "sex, lies, and videotape",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 1412
   },
   {
     "numero": 197,
     "titulo": "Roger & Me",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 1779
   },
   {
     "numero": 198,
     "titulo": "The Unbelievable Truth",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 38545
   },
   {
     "numero": 199,
     "titulo": "Do the Right Thing",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 925
   },
   {
     "numero": 200,
     "titulo": "The Asthenic Syndrome",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": null
   },
   {
     "numero": 201,
     "titulo": "Drugstore Cowboy",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 476
   },
   {
     "numero": 202,
     "titulo": "The Killer",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": null
   },
   {
     "numero": 203,
     "titulo": "My Left Foot: The Story of Christy Brown",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 10161
   },
   {
     "numero": 204,
     "titulo": "The Cook, the Thief, His Wife & Her Lover",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 7452
   },
   {
     "numero": 205,
     "titulo": "Glory",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 9665
   },
   {
     "numero": 206,
     "titulo": "Field of Dreams",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 2323
   },
   {
     "numero": 207,
     "titulo": "Batman",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 268
   },
   {
     "numero": 208,
     "titulo": "Crimes and Misdemeanors",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 11562
   },
   {
     "numero": 209,
     "titulo": "When Harry Met Sally…",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": 639
   },
   {
     "numero": 210,
     "titulo": "Distant Voices, Still Lives",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 41799
   },
   {
     "numero": 211,
     "titulo": "RoboCop",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 5548
   },
   {
     "numero": 212,
     "titulo": "Dead Ringers",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 9540
   },
   {
     "numero": 213,
     "titulo": "Dangerous Liaisons",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 859
   },
   {
     "numero": 214,
     "titulo": "Die Hard",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 562
   },
   {
     "numero": 215,
     "titulo": "Rain Man",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 380
   },
   {
     "numero": 216,
     "titulo": "Dekalog",
-    "ano": 1989
+    "ano": 1989,
+    "tmdb_id": null
   },
   {
     "numero": 217,
     "titulo": "Who Framed Roger Rabbit",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 856
   },
   {
     "numero": 218,
     "titulo": "Big",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 2280
   },
   {
     "numero": 219,
     "titulo": "Grave of the Fireflies",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": null
   },
   {
     "numero": 220,
     "titulo": "Cinema Paradiso",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 11216
   },
   {
     "numero": 221,
     "titulo": "The Naked Gun: From the Files of Police Squad!",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 37136
   },
   {
     "numero": 222,
     "titulo": "A Tale of the Wind",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": null
   },
   {
     "numero": 223,
     "titulo": "A Fish Called Wanda",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 623
   },
   {
     "numero": 224,
     "titulo": "Akira",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 149
   },
   {
     "numero": 225,
     "titulo": "The Thin Blue Line",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 14285
   },
   {
     "numero": 226,
     "titulo": "Ariel",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 2
   },
   {
     "numero": 227,
     "titulo": "Alice",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 976732
   },
   {
     "numero": 228,
     "titulo": "The Vanishing",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": null
   },
   {
     "numero": 229,
     "titulo": "Women on the Verge of a Nervous Breakdown",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": null
   },
   {
     "numero": 230,
     "titulo": "Hôtel Terminus: The Life and Times of Klaus Barbie",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 41954
   },
   {
     "numero": 231,
     "titulo": "Bull Durham",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": 287
   },
   {
     "numero": 232,
     "titulo": "The Dead",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 39507
   },
   {
     "numero": 233,
     "titulo": "Fatal Attraction",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 10998
   },
   {
     "numero": 234,
     "titulo": "Red Sorghum",
-    "ano": 1988
+    "ano": 1988,
+    "tmdb_id": null
   },
   {
     "numero": 235,
     "titulo": "The Untouchables",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 117
   },
   {
     "numero": 236,
     "titulo": "Wall Street",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 10673
   },
   {
     "numero": 237,
     "titulo": "Moonstruck",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 2039
   },
   {
     "numero": 238,
     "titulo": "Good Morning, Vietnam",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 801
   },
   {
     "numero": 239,
     "titulo": "Babette’s Feast",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": null
   },
   {
     "numero": 240,
     "titulo": "Broadcast News",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 12626
   },
   {
     "numero": 241,
     "titulo": "Full Metal Jacket",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 600
   },
   {
     "numero": 242,
     "titulo": "A Chinese Ghost Story",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": null
   },
   {
     "numero": 243,
     "titulo": "The Princess Bride",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 2493
   },
   {
     "numero": 244,
     "titulo": "Withnail & I",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 13446
   },
   {
     "numero": 245,
     "titulo": "Wings of Desire",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": null
   },
   {
     "numero": 246,
     "titulo": "Project A: Part II",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": null
   },
   {
     "numero": 247,
     "titulo": "Yeelen",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 71329
   },
   {
     "numero": 248,
     "titulo": "Raising Arizona",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 378
   },
   {
     "numero": 249,
     "titulo": "Au Revoir les Enfants",
-    "ano": 1987
+    "ano": 1987,
+    "tmdb_id": 1786
   },
   {
     "numero": 250,
     "titulo": "The Horse Thief",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": null
   },
   {
     "numero": 251,
     "titulo": "Tampopo",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 11830
   },
   {
     "numero": 252,
     "titulo": "Stand by Me",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 235
   },
   {
     "numero": 253,
     "titulo": "Sherman’s March",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 41480
   },
   {
     "numero": 254,
     "titulo": "Top Gun",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 744
   },
   {
     "numero": 255,
     "titulo": "The Fly",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 9426
   },
   {
     "numero": 256,
     "titulo": "Ferris Bueller’s Day Off",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 9377
   },
   {
     "numero": 257,
     "titulo": "Aliens",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 679
   },
   {
     "numero": 258,
     "titulo": "Peking Opera Blues",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": null
   },
   {
     "numero": 259,
     "titulo": "The Decline of the American Empire",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": null
   },
   {
     "numero": 260,
     "titulo": "Down by Law",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 1554
   },
   {
     "numero": 261,
     "titulo": "Platoon",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 792
   },
   {
     "numero": 262,
     "titulo": "Salvador",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 6106
   },
   {
     "numero": 263,
     "titulo": "Caravaggio",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 20537
   },
   {
     "numero": 264,
     "titulo": "Children of a Lesser God",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 1890
   },
   {
     "numero": 265,
     "titulo": "She’s Gotta Have It",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 27995
   },
   {
     "numero": 266,
     "titulo": "Hannah and Her Sisters",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 5143
   },
   {
     "numero": 267,
     "titulo": "Blue Velvet",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 793
   },
   {
     "numero": 268,
     "titulo": "Manhunter",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 11454
   },
   {
     "numero": 269,
     "titulo": "A Room with a View",
-    "ano": 1986
+    "ano": 1986,
+    "tmdb_id": 11257
   },
   {
     "numero": 270,
     "titulo": "The Color Purple",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 873
   },
   {
     "numero": 271,
     "titulo": "Shoah",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 42044
   },
   {
     "numero": 272,
     "titulo": "Vagabond",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": null
   },
   {
     "numero": 273,
     "titulo": "The Purple Rose of Cairo",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 10849
   },
   {
     "numero": 274,
     "titulo": "The Quiet Earth",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 10176
   },
   {
     "numero": 275,
     "titulo": "Kiss of the Spider Woman",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 11703
   },
   {
     "numero": 276,
     "titulo": "Brazil",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 68
   },
   {
     "numero": 277,
     "titulo": "Back to the Future",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 105
   },
   {
     "numero": 278,
     "titulo": "Ran",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 11645
   },
   {
     "numero": 279,
     "titulo": "Out of Africa",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 606
   },
   {
     "numero": 280,
     "titulo": "Mishima: A Life in Four Chapters",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 27064
   },
   {
     "numero": 281,
     "titulo": "Come and See",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": null
   },
   {
     "numero": 282,
     "titulo": "The Breakfast Club",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 2108
   },
   {
     "numero": 283,
     "titulo": "The Time to Live and the Time to Die",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": null
   },
   {
     "numero": 284,
     "titulo": "Prizzi’s Honor",
-    "ano": 1985
+    "ano": 1985,
+    "tmdb_id": 2075
   },
   {
     "numero": 285,
     "titulo": "Amadeus",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 279
   },
   {
     "numero": 286,
     "titulo": "Stranger Than Paradise",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 469
   },
   {
     "numero": 287,
     "titulo": "The Killing Fields",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 625
   },
   {
     "numero": 288,
     "titulo": "Beverly Hills Cop",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 90
   },
   {
     "numero": 289,
     "titulo": "A Passage to India",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 15927
   },
   {
     "numero": 290,
     "titulo": "This Is Spinal Tap",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 11031
   },
   {
     "numero": 291,
     "titulo": "A Nightmare on Elm Street",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 377
   },
   {
     "numero": 292,
     "titulo": "Paris, Texas",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 655
   },
   {
     "numero": 293,
     "titulo": "Ghostbusters",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 620
   },
   {
     "numero": 294,
     "titulo": "The Natural",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 11393
   },
   {
     "numero": 295,
     "titulo": "The Terminator",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 218
   },
   {
     "numero": 296,
     "titulo": "Once Upon a Time in America",
-    "ano": 1984
+    "ano": 1984,
+    "tmdb_id": 311
   },
   {
     "numero": 297,
     "titulo": "Local Hero",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 11235
   },
   {
     "numero": 298,
     "titulo": "The King of Comedy",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 262
   },
   {
     "numero": 299,
     "titulo": "Scarface",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 111
   },
   {
     "numero": 300,
     "titulo": "Koyaanisqatsi",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 11314
   },
   {
     "numero": 301,
     "titulo": "Videodrome",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 837
   },
   {
     "numero": 302,
     "titulo": "The 4th Man",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": null
   },
   {
     "numero": 303,
     "titulo": "El Norte",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 17435
   },
   {
     "numero": 304,
     "titulo": "Terms of Endearment",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 11050
   },
   {
     "numero": 305,
     "titulo": "The Ballad of Narayama",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": null
   },
   {
     "numero": 306,
     "titulo": "Return of the Jedi",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 1892
   },
   {
     "numero": 307,
     "titulo": "Sans Soleil",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 1563
   },
   {
     "numero": 308,
     "titulo": "The Big Chill",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 12560
   },
   {
     "numero": 309,
     "titulo": "L’Argent",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 42112
   },
   {
     "numero": 310,
     "titulo": "The Right Stuff",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 9549
   },
   {
     "numero": 311,
     "titulo": "A Christmas Story",
-    "ano": 1983
+    "ano": 1983,
+    "tmdb_id": 850
   },
   {
     "numero": 312,
     "titulo": "The Draughtsman’s Contract",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 10831
   },
   {
     "numero": 313,
     "titulo": "A Question of Silence",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": null
   },
   {
     "numero": 314,
     "titulo": "The Night of the Shooting Stars",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": null
   },
   {
     "numero": 315,
     "titulo": "Fanny and Alexander",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": null
   },
   {
     "numero": 316,
     "titulo": "The Thing",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 1091
   },
   {
     "numero": 317,
     "titulo": "Gandhi",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 783
   },
   {
     "numero": 318,
     "titulo": "Fitzcarraldo",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 9343
   },
   {
     "numero": 319,
     "titulo": "Tootsie",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 9576
   },
   {
     "numero": 320,
     "titulo": "Diner",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 13776
   },
   {
     "numero": 321,
     "titulo": "Blade Runner",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 78
   },
   {
     "numero": 322,
     "titulo": "The Road",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": null
   },
   {
     "numero": 323,
     "titulo": "Poltergeist",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 609
   },
   {
     "numero": 324,
     "titulo": "Too Early / Too Late",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": null
   },
   {
     "numero": 325,
     "titulo": "Fast Times at Ridgemont High",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 13342
   },
   {
     "numero": 326,
     "titulo": "The Evil Dead",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": null
   },
   {
     "numero": 327,
     "titulo": "E.T. the Extra-Terrestrial",
-    "ano": 1982
+    "ano": 1982,
+    "tmdb_id": 601
   },
   {
     "numero": 328,
     "titulo": "Reds",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 18254
   },
   {
     "numero": 329,
     "titulo": "Man of Iron",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": null
   },
   {
     "numero": 330,
     "titulo": "Body Heat",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 14412
   },
   {
     "numero": 331,
     "titulo": "Chariots of Fire",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 9443
   },
   {
     "numero": 332,
     "titulo": "Gallipoli",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 11646
   },
   {
     "numero": 333,
     "titulo": "Das Boot",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 387
   },
   {
     "numero": 334,
     "titulo": "Raiders of the Lost Ark",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 85
   },
   {
     "numero": 335,
     "titulo": "Diva",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 4485
   },
   {
     "numero": 336,
     "titulo": "An American Werewolf in London",
-    "ano": 1981
+    "ano": 1981,
+    "tmdb_id": 814
   },
   {
     "numero": 337,
     "titulo": "Airplane!",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 813
   },
   {
     "numero": 338,
     "titulo": "Raging Bull",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 1578
   },
   {
     "numero": 339,
     "titulo": "Loulou",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 39415
   },
   {
     "numero": 340,
     "titulo": "The Big Red One",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 16121
   },
   {
     "numero": 341,
     "titulo": "The Elephant Man",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 1955
   },
   {
     "numero": 342,
     "titulo": "The Shining",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 694
   },
   {
     "numero": 343,
     "titulo": "The Last Metro",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": null
   },
   {
     "numero": 344,
     "titulo": "Atlantic City",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 23954
   },
   {
     "numero": 345,
     "titulo": "The Empire Strikes Back",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 1891
   },
   {
     "numero": 346,
     "titulo": "Ordinary People",
-    "ano": 1980
+    "ano": 1980,
+    "tmdb_id": 16619
   },
   {
     "numero": 347,
     "titulo": "Kramer vs. Kramer",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 12102
   },
   {
     "numero": 348,
     "titulo": "The Jerk",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 6471
   },
   {
     "numero": 349,
     "titulo": "The Tin Drum",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": null
   },
   {
     "numero": 350,
     "titulo": "Mad Max",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 9659
   },
   {
     "numero": 351,
     "titulo": "Christ Stopped at Eboli",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": null
   },
   {
     "numero": 352,
     "titulo": "The Muppet Movie",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 11176
   },
   {
     "numero": 353,
     "titulo": "All That Jazz",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 16858
   },
   {
     "numero": 354,
     "titulo": "Apocalypse Now",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 28
   },
   {
     "numero": 355,
     "titulo": "Manhattan",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 696
   },
   {
     "numero": 356,
     "titulo": "Being There",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 10322
   },
   {
     "numero": 357,
     "titulo": "Alien",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 348
   },
   {
     "numero": 358,
     "titulo": "Breaking Away",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 20283
   },
   {
     "numero": 359,
     "titulo": "Real Life",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 33250
   },
   {
     "numero": 360,
     "titulo": "Life of Brian",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 583
   },
   {
     "numero": 361,
     "titulo": "Stalker",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 1398
   },
   {
     "numero": 362,
     "titulo": "Nosferatu the Vampyre",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": null
   },
   {
     "numero": 363,
     "titulo": "The Marriage of Maria Braun",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": null
   },
   {
     "numero": 364,
     "titulo": "My Brilliant Career",
-    "ano": 1979
+    "ano": 1979,
+    "tmdb_id": 16659
   },
   {
     "numero": 365,
     "titulo": "The 36th Chamber of Shaolin",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": null
   },
   {
     "numero": 366,
     "titulo": "Grease",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 621
   },
   {
     "numero": 367,
     "titulo": "Up in Smoke",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 11455
   },
   {
     "numero": 368,
     "titulo": "Dawn of the Dead",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 923
   },
   {
     "numero": 369,
     "titulo": "The Deer Hunter",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 11778
   },
   {
     "numero": 370,
     "titulo": "The Chant of Jimmie Blacksmith",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 69069
   },
   {
     "numero": 371,
     "titulo": "The Tree of Wooden Clogs",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": null
   },
   {
     "numero": 372,
     "titulo": "Halloween",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 948
   },
   {
     "numero": 373,
     "titulo": "Days of Heaven",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 16642
   },
   {
     "numero": 374,
     "titulo": "The Hills Have Eyes",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 12262
   },
   {
     "numero": 375,
     "titulo": "Soldier of Orange",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": null
   },
   {
     "numero": 376,
     "titulo": "Eraserhead",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 985
   },
   {
     "numero": 377,
     "titulo": "Killer of Sheep",
-    "ano": 1978
+    "ano": 1978,
+    "tmdb_id": 27432
   },
   {
     "numero": 378,
     "titulo": "Saturday Night Fever",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 11009
   },
   {
     "numero": 379,
     "titulo": "Man of Marble",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": null
   },
   {
     "numero": 380,
     "titulo": "Last Chants for a Slow Dance",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 97030
   },
   {
     "numero": 381,
     "titulo": "Sleeping Dogs",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 37582
   },
   {
     "numero": 382,
     "titulo": "Suspiria",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 11906
   },
   {
     "numero": 383,
     "titulo": "Annie Hall",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 703
   },
   {
     "numero": 384,
     "titulo": "The American Friend",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": null
   },
   {
     "numero": 385,
     "titulo": "Ceddo",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 97029
   },
   {
     "numero": 386,
     "titulo": "Stroszek",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 11698
   },
   {
     "numero": 387,
     "titulo": "Star Wars",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 11
   },
   {
     "numero": 388,
     "titulo": "The Last Wave",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 72277
   },
   {
     "numero": 389,
     "titulo": "Close Encounters of the Third Kind",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": 840
   },
   {
     "numero": 390,
     "titulo": "The Ascent",
-    "ano": 1977
+    "ano": 1977,
+    "tmdb_id": null
   },
   {
     "numero": 391,
     "titulo": "In the Realm of the Senses",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": null
   },
   {
     "numero": 392,
     "titulo": "Rocky",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 1366
   },
   {
     "numero": 393,
     "titulo": "Taxi Driver",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 103
   },
   {
     "numero": 394,
     "titulo": "Carrie",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 7340
   },
   {
     "numero": 395,
     "titulo": "Network",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 10774
   },
   {
     "numero": 396,
     "titulo": "The Killing of a Chinese Bookie",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 32040
   },
   {
     "numero": 397,
     "titulo": "The Outlaw Josey Wales",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 10747
   },
   {
     "numero": 398,
     "titulo": "All the President’s Men",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 891
   },
   {
     "numero": 399,
     "titulo": "The Man Who Fell to Earth",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": 991
   },
   {
     "numero": 400,
     "titulo": "Jaws",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 578
   },
   {
     "numero": 401,
     "titulo": "India Song",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 85927
   },
   {
     "numero": 402,
     "titulo": "Picnic at Hanging Rock",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 11020
   },
   {
     "numero": 403,
     "titulo": "Cria!",
-    "ano": 1976
+    "ano": 1976,
+    "tmdb_id": null
   },
   {
     "numero": 404,
     "titulo": "Salò, or the 120 Days of Sodom",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": null
   },
   {
     "numero": 405,
     "titulo": "Nashville",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 3121
   },
   {
     "numero": 406,
     "titulo": "Fox and His Friends",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": null
   },
   {
     "numero": 407,
     "titulo": "Manila in the Claws of Light",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": null
   },
   {
     "numero": 408,
     "titulo": "One Flew Over the Cuckoo’s Nest",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 510
   },
   {
     "numero": 409,
     "titulo": "Dog Day Afternoon",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 968
   },
   {
     "numero": 410,
     "titulo": "Deewaar",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 22460
   },
   {
     "numero": 411,
     "titulo": "Monty Python and the Holy Grail",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 762
   },
   {
     "numero": 412,
     "titulo": "The Travelling Players",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": null
   },
   {
     "numero": 413,
     "titulo": "Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": null
   },
   {
     "numero": 414,
     "titulo": "The Rocky Horror Picture Show",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 36685
   },
   {
     "numero": 415,
     "titulo": "Barry Lyndon",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 3175
   },
   {
     "numero": 416,
     "titulo": "Ali: Fear Eats the Soul",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": null
   },
   {
     "numero": 417,
     "titulo": "Céline and Julie Go Boating",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": null
   },
   {
     "numero": 418,
     "titulo": "Blazing Saddles",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 11072
   },
   {
     "numero": 419,
     "titulo": "The Texas Chain Saw Massacre",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 30497
   },
   {
     "numero": 420,
     "titulo": "Young Frankenstein",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 3034
   },
   {
     "numero": 421,
     "titulo": "A Woman Under the Influence",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 29845
   },
   {
     "numero": 422,
     "titulo": "Chinatown",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 829
   },
   {
     "numero": 423,
     "titulo": "Mirror",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": null
   },
   {
     "numero": 424,
     "titulo": "The Conversation",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 592
   },
   {
     "numero": 425,
     "titulo": "The Godfather Part II",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 240
   },
   {
     "numero": 426,
     "titulo": "Dersu Uzala",
-    "ano": 1975
+    "ano": 1975,
+    "tmdb_id": 9764
   },
   {
     "numero": 427,
     "titulo": "Bring Me the Head of Alfredo Garcia",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 11942
   },
   {
     "numero": 428,
     "titulo": "The Towering Inferno",
-    "ano": 1974
+    "ano": 1974,
+    "tmdb_id": 5919
   },
   {
     "numero": 429,
     "titulo": "Amarcord",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 7857
   },
   {
     "numero": 430,
     "titulo": "Fantastic Planet",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": null
   },
   {
     "numero": 431,
     "titulo": "The Harder They Come",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 7514
   },
   {
     "numero": 432,
     "titulo": "The Spirit of the Beehive",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": null
   },
   {
     "numero": 433,
     "titulo": "Turkish Delight",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": null
   },
   {
     "numero": 434,
     "titulo": "Pat Garrett & Billy the Kid",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 11577
   },
   {
     "numero": 435,
     "titulo": "F for Fake",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": null
   },
   {
     "numero": 436,
     "titulo": "The Exorcist",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 9552
   },
   {
     "numero": 437,
     "titulo": "Sleeper",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 11561
   },
   {
     "numero": 438,
     "titulo": "Mean Streets",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 203
   },
   {
     "numero": 439,
     "titulo": "Day for Night",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": null
   },
   {
     "numero": 440,
     "titulo": "Don’t Look Now",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 931
   },
   {
     "numero": 441,
     "titulo": "Serpico",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 9040
   },
   {
     "numero": 442,
     "titulo": "Enter the Dragon",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 9461
   },
   {
     "numero": 443,
     "titulo": "The Wicker Man",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 16307
   },
   {
     "numero": 444,
     "titulo": "The Long Goodbye",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 1847
   },
   {
     "numero": 445,
     "titulo": "Papillon",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 5924
   },
   {
     "numero": 446,
     "titulo": "American Graffiti",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 838
   },
   {
     "numero": 447,
     "titulo": "Badlands",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 3133
   },
   {
     "numero": 448,
     "titulo": "High Plains Drifter",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 11901
   },
   {
     "numero": 449,
     "titulo": "The Mother and the Whore",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": null
   },
   {
     "numero": 450,
     "titulo": "The Sting",
-    "ano": 1973
+    "ano": 1973,
+    "tmdb_id": 9277
   },
   {
     "numero": 451,
     "titulo": "Super Fly",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 21968
   },
   {
     "numero": 452,
     "titulo": "Sleuth",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 993
   },
   {
     "numero": 453,
     "titulo": "Pink Flamingos",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 692
   },
   {
     "numero": 454,
     "titulo": "Frenzy",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 573
   },
   {
     "numero": 455,
     "titulo": "The Heartbreak Kid",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 40687
   },
   {
     "numero": 456,
     "titulo": "Fat City",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 16993
   },
   {
     "numero": 457,
     "titulo": "The Bitter Tears of Petra von Kant",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": null
   },
   {
     "numero": 458,
     "titulo": "Last Tango in Paris",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": null
   },
   {
     "numero": 459,
     "titulo": "The Godfather",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 238
   },
   {
     "numero": 460,
     "titulo": "The Discreet Charm of the Bourgeoisie",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": null
   },
   {
     "numero": 461,
     "titulo": "Cries and Whispers",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": null
   },
   {
     "numero": 462,
     "titulo": "Solaris",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 593
   },
   {
     "numero": 463,
     "titulo": "Cabaret",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 10784
   },
   {
     "numero": 464,
     "titulo": "Aguirre, the Wrath of God",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": null
   },
   {
     "numero": 465,
     "titulo": "Deliverance",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": 10669
   },
   {
     "numero": 466,
     "titulo": "Wake in Fright",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 26405
   },
   {
     "numero": 467,
     "titulo": "Two-Lane Blacktop",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 27236
   },
   {
     "numero": 468,
     "titulo": "Straw Dogs",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 994
   },
   {
     "numero": 469,
     "titulo": "Murmur of the Heart",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": null
   },
   {
     "numero": 470,
     "titulo": "Wanda",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 80560
   },
   {
     "numero": 471,
     "titulo": "The Last Picture Show",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 25188
   },
   {
     "numero": 472,
     "titulo": "Sweet Sweetback’s Baadasssss Song",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 5822
   },
   {
     "numero": 473,
     "titulo": "Shaft",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 482
   },
   {
     "numero": 474,
     "titulo": "Get Carter",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 1485
   },
   {
     "numero": 475,
     "titulo": "Red Psalm",
-    "ano": 1972
+    "ano": 1972,
+    "tmdb_id": null
   },
   {
     "numero": 476,
     "titulo": "The French Connection",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 1051
   },
   {
     "numero": 477,
     "titulo": "Harold and Maude",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 343
   },
   {
     "numero": 478,
     "titulo": "Klute",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 466
   },
   {
     "numero": 479,
     "titulo": "Walkabout",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 36040
   },
   {
     "numero": 480,
     "titulo": "WR: Mysteries of the Organism",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": null
   },
   {
     "numero": 481,
     "titulo": "The Hired Hand",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 42522
   },
   {
     "numero": 482,
     "titulo": "The Devils",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 31767
   },
   {
     "numero": 483,
     "titulo": "Willy Wonka & the Chocolate Factory",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 252
   },
   {
     "numero": 484,
     "titulo": "The Sorrow and the Pity",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": null
   },
   {
     "numero": 485,
     "titulo": "McCabe & Mrs. Miller",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 29005
   },
   {
     "numero": 486,
     "titulo": "A Clockwork Orange",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 185
   },
   {
     "numero": 487,
     "titulo": "Dirty Harry",
-    "ano": 1971
+    "ano": 1971,
+    "tmdb_id": 984
   },
   {
     "numero": 488,
     "titulo": "The Garden of the Finzi-Continis",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 489,
     "titulo": "Gimme Shelter",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 132
   },
   {
     "numero": 490,
     "titulo": "Woodstock",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 9459
   },
   {
     "numero": 491,
     "titulo": "Performance",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 26606
   },
   {
     "numero": 492,
     "titulo": "Zabriskie Point",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 2998
   },
   {
     "numero": 493,
     "titulo": "M*A*S*H",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 651
   },
   {
     "numero": 494,
     "titulo": "The Bird with the Crystal Plumage",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 495,
     "titulo": "Patton",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 11202
   },
   {
     "numero": 496,
     "titulo": "Little Big Man",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 11040
   },
   {
     "numero": 497,
     "titulo": "The Ear",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 498,
     "titulo": "The Spider’s Stratagem",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 499,
     "titulo": "Deep End",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 59408
   },
   {
     "numero": 500,
     "titulo": "Five Easy Pieces",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 26617
   },
   {
     "numero": 501,
     "titulo": "El Topo",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 13041
   },
   {
     "numero": 502,
     "titulo": "The Butcher",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 503,
     "titulo": "The Conformist",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 504,
     "titulo": "Tristana",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": 35838
   },
   {
     "numero": 505,
     "titulo": "My Night at Maud’s",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": null
   },
   {
     "numero": 506,
     "titulo": "The Wild Bunch",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 576
   },
   {
     "numero": 507,
     "titulo": "In the Year of the Pig",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 63951
   },
   {
     "numero": 508,
     "titulo": "Lucía",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 88591
   },
   {
     "numero": 509,
     "titulo": "Kes",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 13384
   },
   {
     "numero": 510,
     "titulo": "Easy Rider",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 624
   },
   {
     "numero": 511,
     "titulo": "A Touch of Zen",
-    "ano": 1970
+    "ano": 1970,
+    "tmdb_id": null
   },
   {
     "numero": 512,
     "titulo": "Butch Cassidy and the Sundance Kid",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 642
   },
   {
     "numero": 513,
     "titulo": "Midnight Cowboy",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 3116
   },
   {
     "numero": 514,
     "titulo": "The Color of Pomegranates",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": null
   },
   {
     "numero": 515,
     "titulo": "Andrei Rublev",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 895
   },
   {
     "numero": 516,
     "titulo": "Satyricon",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 281783
   },
   {
     "numero": 517,
     "titulo": "Z",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 2721
   },
   {
     "numero": 518,
     "titulo": "The Producers",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 30197
   },
   {
     "numero": 519,
     "titulo": "Shame",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": null
   },
   {
     "numero": 520,
     "titulo": "Targets",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 19383
   },
   {
     "numero": 521,
     "titulo": "Night of the Living Dead",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 10331
   },
   {
     "numero": 522,
     "titulo": "2001: A Space Odyssey",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 62
   },
   {
     "numero": 523,
     "titulo": "Hour of the Wolf",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": null
   },
   {
     "numero": 524,
     "titulo": "High School",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 60315
   },
   {
     "numero": 525,
     "titulo": "Memories of Underdevelopment",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": null
   },
   {
     "numero": 526,
     "titulo": "David Holzman’s Diary",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 85535
   },
   {
     "numero": 527,
     "titulo": "if…",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 14794
   },
   {
     "numero": 528,
     "titulo": "Rosemary’s Baby",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 805
   },
   {
     "numero": 529,
     "titulo": "Planet of the Apes",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 871
   },
   {
     "numero": 530,
     "titulo": "Faces",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": 753
   },
   {
     "numero": 531,
     "titulo": "Once Upon a Time in the West",
-    "ano": 1968
+    "ano": 1968,
+    "tmdb_id": null
   },
   {
     "numero": 532,
     "titulo": "The Cow",
-    "ano": 1969
+    "ano": 1969,
+    "tmdb_id": 891404
   },
   {
     "numero": 533,
     "titulo": "Viy",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 534,
     "titulo": "Bonnie and Clyde",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 475
   },
   {
     "numero": 535,
     "titulo": "The Jungle Book",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 9325
   },
   {
     "numero": 536,
     "titulo": "The Firemen’s Ball",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 537,
     "titulo": "Marketa Lazarová",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 25904
   },
   {
     "numero": 538,
     "titulo": "In the Heat of the Night",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 10633
   },
   {
     "numero": 539,
     "titulo": "Entranced Earth",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 540,
     "titulo": "Closely Watched Trains",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": null
   },
   {
     "numero": 541,
     "titulo": "Wavelength",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 88421
   },
   {
     "numero": 542,
     "titulo": "Le Samouraï",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 5511
   },
   {
     "numero": 543,
     "titulo": "Weekend",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 544,
     "titulo": "The Young Girls of Rochefort",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 545,
     "titulo": "Point Blank",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 26039
   },
   {
     "numero": 546,
     "titulo": "The Graduate",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 37247
   },
   {
     "numero": 547,
     "titulo": "The Red and the White",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 548,
     "titulo": "PlayTime",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 10227
   },
   {
     "numero": 549,
     "titulo": "Cool Hand Luke",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 903
   },
   {
     "numero": 550,
     "titulo": "Belle de Jour",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 649
   },
   {
     "numero": 551,
     "titulo": "2 or 3 Things I Know About Her",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": null
   },
   {
     "numero": 552,
     "titulo": "Report",
-    "ano": 1967
+    "ano": 1967,
+    "tmdb_id": 87981
   },
   {
     "numero": 553,
     "titulo": "Masculin Féminin",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 4710
   },
   {
     "numero": 554,
     "titulo": "Au Hasard Balthazar",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 20108
   },
   {
     "numero": 555,
     "titulo": "Persona",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 797
   },
   {
     "numero": 556,
     "titulo": "The Good, the Bad and the Ugly",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": null
   },
   {
     "numero": 557,
     "titulo": "Seconds",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 20620
   },
   {
     "numero": 558,
     "titulo": "Come Drink with Me",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": null
   },
   {
     "numero": 559,
     "titulo": "Daisies",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": null
   },
   {
     "numero": 560,
     "titulo": "Blow-Up",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 1052
   },
   {
     "numero": 561,
     "titulo": "Who’s Afraid of Virginia Woolf?",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 396
   },
   {
     "numero": 562,
     "titulo": "Hold Me While I’m Naked",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 86811
   },
   {
     "numero": 563,
     "titulo": "The Golden Thread",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 564,
     "titulo": "Pierrot le Fou",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 2786
   },
   {
     "numero": 565,
     "titulo": "Repulsion",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 11481
   },
   {
     "numero": 566,
     "titulo": "The Saragossa Manuscript",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 567,
     "titulo": "Vinyl",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 85871
   },
   {
     "numero": 568,
     "titulo": "Faster, Pussycat! Kill! Kill!",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 315
   },
   {
     "numero": 569,
     "titulo": "Chimes at Midnight",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 570,
     "titulo": "Alphaville",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 8072
   },
   {
     "numero": 571,
     "titulo": "The Man Who Had His Hair Cut Short",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": null
   },
   {
     "numero": 572,
     "titulo": "The Sound of Music",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 15121
   },
   {
     "numero": 573,
     "titulo": "The Battle of Algiers",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": null
   },
   {
     "numero": 574,
     "titulo": "Juliet of the Spirits",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 575,
     "titulo": "Tokyo Olympiad",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 576,
     "titulo": "The War Game",
-    "ano": 1966
+    "ano": 1966,
+    "tmdb_id": 26508
   },
   {
     "numero": 577,
     "titulo": "Doctor Zhivago",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": 907
   },
   {
     "numero": 578,
     "titulo": "The Shop on Main Street",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 579,
     "titulo": "The Gospel According to St. Matthew",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 580,
     "titulo": "Onibaba",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 581,
     "titulo": "Mary Poppins",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 433
   },
   {
     "numero": 582,
     "titulo": "Gertrud",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 34181
   },
   {
     "numero": 583,
     "titulo": "The Umbrellas of Cherbourg",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 584,
     "titulo": "A Hard Day’s Night",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 704
   },
   {
     "numero": 585,
     "titulo": "Black God, White Devil",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 586,
     "titulo": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 935
   },
   {
     "numero": 587,
     "titulo": "Before the Revolution",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 588,
     "titulo": "The Masque of the Red Death",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 25319
   },
   {
     "numero": 589,
     "titulo": "Marnie",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 506
   },
   {
     "numero": 590,
     "titulo": "Scorpio Rising",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 46787
   },
   {
     "numero": 591,
     "titulo": "Shadows of Forgotten Ancestors",
-    "ano": 1965
+    "ano": 1965,
+    "tmdb_id": null
   },
   {
     "numero": 592,
     "titulo": "Woman in the Dunes",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 593,
     "titulo": "Red Desert",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": null
   },
   {
     "numero": 594,
     "titulo": "My Fair Lady",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 11113
   },
   {
     "numero": 595,
     "titulo": "Goldfinger",
-    "ano": 1964
+    "ano": 1964,
+    "tmdb_id": 658
   },
   {
     "numero": 596,
     "titulo": "The Haunting",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 11772
   },
   {
     "numero": 597,
     "titulo": "An Actor’s Revenge",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": null
   },
   {
     "numero": 598,
     "titulo": "Méditerranée",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 85834
   },
   {
     "numero": 599,
     "titulo": "The Great Escape",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 5925
   },
   {
     "numero": 600,
     "titulo": "The Nutty Professor",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 18331
   },
   {
     "numero": 601,
     "titulo": "The Cool World",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 85521
   },
   {
     "numero": 602,
     "titulo": "Blonde Cobra",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 85479
   },
   {
     "numero": 603,
     "titulo": "Contempt",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": null
   },
   {
     "numero": 604,
     "titulo": "Shock Corridor",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 25504
   },
   {
     "numero": 605,
     "titulo": "Barren Lives",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": null
   },
   {
     "numero": 606,
     "titulo": "The Leopard",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": null
   },
   {
     "numero": 607,
     "titulo": "Hud",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 24748
   },
   {
     "numero": 608,
     "titulo": "The House Is Black",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": null
   },
   {
     "numero": 609,
     "titulo": "Flaming Creatures",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 47122
   },
   {
     "numero": 610,
     "titulo": "The Servant",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 42987
   },
   {
     "numero": 611,
     "titulo": "Passenger",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": null
   },
   {
     "numero": 612,
     "titulo": "The Birds",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 571
   },
   {
     "numero": 613,
     "titulo": "8½",
-    "ano": 1963
+    "ano": 1963,
+    "tmdb_id": 422
   },
   {
     "numero": 614,
     "titulo": "What Ever Happened to Baby Jane?",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 10242
   },
   {
     "numero": 615,
     "titulo": "The Manchurian Candidate",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 982
   },
   {
     "numero": 616,
     "titulo": "Jules and Jim",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": null
   },
   {
     "numero": 617,
     "titulo": "The Exterminating Angel",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": null
   },
   {
     "numero": 618,
     "titulo": "Mondo Cane",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 32688
   },
   {
     "numero": 619,
     "titulo": "L’Eclisse",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 21135
   },
   {
     "numero": 620,
     "titulo": "The Given Word",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": null
   },
   {
     "numero": 621,
     "titulo": "To Kill a Mockingbird",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 595
   },
   {
     "numero": 622,
     "titulo": "Lawrence of Arabia",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 947
   },
   {
     "numero": 623,
     "titulo": "Heaven and Earth Magic",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 85428
   },
   {
     "numero": 624,
     "titulo": "The Man Who Shot Liberty Valance",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 11697
   },
   {
     "numero": 625,
     "titulo": "Lolita",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 802
   },
   {
     "numero": 626,
     "titulo": "An Autumn Afternoon",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": null
   },
   {
     "numero": 627,
     "titulo": "Vivre Sa Vie",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": null
   },
   {
     "numero": 628,
     "titulo": "Prelude: Dog Star Man",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 126692
   },
   {
     "numero": 629,
     "titulo": "Cléo from 5 to 7",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": null
   },
   {
     "numero": 630,
     "titulo": "Last Year at Marienbad",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": null
   },
   {
     "numero": 631,
     "titulo": "Chronicle of a Summer",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": null
   },
   {
     "numero": 632,
     "titulo": "Through a Glass Darkly",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": null
   },
   {
     "numero": 633,
     "titulo": "The Ladies Man",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 28333
   },
   {
     "numero": 634,
     "titulo": "The Hustler",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 990
   },
   {
     "numero": 635,
     "titulo": "West Side Story",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 1725
   },
   {
     "numero": 636,
     "titulo": "La Notte",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 41050
   },
   {
     "numero": 637,
     "titulo": "The Exiles",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 84249
   },
   {
     "numero": 638,
     "titulo": "Lola",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 40641
   },
   {
     "numero": 639,
     "titulo": "Breakfast at Tiffany’s",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 164
   },
   {
     "numero": 640,
     "titulo": "La Jetée",
-    "ano": 1962
+    "ano": 1962,
+    "tmdb_id": 662
   },
   {
     "numero": 641,
     "titulo": "Viridiana",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 4497
   },
   {
     "numero": 642,
     "titulo": "Splendor in the Grass",
-    "ano": 1961
+    "ano": 1961,
+    "tmdb_id": 28569
   },
   {
     "numero": 643,
     "titulo": "Black Sunday",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 644,
     "titulo": "Peeping Tom",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 11167
   },
   {
     "numero": 645,
     "titulo": "Shoot the Piano Player",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 646,
     "titulo": "Psycho",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 539
   },
   {
     "numero": 647,
     "titulo": "The Cloud-Capped Star",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 648,
     "titulo": "The Housemaid",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 649,
     "titulo": "The Apartment",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 284
   },
   {
     "numero": 650,
     "titulo": "Spartacus",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 967
   },
   {
     "numero": 651,
     "titulo": "Breathless",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 652,
     "titulo": "L’Avventura",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 5165
   },
   {
     "numero": 653,
     "titulo": "Rocco and His Brothers",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 654,
     "titulo": "Le Trou",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 29259
   },
   {
     "numero": 655,
     "titulo": "La Dolce Vita",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 439
   },
   {
     "numero": 656,
     "titulo": "Saturday Night and Sunday Morning",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": 37230
   },
   {
     "numero": 657,
     "titulo": "Eyes Without a Face",
-    "ano": 1960
+    "ano": 1960,
+    "tmdb_id": null
   },
   {
     "numero": 658,
     "titulo": "Floating Weeds",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": null
   },
   {
     "numero": 659,
     "titulo": "Rio Bravo",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 301
   },
   {
     "numero": 660,
     "titulo": "Apur Sansar",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": null
   },
   {
     "numero": 661,
     "titulo": "Shadows",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": null
   },
   {
     "numero": 662,
     "titulo": "Anatomy of a Murder",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 93
   },
   {
     "numero": 663,
     "titulo": "Ben-Hur",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 665
   },
   {
     "numero": 664,
     "titulo": "Black Orpheus",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": null
   },
   {
     "numero": 665,
     "titulo": "Ride Lonesome",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 27644
   },
   {
     "numero": 666,
     "titulo": "Hiroshima Mon Amour",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 5544
   },
   {
     "numero": 667,
     "titulo": "Pickpocket",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 690
   },
   {
     "numero": 668,
     "titulo": "The 400 Blows",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": null
   },
   {
     "numero": 669,
     "titulo": "North by Northwest",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 213
   },
   {
     "numero": 670,
     "titulo": "Some Like It Hot",
-    "ano": 1959
+    "ano": 1959,
+    "tmdb_id": 239
   },
   {
     "numero": 671,
     "titulo": "Some Came Running",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 38724
   },
   {
     "numero": 672,
     "titulo": "Mon Oncle",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 427
   },
   {
     "numero": 673,
     "titulo": "The Music Room",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": null
   },
   {
     "numero": 674,
     "titulo": "Cairo Station",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": null
   },
   {
     "numero": 675,
     "titulo": "Dracula",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 11868
   },
   {
     "numero": 676,
     "titulo": "Ashes and Diamonds",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": null
   },
   {
     "numero": 677,
     "titulo": "Vertigo",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 426
   },
   {
     "numero": 678,
     "titulo": "Man of the West",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 14674
   },
   {
     "numero": 679,
     "titulo": "The Defiant Ones",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 11414
   },
   {
     "numero": 680,
     "titulo": "Gigi",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 17281
   },
   {
     "numero": 681,
     "titulo": "Touch of Evil",
-    "ano": 1958
+    "ano": 1958,
+    "tmdb_id": 1480
   },
   {
     "numero": 682,
     "titulo": "Mother India",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": null
   },
   {
     "numero": 683,
     "titulo": "Sweet Smell of Success",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 976
   },
   {
     "numero": 684,
     "titulo": "The Bridge on the River Kwai",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 826
   },
   {
     "numero": 685,
     "titulo": "Aparajito",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": null
   },
   {
     "numero": 686,
     "titulo": "The Cranes Are Flying",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": null
   },
   {
     "numero": 687,
     "titulo": "Nights of Cabiria",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": null
   },
   {
     "numero": 688,
     "titulo": "Gunfight at the O.K. Corral",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 22201
   },
   {
     "numero": 689,
     "titulo": "The Incredible Shrinking Man",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 31682
   },
   {
     "numero": 690,
     "titulo": "Wild Strawberries",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": null
   },
   {
     "numero": 691,
     "titulo": "12 Angry Men",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 389
   },
   {
     "numero": 692,
     "titulo": "The Seventh Seal",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": null
   },
   {
     "numero": 693,
     "titulo": "An Affair to Remember",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 8356
   },
   {
     "numero": 694,
     "titulo": "Paths of Glory",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": 975
   },
   {
     "numero": 695,
     "titulo": "Throne of Blood",
-    "ano": 1957
+    "ano": 1957,
+    "tmdb_id": null
   },
   {
     "numero": 696,
     "titulo": "High Society",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 11424
   },
   {
     "numero": 697,
     "titulo": "The Wrong Man",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 22527
   },
   {
     "numero": 698,
     "titulo": "Giant",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 1712
   },
   {
     "numero": 699,
     "titulo": "Invasion of the Body Snatchers",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 11549
   },
   {
     "numero": 700,
     "titulo": "Bigger Than Life",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 26036
   },
   {
     "numero": 701,
     "titulo": "A Man Escaped",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": null
   },
   {
     "numero": 702,
     "titulo": "Written on the Wind",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 69605
   },
   {
     "numero": 703,
     "titulo": "Forbidden Planet",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 830
   },
   {
     "numero": 704,
     "titulo": "The Burmese Harp",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": null
   },
   {
     "numero": 705,
     "titulo": "The Searchers",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 3114
   },
   {
     "numero": 706,
     "titulo": "The Ten Commandments",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 6844
   },
   {
     "numero": 707,
     "titulo": "All That Heaven Allows",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 43316
   },
   {
     "numero": 708,
     "titulo": "Bob le Flambeur",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": 26030
   },
   {
     "numero": 709,
     "titulo": "Smiles of a Summer Night",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": null
   },
   {
     "numero": 710,
     "titulo": "Oklahoma!",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 13936
   },
   {
     "numero": 711,
     "titulo": "The Ladykillers",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 5506
   },
   {
     "numero": 712,
     "titulo": "The Night of the Hunter",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 3112
   },
   {
     "numero": 713,
     "titulo": "Guys and Dolls",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 4825
   },
   {
     "numero": 714,
     "titulo": "Kiss Me Deadly",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 18030
   },
   {
     "numero": 715,
     "titulo": "The Man with the Golden Arm",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 541
   },
   {
     "numero": 716,
     "titulo": "The Phenix City Story",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 35956
   },
   {
     "numero": 717,
     "titulo": "Night and Fog",
-    "ano": 1956
+    "ano": 1956,
+    "tmdb_id": null
   },
   {
     "numero": 718,
     "titulo": "Bad Day at Black Rock",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 14554
   },
   {
     "numero": 719,
     "titulo": "Hill 24 Doesn’t Answer",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": null
   },
   {
     "numero": 720,
     "titulo": "The Mad Masters",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": null
   },
   {
     "numero": 721,
     "titulo": "Rebel Without a Cause",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 221
   },
   {
     "numero": 722,
     "titulo": "Artists and Models",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 43317
   },
   {
     "numero": 723,
     "titulo": "Marty",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 15919
   },
   {
     "numero": 724,
     "titulo": "Ordet",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 48035
   },
   {
     "numero": 725,
     "titulo": "Pather Panchali",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": null
   },
   {
     "numero": 726,
     "titulo": "Lola Montès",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": 35987
   },
   {
     "numero": 727,
     "titulo": "Salt of the Earth",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 23620
   },
   {
     "numero": 728,
     "titulo": "Johnny Guitar",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 26596
   },
   {
     "numero": 729,
     "titulo": "Carmen Jones",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 51044
   },
   {
     "numero": 730,
     "titulo": "Sansho the Bailiff",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": null
   },
   {
     "numero": 731,
     "titulo": "Seven Samurai",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": null
   },
   {
     "numero": 732,
     "titulo": "The Barefoot Contessa",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 34689
   },
   {
     "numero": 733,
     "titulo": "Silver Lode",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 27443
   },
   {
     "numero": 734,
     "titulo": "Senso",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 43195
   },
   {
     "numero": 735,
     "titulo": "Rear Window",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 567
   },
   {
     "numero": 736,
     "titulo": "A Star Is Born",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 3111
   },
   {
     "numero": 737,
     "titulo": "Diabolique",
-    "ano": 1955
+    "ano": 1955,
+    "tmdb_id": null
   },
   {
     "numero": 738,
     "titulo": "La Strada",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 405
   },
   {
     "numero": 739,
     "titulo": "On the Waterfront",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": 654
   },
   {
     "numero": 740,
     "titulo": "The Big Heat",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 14580
   },
   {
     "numero": 741,
     "titulo": "Roman Holiday",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 804
   },
   {
     "numero": 742,
     "titulo": "Gentlemen Prefer Blondes",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 759
   },
   {
     "numero": 743,
     "titulo": "Shane",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 3110
   },
   {
     "numero": 744,
     "titulo": "Journey to Italy",
-    "ano": 1954
+    "ano": 1954,
+    "tmdb_id": null
   },
   {
     "numero": 745,
     "titulo": "Ugetsu",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": null
   },
   {
     "numero": 746,
     "titulo": "From Here to Eternity",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 11426
   },
   {
     "numero": 747,
     "titulo": "Tokyo Story",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": null
   },
   {
     "numero": 748,
     "titulo": "The Naked Spur",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 20442
   },
   {
     "numero": 749,
     "titulo": "The Bigamist",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 74122
   },
   {
     "numero": 750,
     "titulo": "The Wages of Fear",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": null
   },
   {
     "numero": 751,
     "titulo": "The Earrings of Madame de…",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": null
   },
   {
     "numero": 752,
     "titulo": "Monsieur Hulot’s Holiday",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": null
   },
   {
     "numero": 753,
     "titulo": "The Band Wagon",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 29376
   },
   {
     "numero": 754,
     "titulo": "Pickup on South Street",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": 25955
   },
   {
     "numero": 755,
     "titulo": "Summer with Monika",
-    "ano": 1953
+    "ano": 1953,
+    "tmdb_id": null
   },
   {
     "numero": 756,
     "titulo": "The Golden Coach",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": null
   },
   {
     "numero": 757,
     "titulo": "High Noon",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": 288
   },
   {
     "numero": 758,
     "titulo": "Umberto D.",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": 833
   },
   {
     "numero": 759,
     "titulo": "Ikiru",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": null
   },
   {
     "numero": 760,
     "titulo": "The Bad and the Beautiful",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": 32499
   },
   {
     "numero": 761,
     "titulo": "Singin’ in the Rain",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": 872
   },
   {
     "numero": 762,
     "titulo": "Europa ’51",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": 41464
   },
   {
     "numero": 763,
     "titulo": "Forbidden Games",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": null
   },
   {
     "numero": 764,
     "titulo": "The Quiet Man",
-    "ano": 1952
+    "ano": 1952,
+    "tmdb_id": 3109
   },
   {
     "numero": 765,
     "titulo": "The Day the Earth Stood Still",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 828
   },
   {
     "numero": 766,
     "titulo": "Diary of a Country Priest",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": null
   },
   {
     "numero": 767,
     "titulo": "The Lavender Hill Mob",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 32961
   },
   {
     "numero": 768,
     "titulo": "A Place in the Sun",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 25673
   },
   {
     "numero": 769,
     "titulo": "The African Queen",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 488
   },
   {
     "numero": 770,
     "titulo": "Pandora and the Flying Dutchman",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 38688
   },
   {
     "numero": 771,
     "titulo": "An American in Paris",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 2769
   },
   {
     "numero": 772,
     "titulo": "A Streetcar Named Desire",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 702
   },
   {
     "numero": 773,
     "titulo": "Strangers on a Train",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 845
   },
   {
     "numero": 774,
     "titulo": "Ace in the Hole",
-    "ano": 1951
+    "ano": 1951,
+    "tmdb_id": 25364
   },
   {
     "numero": 775,
     "titulo": "In a Lonely Place",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 17057
   },
   {
     "numero": 776,
     "titulo": "The Young and the Damned",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": null
   },
   {
     "numero": 777,
     "titulo": "Sunset Boulevard",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 599
   },
   {
     "numero": 778,
     "titulo": "Rio Grande",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 11617
   },
   {
     "numero": 779,
     "titulo": "Winchester ’73",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 14551
   },
   {
     "numero": 780,
     "titulo": "All About Eve",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 705
   },
   {
     "numero": 781,
     "titulo": "Rashomon",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 548
   },
   {
     "numero": 782,
     "titulo": "The Asphalt Jungle",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 16958
   },
   {
     "numero": 783,
     "titulo": "Orpheus",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": null
   },
   {
     "numero": 784,
     "titulo": "On the Town",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 31516
   },
   {
     "numero": 785,
     "titulo": "Whisky Galore!",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 16665
   },
   {
     "numero": 786,
     "titulo": "Kind Hearts and Coronets",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 11898
   },
   {
     "numero": 787,
     "titulo": "The Third Man",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 1092
   },
   {
     "numero": 788,
     "titulo": "The Heiress",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 28571
   },
   {
     "numero": 789,
     "titulo": "Adam’s Rib",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 25431
   },
   {
     "numero": 790,
     "titulo": "White Heat",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 15794
   },
   {
     "numero": 791,
     "titulo": "The Reckless Moment",
-    "ano": 1949
+    "ano": 1949,
+    "tmdb_id": 28007
   },
   {
     "numero": 792,
     "titulo": "Gun Crazy",
-    "ano": 1950
+    "ano": 1950,
+    "tmdb_id": 18671
   },
   {
     "numero": 793,
     "titulo": "Louisiana Story",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 70447
   },
   {
     "numero": 794,
     "titulo": "The Treasure of the Sierra Madre",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 3090
   },
   {
     "numero": 795,
     "titulo": "The Red Shoes",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 19542
   },
   {
     "numero": 796,
     "titulo": "Rope",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 1580
   },
   {
     "numero": 797,
     "titulo": "The Lady from Shanghai",
-    "ano": 1947
+    "ano": 1947,
+    "tmdb_id": 3766
   },
   {
     "numero": 798,
     "titulo": "The Snake Pit",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 62694
   },
   {
     "numero": 799,
     "titulo": "The Paleface",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 17804
   },
   {
     "numero": 800,
     "titulo": "Red River",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 3089
   },
   {
     "numero": 801,
     "titulo": "Spring in a Small Town",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": null
   },
   {
     "numero": 802,
     "titulo": "Force of Evil",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": null
   },
   {
     "numero": 803,
     "titulo": "Secret Beyond the Door",
-    "ano": 1947
+    "ano": 1947,
+    "tmdb_id": 560
   },
   {
     "numero": 804,
     "titulo": "Letter from an Unknown Woman",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": 946
   },
   {
     "numero": 805,
     "titulo": "Bicycle Thieves",
-    "ano": 1948
+    "ano": 1948,
+    "tmdb_id": null
   },
   {
     "numero": 806,
     "titulo": "Odd Man Out",
-    "ano": 1947
+    "ano": 1947,
+    "tmdb_id": 43461
   },
   {
     "numero": 807,
     "titulo": "Monsieur Verdoux",
-    "ano": 1947
+    "ano": 1947,
+    "tmdb_id": 30588
   },
   {
     "numero": 808,
     "titulo": "Out of the Past",
-    "ano": 1947
+    "ano": 1947,
+    "tmdb_id": 678
   },
   {
     "numero": 809,
     "titulo": "Black Narcissus",
-    "ano": 1947
+    "ano": 1947,
+    "tmdb_id": 16391
   },
   {
     "numero": 810,
     "titulo": "Notorious",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 303
   },
   {
     "numero": 811,
     "titulo": "My Darling Clementine",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 3088
   },
   {
     "numero": 812,
     "titulo": "Great Expectations",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 14320
   },
   {
     "numero": 813,
     "titulo": "A Matter of Life and Death",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 28162
   },
   {
     "numero": 814,
     "titulo": "Gilda",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 3767
   },
   {
     "numero": 815,
     "titulo": "The Big Sleep",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 910
   },
   {
     "numero": 816,
     "titulo": "It’s a Wonderful Life",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 1585
   },
   {
     "numero": 817,
     "titulo": "The Killers",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 14638
   },
   {
     "numero": 818,
     "titulo": "Beauty and the Beast",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": null
   },
   {
     "numero": 819,
     "titulo": "The Postman Always Rings Twice",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 25736
   },
   {
     "numero": 820,
     "titulo": "Paisan",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": null
   },
   {
     "numero": 821,
     "titulo": "The Best Years of Our Lives",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": 887
   },
   {
     "numero": 822,
     "titulo": "Rome, Open City",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": null
   },
   {
     "numero": 823,
     "titulo": "Brief Encounter",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": 851
   },
   {
     "numero": 824,
     "titulo": "The Battle of San Pietro",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": 84701
   },
   {
     "numero": 825,
     "titulo": "Children of Paradise",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": null
   },
   {
     "numero": 826,
     "titulo": "The Lost Weekend",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": 28580
   },
   {
     "numero": 827,
     "titulo": "I Know Where I’m Going!",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": 56137
   },
   {
     "numero": 828,
     "titulo": "Detour",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": 20367
   },
   {
     "numero": 829,
     "titulo": "Mildred Pierce",
-    "ano": 1945
+    "ano": 1945,
+    "tmdb_id": 3309
   },
   {
     "numero": 830,
     "titulo": "Ivan the Terrible, Part I",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": null
   },
   {
     "numero": 831,
     "titulo": "Murder, My Sweet",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": 1834
   },
   {
     "numero": 832,
     "titulo": "Double Indemnity",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": 996
   },
   {
     "numero": 833,
     "titulo": "Henry V",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": null
   },
   {
     "numero": 834,
     "titulo": "Gaslight",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": 13528
   },
   {
     "numero": 835,
     "titulo": "To Have and Have Not",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": 22584
   },
   {
     "numero": 836,
     "titulo": "Meet Me in St. Louis",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": 909
   },
   {
     "numero": 837,
     "titulo": "Laura",
-    "ano": 1944
+    "ano": 1944,
+    "tmdb_id": 1939
   },
   {
     "numero": 838,
     "titulo": "Obsession",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": null
   },
   {
     "numero": 839,
     "titulo": "Shadow of a Doubt",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 21734
   },
   {
     "numero": 840,
     "titulo": "The Man in Grey",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 41996
   },
   {
     "numero": 841,
     "titulo": "The Seventh Victim",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 20945
   },
   {
     "numero": 842,
     "titulo": "Meshes of the Afternoon",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 27040
   },
   {
     "numero": 843,
     "titulo": "The Life and Death of Colonel Blimp",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 25037
   },
   {
     "numero": 844,
     "titulo": "The Ox-Bow Incident",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 980
   },
   {
     "numero": 845,
     "titulo": "Fires Were Started",
-    "ano": 1943
+    "ano": 1943,
+    "tmdb_id": 84656
   },
   {
     "numero": 846,
     "titulo": "Cat People",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 25508
   },
   {
     "numero": 847,
     "titulo": "Casablanca",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 289
   },
   {
     "numero": 848,
     "titulo": "Mrs. Miniver",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 27367
   },
   {
     "numero": 849,
     "titulo": "Yankee Doodle Dandy",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 3087
   },
   {
     "numero": 850,
     "titulo": "The Magnificent Ambersons",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 965
   },
   {
     "numero": 851,
     "titulo": "To Be or Not to Be",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 198
   },
   {
     "numero": 852,
     "titulo": "Now, Voyager",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 32847
   },
   {
     "numero": 853,
     "titulo": "The Palm Beach Story",
-    "ano": 1942
+    "ano": 1942,
+    "tmdb_id": 32255
   },
   {
     "numero": 854,
     "titulo": "Dumbo",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 11360
   },
   {
     "numero": 855,
     "titulo": "The Maltese Falcon",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 963
   },
   {
     "numero": 856,
     "titulo": "Sullivan’s Travels",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 16305
   },
   {
     "numero": 857,
     "titulo": "How Green Was My Valley",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 43266
   },
   {
     "numero": 858,
     "titulo": "High Sierra",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 27725
   },
   {
     "numero": 859,
     "titulo": "The Wolf Man",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 13666
   },
   {
     "numero": 860,
     "titulo": "The Lady Eve",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 3086
   },
   {
     "numero": 861,
     "titulo": "Sergeant York",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 16442
   },
   {
     "numero": 862,
     "titulo": "Citizen Kane",
-    "ano": 1941
+    "ano": 1941,
+    "tmdb_id": 15
   },
   {
     "numero": 863,
     "titulo": "Pinocchio",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 10895
   },
   {
     "numero": 864,
     "titulo": "The Bank Dick",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 911
   },
   {
     "numero": 865,
     "titulo": "The Mortal Storm",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 989
   },
   {
     "numero": 866,
     "titulo": "The Grapes of Wrath",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 596
   },
   {
     "numero": 867,
     "titulo": "The Philadelphia Story",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 981
   },
   {
     "numero": 868,
     "titulo": "Rebecca",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 223
   },
   {
     "numero": 869,
     "titulo": "Fantasia",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 756
   },
   {
     "numero": 870,
     "titulo": "His Girl Friday",
-    "ano": 1940
+    "ano": 1940,
+    "tmdb_id": 3085
   },
   {
     "numero": 871,
     "titulo": "The Story of the Last Chrysanthemum",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": null
   },
   {
     "numero": 872,
     "titulo": "The Rules of the Game",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": null
   },
   {
     "numero": 873,
     "titulo": "The Wizard of Oz",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 630
   },
   {
     "numero": 874,
     "titulo": "Ninotchka",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 1859
   },
   {
     "numero": 875,
     "titulo": "Gunga Din",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 24965
   },
   {
     "numero": 876,
     "titulo": "Daybreak",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": null
   },
   {
     "numero": 877,
     "titulo": "Gone with the Wind",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 770
   },
   {
     "numero": 878,
     "titulo": "Destry Rides Again",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 43828
   },
   {
     "numero": 879,
     "titulo": "Only Angels Have Wings",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 43832
   },
   {
     "numero": 880,
     "titulo": "Stagecoach",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 995
   },
   {
     "numero": 881,
     "titulo": "Mr. Smith Goes to Washington",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 3083
   },
   {
     "numero": 882,
     "titulo": "Wuthering Heights",
-    "ano": 1939
+    "ano": 1939,
+    "tmdb_id": 3084
   },
   {
     "numero": 883,
     "titulo": "The Lady Vanishes",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": 940
   },
   {
     "numero": 884,
     "titulo": "Olympia Part One: Festival of the Nations",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": null
   },
   {
     "numero": 885,
     "titulo": "Bringing Up Baby",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": 900
   },
   {
     "numero": 886,
     "titulo": "The Baker’s Wife",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": null
   },
   {
     "numero": 887,
     "titulo": "Angels with Dirty Faces",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": 13696
   },
   {
     "numero": 888,
     "titulo": "The Adventures of Robin Hood",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": 10907
   },
   {
     "numero": 889,
     "titulo": "Jezebel",
-    "ano": 1938
+    "ano": 1938,
+    "tmdb_id": 1976
   },
   {
     "numero": 890,
     "titulo": "The Life of Emile Zola",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 43278
   },
   {
     "numero": 891,
     "titulo": "The Awful Truth",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 14675
   },
   {
     "numero": 892,
     "titulo": "Captains Courageous",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 16515
   },
   {
     "numero": 893,
     "titulo": "Snow White and the Seven Dwarfs",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 408
   },
   {
     "numero": 894,
     "titulo": "Song at Midnight",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": null
   },
   {
     "numero": 895,
     "titulo": "Stella Dallas",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 43865
   },
   {
     "numero": 896,
     "titulo": "Grand Illusion",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": null
   },
   {
     "numero": 897,
     "titulo": "Make Way for Tomorrow",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 41059
   },
   {
     "numero": 898,
     "titulo": "Pépé le Moko",
-    "ano": 1937
+    "ano": 1937,
+    "tmdb_id": 26252
   },
   {
     "numero": 899,
     "titulo": "A Day in the Country",
-    "ano": 1946
+    "ano": 1946,
+    "tmdb_id": null
   },
   {
     "numero": 900,
     "titulo": "Dodsworth",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 31507
   },
   {
     "numero": 901,
     "titulo": "Things to Come",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 3596
   },
   {
     "numero": 902,
     "titulo": "Camille",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 43874
   },
   {
     "numero": 903,
     "titulo": "The Story of a Cheat",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": null
   },
   {
     "numero": 904,
     "titulo": "My Man Godfrey",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 13562
   },
   {
     "numero": 905,
     "titulo": "Mr. Deeds Goes to Town",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 24807
   },
   {
     "numero": 906,
     "titulo": "Swing Time",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 20325
   },
   {
     "numero": 907,
     "titulo": "Modern Times",
-    "ano": 1936
+    "ano": 1936,
+    "tmdb_id": 3082
   },
   {
     "numero": 908,
     "titulo": "Peter Ibbetson",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 57412
   },
   {
     "numero": 909,
     "titulo": "Top Hat",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 3080
   },
   {
     "numero": 910,
     "titulo": "Captain Blood",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 16905
   },
   {
     "numero": 911,
     "titulo": "Bride of Frankenstein",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 229
   },
   {
     "numero": 912,
     "titulo": "A Night at the Opera",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 37719
   },
   {
     "numero": 913,
     "titulo": "The 39 Steps",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 260
   },
   {
     "numero": 914,
     "titulo": "Mutiny on the Bounty",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": 12311
   },
   {
     "numero": 915,
     "titulo": "The Thin Man",
-    "ano": 1934
+    "ano": 1934,
+    "tmdb_id": 3529
   },
   {
     "numero": 916,
     "titulo": "The Black Cat",
-    "ano": 1934
+    "ano": 1934,
+    "tmdb_id": 24106
   },
   {
     "numero": 917,
     "titulo": "L’Atalante",
-    "ano": 1934
+    "ano": 1934,
+    "tmdb_id": 43904
   },
   {
     "numero": 918,
     "titulo": "It Happened One Night",
-    "ano": 1934
+    "ano": 1934,
+    "tmdb_id": 3078
   },
   {
     "numero": 919,
     "titulo": "The Goddess",
-    "ano": 1934
+    "ano": 1934,
+    "tmdb_id": null
   },
   {
     "numero": 920,
     "titulo": "It’s a Gift",
-    "ano": 1934
+    "ano": 1934,
+    "tmdb_id": 28001
   },
   {
     "numero": 921,
     "titulo": "Triumph of the Will",
-    "ano": 1935
+    "ano": 1935,
+    "tmdb_id": null
   },
   {
     "numero": 922,
     "titulo": "Queen Christina",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 31526
   },
   {
     "numero": 923,
     "titulo": "Sons of the Desert",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 43128
   },
   {
     "numero": 924,
     "titulo": "Land Without Bread",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": null
   },
   {
     "numero": 925,
     "titulo": "King Kong",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 244
   },
   {
     "numero": 926,
     "titulo": "Gold Diggers of 1933",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 31511
   },
   {
     "numero": 927,
     "titulo": "Zero for Conduct",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": null
   },
   {
     "numero": 928,
     "titulo": "Duck Soup",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 3063
   },
   {
     "numero": 929,
     "titulo": "She Done Him Wrong",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 43595
   },
   {
     "numero": 930,
     "titulo": "The Bitter Tea of General Yen",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 34187
   },
   {
     "numero": 931,
     "titulo": "Footlight Parade",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 28432
   },
   {
     "numero": 932,
     "titulo": "42nd Street",
-    "ano": 1933
+    "ano": 1933,
+    "tmdb_id": 3062
   },
   {
     "numero": 933,
     "titulo": "Freaks",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 136
   },
   {
     "numero": 934,
     "titulo": "Scarface",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 877
   },
   {
     "numero": 935,
     "titulo": "Trouble in Paradise",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 195
   },
   {
     "numero": 936,
     "titulo": "Shanghai Express",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 875
   },
   {
     "numero": 937,
     "titulo": "Love Me Tonight",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 31532
   },
   {
     "numero": 938,
     "titulo": "Boudu Saved from Drowning",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": null
   },
   {
     "numero": 939,
     "titulo": "I Am a Fugitive from a Chain Gang",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": 29740
   },
   {
     "numero": 940,
     "titulo": "Vampyr",
-    "ano": 1932
+    "ano": 1932,
+    "tmdb_id": null
   },
   {
     "numero": 941,
     "titulo": "M",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": null
   },
   {
     "numero": 942,
     "titulo": "The Public Enemy",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 17687
   },
   {
     "numero": 943,
     "titulo": "Frankenstein",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 3035
   },
   {
     "numero": 944,
     "titulo": "Dracula",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 138
   },
   {
     "numero": 945,
     "titulo": "City Lights",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 901
   },
   {
     "numero": 946,
     "titulo": "Tabu: A Story of the South Seas",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 977
   },
   {
     "numero": 947,
     "titulo": "Limite",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 8353
   },
   {
     "numero": 948,
     "titulo": "À Nous la Liberté",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 31514
   },
   {
     "numero": 949,
     "titulo": "Earth",
-    "ano": 1930
+    "ano": 1930,
+    "tmdb_id": null
   },
   {
     "numero": 950,
     "titulo": "L’Âge d’or",
-    "ano": 1930
+    "ano": 1930,
+    "tmdb_id": 5729
   },
   {
     "numero": 951,
     "titulo": "All Quiet on the Western Front",
-    "ano": 1930
+    "ano": 1930,
+    "tmdb_id": 143
   },
   {
     "numero": 952,
     "titulo": "The Blue Angel",
-    "ano": 1930
+    "ano": 1930,
+    "tmdb_id": null
   },
   {
     "numero": 953,
     "titulo": "Little Caesar",
-    "ano": 1931
+    "ano": 1931,
+    "tmdb_id": 27899
   },
   {
     "numero": 954,
     "titulo": "Blackmail",
-    "ano": 1929
+    "ano": 1929,
+    "tmdb_id": 543
   },
   {
     "numero": 955,
     "titulo": "Pandora’s Box",
-    "ano": 1929
+    "ano": 1929,
+    "tmdb_id": null
   },
   {
     "numero": 956,
     "titulo": "Man with a Movie Camera",
-    "ano": 1929
+    "ano": 1929,
+    "tmdb_id": null
   },
   {
     "numero": 957,
     "titulo": "A Throw of Dice",
-    "ano": 1929
+    "ano": 1929,
+    "tmdb_id": null
   },
   {
     "numero": 958,
     "titulo": "Storm Over Asia",
-    "ano": 1928
+    "ano": 1928,
+    "tmdb_id": null
   },
   {
     "numero": 959,
     "titulo": "Steamboat Bill, Jr.",
-    "ano": 1928
+    "ano": 1928,
+    "tmdb_id": 25768
   },
   {
     "numero": 960,
     "titulo": "Un Chien Andalou",
-    "ano": 1929
+    "ano": 1929,
+    "tmdb_id": 626
   },
   {
     "numero": 961,
     "titulo": "The Passion of Joan of Arc",
-    "ano": 1928
+    "ano": 1928,
+    "tmdb_id": null
   },
   {
     "numero": 962,
     "titulo": "The Docks of New York",
-    "ano": 1928
+    "ano": 1928,
+    "tmdb_id": 885
   },
   {
     "numero": 963,
     "titulo": "The Crowd",
-    "ano": 1928
+    "ano": 1928,
+    "tmdb_id": 3061
   },
   {
     "numero": 964,
     "titulo": "The Kid Brother",
-    "ano": 1927
+    "ano": 1927,
+    "tmdb_id": 16661
   },
   {
     "numero": 965,
     "titulo": "Napoleon",
-    "ano": 1927
+    "ano": 1927,
+    "tmdb_id": 42536
   },
   {
     "numero": 966,
     "titulo": "The Jazz Singer",
-    "ano": 1927
+    "ano": 1927,
+    "tmdb_id": 939
   },
   {
     "numero": 967,
     "titulo": "October (Ten Days that Shook the World)",
-    "ano": 1928
+    "ano": 1928,
+    "tmdb_id": null
   },
   {
     "numero": 968,
     "titulo": "The Unknown",
-    "ano": 1927
+    "ano": 1927,
+    "tmdb_id": 27503
   },
   {
     "numero": 969,
     "titulo": "The General",
-    "ano": 1926
+    "ano": 1926,
+    "tmdb_id": 961
   },
   {
     "numero": 970,
     "titulo": "Sunrise: A Song of Two Humans",
-    "ano": 1927
+    "ano": 1927,
+    "tmdb_id": 631
   },
   {
     "numero": 971,
     "titulo": "Metropolis",
-    "ano": 1927
+    "ano": 1927,
+    "tmdb_id": 19
   },
   {
     "numero": 972,
     "titulo": "The Adventures of Prince Achmed",
-    "ano": 1926
+    "ano": 1926,
+    "tmdb_id": null
   },
   {
     "numero": 973,
     "titulo": "The Big Parade",
-    "ano": 1925
+    "ano": 1925,
+    "tmdb_id": 3060
   },
   {
     "numero": 974,
     "titulo": "The Gold Rush",
-    "ano": 1925
+    "ano": 1925,
+    "tmdb_id": 962
   },
   {
     "numero": 975,
     "titulo": "Battleship Potemkin",
-    "ano": 1925
+    "ano": 1925,
+    "tmdb_id": null
   },
   {
     "numero": 976,
     "titulo": "The Phantom of the Opera",
-    "ano": 1925
+    "ano": 1925,
+    "tmdb_id": 964
   },
   {
     "numero": 977,
     "titulo": "The Eagle",
-    "ano": 1925
+    "ano": 1925,
+    "tmdb_id": 98477
   },
   {
     "numero": 978,
     "titulo": "The Thief of Bagdad",
-    "ano": 1924
+    "ano": 1924,
+    "tmdb_id": 28963
   },
   {
     "numero": 979,
     "titulo": "Greed",
-    "ano": 1924
+    "ano": 1924,
+    "tmdb_id": 1405
   },
   {
     "numero": 980,
     "titulo": "The Great White Silence",
-    "ano": 1924
+    "ano": 1924,
+    "tmdb_id": 84880
   },
   {
     "numero": 981,
     "titulo": "Sherlock Jr.",
-    "ano": 1924
+    "ano": 1924,
+    "tmdb_id": 992
   },
   {
     "numero": 982,
     "titulo": "Strike",
-    "ano": 1925
+    "ano": 1925,
+    "tmdb_id": null
   },
   {
     "numero": 983,
     "titulo": "The Last Laugh",
-    "ano": 1924
+    "ano": 1924,
+    "tmdb_id": null
   },
   {
     "numero": 984,
     "titulo": "La Roue",
-    "ano": 1923
+    "ano": 1923,
+    "tmdb_id": 50182
   },
   {
     "numero": 985,
     "titulo": "Our Hospitality",
-    "ano": 1923
+    "ano": 1923,
+    "tmdb_id": 701
   },
   {
     "numero": 986,
     "titulo": "Foolish Wives",
-    "ano": 1922
+    "ano": 1922,
+    "tmdb_id": 35227
   },
   {
     "numero": 987,
     "titulo": "Häxan",
-    "ano": 1922
+    "ano": 1922,
+    "tmdb_id": 57283
   },
   {
     "numero": 988,
     "titulo": "Nosferatu",
-    "ano": 1922
+    "ano": 1922,
+    "tmdb_id": null
   },
   {
     "numero": 989,
     "titulo": "Nanook of the North",
-    "ano": 1922
+    "ano": 1922,
+    "tmdb_id": 669
   },
   {
     "numero": 990,
     "titulo": "Dr. Mabuse, the Gambler",
-    "ano": 1922
+    "ano": 1922,
+    "tmdb_id": null
   },
   {
     "numero": 991,
     "titulo": "The Smiling Madame Beudet",
-    "ano": 1923
+    "ano": 1923,
+    "tmdb_id": null
   },
   {
     "numero": 992,
     "titulo": "The Phantom Carriage",
-    "ano": 1921
+    "ano": 1921,
+    "tmdb_id": null
   },
   {
     "numero": 993,
     "titulo": "Orphans of the Storm",
-    "ano": 1921
+    "ano": 1921,
+    "tmdb_id": 42511
   },
   {
     "numero": 994,
     "titulo": "Within Our Gates",
-    "ano": 1920
+    "ano": 1920,
+    "tmdb_id": 77621
   },
   {
     "numero": 995,
     "titulo": "Broken Blossoms",
-    "ano": 1919
+    "ano": 1919,
+    "tmdb_id": null
   },
   {
     "numero": 996,
     "titulo": "The Cabinet of Dr. Caligari",
-    "ano": 1920
+    "ano": 1920,
+    "tmdb_id": null
   },
   {
     "numero": 997,
     "titulo": "Intolerance: Love’s Struggle Throughout the Ages",
-    "ano": 1916
+    "ano": 1916,
+    "tmdb_id": 3059
   },
   {
     "numero": 998,
     "titulo": "The Vampires or, The Arch Criminals of Paris",
-    "ano": 1915
+    "ano": 1915,
+    "tmdb_id": null
   },
   {
     "numero": 999,
     "titulo": "The Birth of a Nation",
-    "ano": 1915
+    "ano": 1915,
+    "tmdb_id": 618
   },
   {
     "numero": 1000,
     "titulo": "The Great Train Robbery",
-    "ano": 1903
+    "ano": 1903,
+    "tmdb_id": 5698
   },
   {
     "numero": 1001,
     "titulo": "A Trip to the Moon",
-    "ano": 1902
+    "ano": 1902,
+    "tmdb_id": null
   }
 ]

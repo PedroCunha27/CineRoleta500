@@ -1408,10 +1408,13 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-.award-badge svg {
-  width: 15px;
-  height: 15px;
+.award-badge svg,
+.award-badge .award-icon {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
 
 .award-badge.is-oscar {
@@ -1615,10 +1618,35 @@ a {
   font-size: 0.84rem;
   font-weight: 700;
   max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.provider-pill.is-link:hover {
+  background: rgba(1, 180, 228, 0.16);
+  border-color: rgba(1, 180, 228, 0.5);
+  transform: translateY(-1px);
+}
+
+.provider-pill.is-link:focus-visible {
+  outline: 2px solid #01b4e4;
+  outline-offset: 2px;
 }
 
 .provider-pill.no-logo {
   padding-left: 9px;
+}
+
+.provider-ext-arrow {
+  font-size: 0.72rem;
+  opacity: 0.7;
+  margin-left: 1px;
+  flex-shrink: 0;
+}
+
+.provider-pill.is-link:hover .provider-ext-arrow {
+  opacity: 1;
 }
 
 .provider-logo {

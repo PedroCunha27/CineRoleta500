@@ -176,14 +176,24 @@
       const rawName = typeof item === 'string' ? item : item?.provider_name;
       const canonical = canonicalizeProviderName(rawName);
       if (!canonical) continue;
+      const directUrl = (typeof item === 'object' && item)
+        ? (item.url || item.deep_link || null)
+        : null;
       if (!seen.has(canonical)) {
         seen.set(canonical, {
           provider_id: typeof item === 'object' ? (item.provider_id ?? null) : null,
           provider_name: canonical,
-          logo_path: typeof item === 'object' ? (item.logo_path ?? null) : null
+          logo_path: typeof item === 'object' ? (item.logo_path ?? null) : null,
+          url: directUrl
         });
-      } else if (!seen.get(canonical).logo_path && typeof item === 'object' && item.logo_path) {
-        seen.get(canonical).logo_path = item.logo_path;
+      } else {
+        const cur = seen.get(canonical);
+        if (!cur.logo_path && typeof item === 'object' && item.logo_path) {
+          cur.logo_path = item.logo_path;
+        }
+        if (!cur.url && directUrl) {
+          cur.url = directUrl;
+        }
       }
     }
     return Array.from(seen.values());
@@ -1272,13 +1282,93 @@ function cancelPendingSpin() {
     `;
   }
 
-  function renderProviderGroup(label, providers) {
+  function isSafeHttpUrl(url) {
+    try {
+      const parsed = new URL(String(url));
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getProviderLink(provider, movie) {
+    // 1. Se o JSON já trouxer deep link direto (ex.: API externa futura), usa ele
+    const direct = provider?.url || provider?.deep_link;
+    if (direct && isSafeHttpUrl(direct)) {
+      return { url: direct, kind: 'direct' };
+    }
+
+    // 2. Caso contrário, busca direta pelo título no site/app oficial da plataforma (BR)
+    const ptTitle = String(movie?.title || movie?.original_title || '').trim();
+    const origTitle = String(movie?.original_title || movie?.title || '').trim();
+    const qPt = encodeURIComponent(ptTitle);
+    const qOrig = encodeURIComponent(origTitle);
+    const pid = Number(provider?.provider_id);
+    const name = String(provider?.provider_name || '').toLowerCase();
+
+    if (ptTitle) {
+      if (pid === 8 || name.includes('netflix')) {
+        return { url: `https://www.netflix.com/search?q=${qPt}`, kind: 'search' };
+      }
+      if (pid === 119 || pid === 10 || name.includes('prime video') || name.includes('amazon video')) {
+        return { url: `https://www.primevideo.com/search/?phrase=${qPt}`, kind: 'search' };
+      }
+      if (pid === 350 || pid === 2 || name.includes('apple tv')) {
+        return { url: `https://tv.apple.com/br/search?term=${qPt}`, kind: 'search' };
+      }
+      if (pid === 307 || name.includes('globoplay')) {
+        return { url: `https://globoplay.globo.com/busca/?q=${qPt}`, kind: 'search' };
+      }
+      if (pid === 11 || name.includes('mubi')) {
+        return { url: `https://mubi.com/pt/search/films?query=${qOrig}`, kind: 'search' };
+      }
+      if (pid === 531 || name.includes('paramount')) {
+        return { url: `https://www.paramountplus.com/br/search/?q=${qPt}`, kind: 'search' };
+      }
+      if (pid === 283 || name.includes('crunchyroll')) {
+        return { url: `https://www.crunchyroll.com/search?q=${qPt}`, kind: 'search' };
+      }
+      if (pid === 1899 || name.includes('hbo max') || name === 'max') {
+        return { url: `https://play.max.com/search?q=${qPt}`, kind: 'search' };
+      }
+      if (pid === 337 || name.includes('disney')) {
+        return { url: `https://www.disneyplus.com/pt-br/search?q=${qPt}`, kind: 'search' };
+      }
+      if (pid === 538 || name === 'plex') {
+        return { url: `https://watch.plex.tv/search?query=${qOrig}`, kind: 'search' };
+      }
+      if (pid === 47 || name.includes('looke')) {
+        return { url: `https://www.looke.com.br/search/${qPt}`, kind: 'search' };
+      }
+      if (pid === 2302 || name.includes('mercado play')) {
+        return { url: `https://play.mercadolivre.com.br/busca/${qPt}`, kind: 'search' };
+      }
+      if (pid === 484 || pid === 167 || name.includes('claro')) {
+        return { url: `https://www.clarotvmais.com.br/busca?q=${qPt}`, kind: 'search' };
+      }
+    }
+
+    // 3. Fallback: página do filme no TMDB/JustWatch com todos os botões de redirecionamento
+    const fallback = movie?.watch_br?.link;
+    if (fallback && isSafeHttpUrl(fallback)) {
+      return { url: fallback, kind: 'justwatch' };
+    }
+    return { url: 'https://www.justwatch.com/br', kind: 'justwatch' };
+  }
+
+  function renderProviderGroup(label, providers, movie) {
     if (!providers || providers.length === 0) return '';
     const pills = providers.map((p) => {
       const logoHtml = p.logo_path
         ? `<img src="${TMDB_IMG.logo}${escapeHtml(p.logo_path)}" alt="" class="provider-logo" loading="lazy">`
         : '';
-      return `<span class="provider-pill${p.logo_path ? '' : ' no-logo'}">${logoHtml}<span>${escapeHtml(p.provider_name)}</span></span>`;
+      const linkInfo = getProviderLink(p, movie);
+      const titleAttr = linkInfo.kind === 'direct'
+        ? `Abrir "${movie?.title || 'filme'}" em ${p.provider_name}`
+        : linkInfo.kind === 'search'
+          ? `Buscar "${movie?.title || 'filme'}" em ${p.provider_name}`
+          : `Ver opções de ${p.provider_name} no JustWatch`;
+      return `<a href="${escapeHtml(linkInfo.url)}" target="_blank" rel="noopener noreferrer" class="provider-pill is-link${p.logo_path ? '' : ' no-logo'}" title="${escapeHtml(titleAttr)}">${logoHtml}<span>${escapeHtml(p.provider_name)}</span><span class="provider-ext-arrow" aria-hidden="true">↗</span></a>`;
     }).join('');
     return `
       <div class="watch-group">
@@ -1312,7 +1402,7 @@ function cancelPendingSpin() {
     `;
   }
 
-function renderAwardsSection(awards) {
+  function renderAwardsSection(awards) {
     const a = normalizeAwards(awards);
     if (!a) return '';
 
@@ -1328,12 +1418,10 @@ function renderAwardsSection(awards) {
       } else {
         text = `Oscar: ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
       }
-      const title = `Oscar — ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} e ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
+      const title = `Oscar (categorias principais, incl. Melhor Elenco) — ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} e ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
       badges.push(`
         <span class="award-badge is-oscar" title="${escapeHtml(title)}">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 2a2.5 2.5 0 0 0-2 4l.8 1H9l-1 4h2l-.5 7H8l-1 3v1h10v-1l-1-3h-1.5L14 11h2l-1-4h-1.8l.8-1a2.5 2.5 0 0 0-2-4Z"/>
-          </svg>
+          <img src="./icons/awards/oscar.svg" alt="" class="award-icon" width="18" height="18" loading="lazy">
           <span>${escapeHtml(text)}</span>
         </span>
       `);
@@ -1347,9 +1435,7 @@ function renderAwardsSection(awards) {
       const title = `Festival de Cannes — ${wins} ${wins === 1 ? 'prêmio oficial' : 'prêmios oficiais'}, ${noms} ${noms === 1 ? 'participação' : 'participações'}`;
       badges.push(`
         <span class="award-badge is-cannes" title="${escapeHtml(title)}">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 2c-.7 2.2-1.8 4.1-3.3 5.7-.9-.6-2-1-3.2-1 .3 1.4 1.1 2.7 2.3 3.5-1 .6-2.1 1-3.3 1 .8 1.5 2.2 2.6 3.9 2.9-.8.9-1.8 1.5-3 1.8 1.3 1.1 3 1.6 4.7 1.3-.3 1.4-1 2.6-2 3.5h1.8c.9-.8 1.5-1.8 1.9-2.9l.2 2.9h.8l.2-2.9c.4 1.1 1 2.1 1.9 2.9h1.8c-1-.9-1.7-2.1-2-3.5 1.7.3 3.4-.2 4.7-1.3-1.2-.3-2.2-.9-3-1.8 1.7-.3 3.1-1.4 3.9-2.9-1.2 0-2.3-.4-3.3-1 1.2-.8 2-2.1 2.3-3.5-1.2 0-2.3.4-3.2 1-1.5-1.6-2.6-3.5-3.3-5.7Z"/>
-          </svg>
+          <img src="./icons/awards/cannes.svg" alt="" class="award-icon" width="18" height="18" loading="lazy">
           <span>${escapeHtml(text)}</span>
         </span>
       `);
@@ -1368,9 +1454,7 @@ function renderAwardsSection(awards) {
       const title = `Golden Globe (cinema) — ${wins} ${wins === 1 ? 'prêmio' : 'prêmios'} e ${noms} ${noms === 1 ? 'indicação' : 'indicações'}`;
       badges.push(`
         <span class="award-badge is-globe" title="${escapeHtml(title)}">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 2c1.1 0 2.1.3 3 .8-.6.6-1.4 1-2.3 1.1V4.1A4.8 4.8 0 0 0 12 4Zm-1 2.1V8H7.2a5 5 0 0 1 3.8-1.9Zm2 0c1.9.3 3.4 1.6 3.8 3.4H13V6.1ZM7.2 10H11v1.9A5 5 0 0 1 7.2 10Zm5.8 1.9V10h3.8a5 5 0 0 1-3.8 1.9ZM8 17h8l1.2 3H6.8L8 17Zm-2 4h12v1H6v-1Z"/>
-          </svg>
+          <img src="./icons/awards/golden-globe.svg" alt="" class="award-icon" width="18" height="18" loading="lazy">
           <span>${escapeHtml(text)}</span>
         </span>
       `);
@@ -1441,10 +1525,10 @@ function renderAwardsSection(awards) {
 
     const w = movie.watch_br || {};
     const watchContent = [
-      renderProviderGroup('Assinatura', w.flatrate),
-      renderProviderGroup('Grátis', w.free),
-      renderProviderGroup('Aluguel', w.rent),
-      renderProviderGroup('Compra', w.buy)
+      renderProviderGroup('Assinatura', w.flatrate, movie),
+      renderProviderGroup('Grátis', w.free, movie),
+      renderProviderGroup('Aluguel', w.rent, movie),
+      renderProviderGroup('Compra', w.buy, movie)
     ].filter(Boolean).join('');
 
     const watchLink = w.link || 'https://www.justwatch.com/br';

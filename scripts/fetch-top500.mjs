@@ -605,15 +605,14 @@ async function main() {
     console.warn('AVISO: falha ao baixar Oscar CSV:', err.message);
   }
 
-  // 3) 1001 Filmes (CSV local)
+// 3) 1001 Filmes (CSV local)
   console.log('3/5 Lendo 1001 Filmes do CSV local…');
   const ids1001 = new Set();
   const unresolved1001 = [];
+  const mediaByKey = new Map();
   try {
     const entries1001 = await read1001FromCsv();
     console.log(`Entradas carregadas do CSV 1001: ${entries1001.length}`);
-  const mediaByKey = new Map();
-  // ...dentro do try de 3/5:
     await runPool(entries1001, CONCURRENCY, async (item) => {
       try {
         let resolved = null;

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "isDemo": false,
   "source": "tmdb_top_rated",
-  "updatedAt": "2026-12-30T15:04:31.968Z",
+  "updatedAt": "2026-12-30T16:45:51.978Z",
   "totalMovies": 500,
   "stats": {
     "totalCountries": 32,
@@ -13,16 +13,16 @@
     "minVoteCount": 400,
     "pagesFetched": 28,
     "duplicatesSkipped": 3,
-    "lowVotesSkipped": 43,
+    "lowVotesSkipped": 42,
     "providerCleanup": {
       "channelsRemoved": 264,
       "renamed": 216,
-      "deduped": 146
+      "deduped": 147
     },
     "awards": {
       "withAnyAward": 277,
       "withOscar": 224,
-      "withCannes": 73,
+      "withCannes": 74,
       "withGoldenGlobe": 187,
       "oscarLoaded": true,
       "oscarMainOnly": true,
@@ -65,7 +65,7 @@
         "Jeff Wamester"
       ],
       "overview": "O Asilo Arkham foi destruído, e todos os seus detentos foram soltos em Gotham City. Enquanto corre contra o tempo para capturar alguns de seus maiores inimigos, Batman é levado ao limite de suas capacidades físicas e mentais, rumo a um confronto final contra uma nova ameaça: o homem chamado Bane!",
-      "poster_path": "/kOeLi6uIhAlWchS7ZkgDwWSavYT.jpg",
+      "poster_path": "/96c5NjPgGBY2mMItdlcYatTgoMY.jpg",
       "backdrop_path": "/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
       "cast": [
         {
@@ -340,7 +340,7 @@
       "year": 2025,
       "runtime": 155,
       "vote_average": 8.8,
-      "vote_count": 2459,
+      "vote_count": 2460,
       "origin_country": [
         "JP"
       ],
@@ -808,7 +808,7 @@
       "year": 1957,
       "runtime": 96,
       "vote_average": 8.6,
-      "vote_count": 10810,
+      "vote_count": 10812,
       "origin_country": [
         "US"
       ],
@@ -903,7 +903,7 @@
       "year": 1974,
       "runtime": 202,
       "vote_average": 8.6,
-      "vote_count": 14833,
+      "vote_count": 14834,
       "origin_country": [
         "US"
       ],
@@ -1908,7 +1908,7 @@
       "year": 2019,
       "runtime": 132,
       "vote_average": 8.5,
-      "vote_count": 22081,
+      "vote_count": 22083,
       "origin_country": [
         "KR"
       ],
@@ -2614,7 +2614,7 @@
       "year": 1988,
       "runtime": 89,
       "vote_average": 8.5,
-      "vote_count": 7080,
+      "vote_count": 7081,
       "origin_country": [
         "JP"
       ],
@@ -2770,7 +2770,7 @@
       "year": 1999,
       "runtime": 139,
       "vote_average": 8.4,
-      "vote_count": 33729,
+      "vote_count": 33733,
       "origin_country": [
         "US"
       ],
@@ -5078,7 +5078,7 @@
       "year": 1985,
       "runtime": 115,
       "vote_average": 8.3,
-      "vote_count": 23077,
+      "vote_count": 23079,
       "origin_country": [
         "US"
       ],
@@ -5523,7 +5523,7 @@
       "year": 2024,
       "runtime": 101,
       "vote_average": 8.3,
-      "vote_count": 7017,
+      "vote_count": 7018,
       "origin_country": [
         "US"
       ],
@@ -6355,8 +6355,72 @@
       }
     },
     {
-      "id": 599,
+      "id": 42269,
       "rank": 77,
+      "imdb_id": "tt0075793",
+      "title": "Nós Que Nos Amávamos Tanto",
+      "original_title": "C'eravamo tanto amati",
+      "release_date": "1974-12-21",
+      "year": 1974,
+      "runtime": 125,
+      "vote_average": 8.3,
+      "vote_count": 680,
+      "origin_country": [
+        "IT"
+      ],
+      "genres": [
+        "Drama",
+        "Comédia"
+      ],
+      "directors": [
+        "Ettore Scola"
+      ],
+      "overview": "Três italianos, Gianni, Nicola e Antonio se tornam muito amigos durante o ano de 1944 enquanto combatem os nazistas. Cheio de ilusões, eles se estabelecem depois da guerra. Os três amigos idealistas precisam lidar com a inevitável desilusões da vida no pós-guerra da Itália.",
+      "poster_path": "/jsjfvG1971tCUPtvj1dNSPWNzST.jpg",
+      "backdrop_path": "/2Kkqmy3EpXqBDqv1vvsNXX3pwww.jpg",
+      "cast": [
+        {
+          "id": 37583,
+          "name": "Nino Manfredi",
+          "character": "Antonio",
+          "profile_path": "/aYrj641bdWgwME5x2Vw6NDoBeGt.jpg"
+        },
+        {
+          "id": 12259,
+          "name": "Vittorio Gassman",
+          "character": "Gianni Perego",
+          "profile_path": "/lKYl2gZ0dZnyuEqU2thFzEbO7Ye.jpg"
+        },
+        {
+          "id": 34027,
+          "name": "Stefania Sandrelli",
+          "character": "Luciana Zanon",
+          "profile_path": "/FgC2JtlrNTMs0nCs6C6BADg7lb.jpg"
+        },
+        {
+          "id": 24606,
+          "name": "Stefano Satta Flores",
+          "character": "Nicola Palumbo",
+          "profile_path": "/9PifLAPYRIcEbeqj5WPb7bk3w9k.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.justwatch.com/br",
+        "flatrate": [],
+        "free": [],
+        "rent": [],
+        "buy": []
+      },
+      "awards": {
+        "cannes": {
+          "wins": 0,
+          "noms": 2
+        }
+      }
+    },
+    {
+      "id": 599,
+      "rank": 78,
       "imdb_id": "tt0043014",
       "title": "Crepúsculo dos Deuses",
       "original_title": "Sunset Boulevard",
@@ -6450,70 +6514,6 @@
         "golden_globe": {
           "wins": 4,
           "noms": 7
-        }
-      }
-    },
-    {
-      "id": 42269,
-      "rank": 78,
-      "imdb_id": "tt0075793",
-      "title": "Nós Que Nos Amávamos Tanto",
-      "original_title": "C'eravamo tanto amati",
-      "release_date": "1974-12-21",
-      "year": 1974,
-      "runtime": 125,
-      "vote_average": 8.3,
-      "vote_count": 680,
-      "origin_country": [
-        "IT"
-      ],
-      "genres": [
-        "Drama",
-        "Comédia"
-      ],
-      "directors": [
-        "Ettore Scola"
-      ],
-      "overview": "Três italianos, Gianni, Nicola e Antonio se tornam muito amigos durante o ano de 1944 enquanto combatem os nazistas. Cheio de ilusões, eles se estabelecem depois da guerra. Os três amigos idealistas precisam lidar com a inevitável desilusões da vida no pós-guerra da Itália.",
-      "poster_path": "/jsjfvG1971tCUPtvj1dNSPWNzST.jpg",
-      "backdrop_path": "/2Kkqmy3EpXqBDqv1vvsNXX3pwww.jpg",
-      "cast": [
-        {
-          "id": 37583,
-          "name": "Nino Manfredi",
-          "character": "Antonio",
-          "profile_path": "/aYrj641bdWgwME5x2Vw6NDoBeGt.jpg"
-        },
-        {
-          "id": 12259,
-          "name": "Vittorio Gassman",
-          "character": "Gianni Perego",
-          "profile_path": "/lKYl2gZ0dZnyuEqU2thFzEbO7Ye.jpg"
-        },
-        {
-          "id": 34027,
-          "name": "Stefania Sandrelli",
-          "character": "Luciana Zanon",
-          "profile_path": "/FgC2JtlrNTMs0nCs6C6BADg7lb.jpg"
-        },
-        {
-          "id": 24606,
-          "name": "Stefano Satta Flores",
-          "character": "Nicola Palumbo",
-          "profile_path": "/9PifLAPYRIcEbeqj5WPb7bk3w9k.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.justwatch.com/br",
-        "flatrate": [],
-        "free": [],
-        "rent": [],
-        "buy": []
-      },
-      "awards": {
-        "cannes": {
-          "wins": 0,
-          "noms": 2
         }
       }
     },
@@ -6821,73 +6821,8 @@
       }
     },
     {
-      "id": 820067,
-      "rank": 83,
-      "imdb_id": "tt15721650",
-      "title": "The Quintessential Quintuplets: O Filme",
-      "original_title": "映画 五等分の花嫁",
-      "release_date": "2022-05-20",
-      "year": 2022,
-      "runtime": 136,
-      "vote_average": 8.3,
-      "vote_count": 469,
-      "origin_country": [
-        "JP"
-      ],
-      "genres": [
-        "Animação",
-        "Comédia",
-        "Romance"
-      ],
-      "directors": [
-        "神保昌登"
-      ],
-      "overview": "Chega a época do festival escolar que marca também um dos últimos eventos do 3º ano do ensino médio. Fuutarou usa este evento para entregar uma resposta que as quíntuplas aguardam há muito tempo: quem é a escolhida dele.",
-      "poster_path": "/fOTg158koIDobG9Dhh94unOuKd8.jpg",
-      "backdrop_path": "/gcgKSyE2iqwfKWMDZ8TJPxeIu0P.jpg",
-      "cast": [
-        {
-          "id": 233590,
-          "name": "Yoshitsugu Matsuoka",
-          "character": "Fuutarou Uesugi (voice)",
-          "profile_path": "/ugDwdWEXnmv43jcbnfAi4XwiQ8C.jpg"
-        },
-        {
-          "id": 119143,
-          "name": "Kana Hanazawa",
-          "character": "Ichika Nakano (voice)",
-          "profile_path": "/mXdG6dBVQPJE7c1bnN72DHigP6F.jpg"
-        },
-        {
-          "id": 1072776,
-          "name": "Ayana Taketatsu",
-          "character": "Nino Nakano (voice)",
-          "profile_path": "/7p9BhK5EZtHvXWhFa1WejhoNst3.jpg"
-        },
-        {
-          "id": 1530921,
-          "name": "Miku Ito",
-          "character": "Miku Nakano (voice)",
-          "profile_path": "/q2y0SbBKNeVLf5obxixFmmiM4hQ.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/820067-ying-hua-wu-deng-fen-no-hua-jia/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 283,
-            "provider_name": "Crunchyroll",
-            "logo_path": "/9TI3yfZq3DrTtLFKD7nNULgOLCf.png"
-          }
-        ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      }
-    },
-    {
       "id": 504253,
-      "rank": 84,
+      "rank": 83,
       "imdb_id": "tt7236034",
       "title": "Eu Quero Comer seu Pâncreas",
       "original_title": "君の膵臓をたべたい",
@@ -6942,6 +6877,103 @@
         "free": [],
         "rent": [],
         "buy": []
+      }
+    },
+    {
+      "id": 975,
+      "rank": 84,
+      "imdb_id": "tt0050825",
+      "title": "Glória Feita de Sangue",
+      "original_title": "Paths of Glory",
+      "release_date": "1957-10-25",
+      "year": 1957,
+      "runtime": 88,
+      "vote_average": 8.3,
+      "vote_count": 3500,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Guerra",
+        "Drama"
+      ],
+      "directors": [
+        "Stanley Kubrick"
+      ],
+      "overview": "Depois de se recusar a atacar uma posição inimiga, um general acusa os soldados da covardia e seu comandante deve defendê-los.",
+      "poster_path": "/3tn73tCktCnZ9CkiUms2cJC4BKt.jpg",
+      "backdrop_path": "/nbMY2UcNnaAr3jrrowzN0NaxQyr.jpg",
+      "cast": [
+        {
+          "id": 2090,
+          "name": "Kirk Douglas",
+          "character": "Col. Dax",
+          "profile_path": "/t94It9bPI6uBvNuuQlQipyYyURC.jpg"
+        },
+        {
+          "id": 14562,
+          "name": "Ralph Meeker",
+          "character": "Cpl. Philippe Paris",
+          "profile_path": "/3gxXZRouc813WFmA6zVUl3ciq0P.jpg"
+        },
+        {
+          "id": 14563,
+          "name": "Adolphe Menjou",
+          "character": "Gen. George Broulard",
+          "profile_path": "/88FfjxT3cFDIbCIK0UmwyjEF6tU.jpg"
+        },
+        {
+          "id": 14564,
+          "name": "George Macready",
+          "character": "Gen. Paul Mireau",
+          "profile_path": "/gGtegV82TMbcd5psHx6w7by5FgO.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/975-paths-of-glory/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 119,
+            "provider_name": "Amazon Prime Video",
+            "logo_path": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png"
+          },
+          {
+            "provider_id": 47,
+            "provider_name": "Looke",
+            "logo_path": "/2GanZXm8DQQuD84mx1Hd2M5p5BJ.png"
+          }
+        ],
+        "free": [
+          {
+            "provider_id": 19,
+            "provider_name": "NetMovies",
+            "logo_path": "/uk7jKGxhmCRO545hsM84vOqE0nJ.png"
+          }
+        ],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ]
       }
     },
     {
@@ -7037,100 +7069,68 @@
       }
     },
     {
-      "id": 975,
+      "id": 820067,
       "rank": 86,
-      "imdb_id": "tt0050825",
-      "title": "Glória Feita de Sangue",
-      "original_title": "Paths of Glory",
-      "release_date": "1957-10-25",
-      "year": 1957,
-      "runtime": 88,
+      "imdb_id": "tt15721650",
+      "title": "The Quintessential Quintuplets: O Filme",
+      "original_title": "映画 五等分の花嫁",
+      "release_date": "2022-05-20",
+      "year": 2022,
+      "runtime": 136,
       "vote_average": 8.3,
-      "vote_count": 3500,
+      "vote_count": 469,
       "origin_country": [
-        "US"
+        "JP"
       ],
       "genres": [
-        "Guerra",
-        "Drama"
+        "Animação",
+        "Comédia",
+        "Romance"
       ],
       "directors": [
-        "Stanley Kubrick"
+        "神保昌登"
       ],
-      "overview": "Depois de se recusar a atacar uma posição inimiga, um general acusa os soldados da covardia e seu comandante deve defendê-los.",
-      "poster_path": "/3tn73tCktCnZ9CkiUms2cJC4BKt.jpg",
-      "backdrop_path": "/nbMY2UcNnaAr3jrrowzN0NaxQyr.jpg",
+      "overview": "Chega a época do festival escolar que marca também um dos últimos eventos do 3º ano do ensino médio. Fuutarou usa este evento para entregar uma resposta que as quíntuplas aguardam há muito tempo: quem é a escolhida dele.",
+      "poster_path": "/fOTg158koIDobG9Dhh94unOuKd8.jpg",
+      "backdrop_path": "/gcgKSyE2iqwfKWMDZ8TJPxeIu0P.jpg",
       "cast": [
         {
-          "id": 2090,
-          "name": "Kirk Douglas",
-          "character": "Col. Dax",
-          "profile_path": "/t94It9bPI6uBvNuuQlQipyYyURC.jpg"
+          "id": 233590,
+          "name": "Yoshitsugu Matsuoka",
+          "character": "Fuutarou Uesugi (voice)",
+          "profile_path": "/ugDwdWEXnmv43jcbnfAi4XwiQ8C.jpg"
         },
         {
-          "id": 14562,
-          "name": "Ralph Meeker",
-          "character": "Cpl. Philippe Paris",
-          "profile_path": "/3gxXZRouc813WFmA6zVUl3ciq0P.jpg"
+          "id": 119143,
+          "name": "Kana Hanazawa",
+          "character": "Ichika Nakano (voice)",
+          "profile_path": "/mXdG6dBVQPJE7c1bnN72DHigP6F.jpg"
         },
         {
-          "id": 14563,
-          "name": "Adolphe Menjou",
-          "character": "Gen. George Broulard",
-          "profile_path": "/88FfjxT3cFDIbCIK0UmwyjEF6tU.jpg"
+          "id": 1072776,
+          "name": "Ayana Taketatsu",
+          "character": "Nino Nakano (voice)",
+          "profile_path": "/7p9BhK5EZtHvXWhFa1WejhoNst3.jpg"
         },
         {
-          "id": 14564,
-          "name": "George Macready",
-          "character": "Gen. Paul Mireau",
-          "profile_path": "/gGtegV82TMbcd5psHx6w7by5FgO.jpg"
+          "id": 1530921,
+          "name": "Miku Ito",
+          "character": "Miku Nakano (voice)",
+          "profile_path": "/q2y0SbBKNeVLf5obxixFmmiM4hQ.jpg"
         }
       ],
       "watch_br": {
-        "link": "https://www.themoviedb.org/movie/975-paths-of-glory/watch?locale=BR",
+        "link": "https://www.themoviedb.org/movie/820067-ying-hua-wu-deng-fen-no-hua-jia/watch?locale=BR",
         "flatrate": [
           {
-            "provider_id": 119,
-            "provider_name": "Amazon Prime Video",
-            "logo_path": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png"
-          },
-          {
-            "provider_id": 47,
-            "provider_name": "Looke",
-            "logo_path": "/2GanZXm8DQQuD84mx1Hd2M5p5BJ.png"
+            "provider_id": 283,
+            "provider_name": "Crunchyroll",
+            "logo_path": "/9TI3yfZq3DrTtLFKD7nNULgOLCf.png"
           }
         ],
-        "free": [
-          {
-            "provider_id": 19,
-            "provider_name": "NetMovies",
-            "logo_path": "/uk7jKGxhmCRO545hsM84vOqE0nJ.png"
-          }
-        ],
-        "rent": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ],
-        "buy": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ]
+        "free": [],
+        "rent": [],
+        "buy": []
       }
     },
     {
@@ -7281,7 +7281,7 @@
       "year": 1979,
       "runtime": 196,
       "vote_average": 8.3,
-      "vote_count": 9733,
+      "vote_count": 9734,
       "origin_country": [
         "US"
       ],
@@ -7356,143 +7356,8 @@
       }
     },
     {
-      "id": 8587,
-      "rank": 90,
-      "imdb_id": "tt0110357",
-      "title": "O Rei Leão",
-      "original_title": "The Lion King",
-      "release_date": "1994-06-15",
-      "year": 1994,
-      "runtime": 89,
-      "vote_average": 8.2,
-      "vote_count": 20634,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Animação",
-        "Família",
-        "Drama"
-      ],
-      "directors": [
-        "Roger Allers",
-        "Rob Minkoff"
-      ],
-      "overview": "Mufasa, o Rei Leão, e a rainha Sarabi apresentam ao reino o herdeiro do trono, Simba. O recém-nascido recebe a bênção do sábio babuíno Rafiki, mas ao crescer é envolvido nas artimanhas de seu tio Scar, o invejoso e maquiavélico irmão de Mufasa, que planeja livrar-se do sobrinho e herdar o trono.",
-      "poster_path": "/8aIvm8OaJISOpVTt7rMIh7X35G5.jpg",
-      "backdrop_path": "/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
-      "cast": [
-        {
-          "id": 4756,
-          "name": "Matthew Broderick",
-          "character": "Simba (voice)",
-          "profile_path": "/papqFgpyroZJEqd7WvuNGN8ti2k.jpg"
-        },
-        {
-          "id": 20005,
-          "name": "Moira Kelly",
-          "character": "Nala (voice)",
-          "profile_path": "/3yQRnGSfbPWQDInZHTzzXsrAhUR.jpg"
-        },
-        {
-          "id": 16940,
-          "name": "Jeremy Irons",
-          "character": "Scar (voice)",
-          "profile_path": "/w8Ct1q02Ht3sWdOSqfp3B85TzT.jpg"
-        },
-        {
-          "id": 78729,
-          "name": "Nathan Lane",
-          "character": "Timon (voice)",
-          "profile_path": "/jLPp3RoDhwOpLimKj3NhhBofPfT.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/8587-the-lion-king/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 337,
-            "provider_name": "Disney+",
-            "logo_path": "/iLCmLLMD70OxdD9URgc9pHUpwV.png"
-          }
-        ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      },
-      "awards": {
-        "oscar": {
-          "wins": 2,
-          "noms": 4
-        },
-        "golden_globe": {
-          "wins": 3,
-          "noms": 4
-        }
-      }
-    },
-    {
-      "id": 92060,
-      "rank": 91,
-      "imdb_id": "tt0088263",
-      "title": "Michael Jackson: Thriller",
-      "original_title": "Michael Jackson's Thriller",
-      "release_date": "1983-11-21",
-      "year": 1983,
-      "runtime": 14,
-      "vote_average": 8.2,
-      "vote_count": 833,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Terror",
-        "Música",
-        "Thriller"
-      ],
-      "directors": [
-        "John Landis"
-      ],
-      "overview": "Uma noite no cinema se transforma em um pesadelo quando Michael e seu par são atacados por uma horda de zumbis sedentos de sangue - apenas um \"Thriller\" pode salvá-los agora.",
-      "poster_path": "/djv4LM6uanJriwpsOyJzaaSp4gf.jpg",
-      "backdrop_path": "/aVefEnQsfNPUrgsuMszTDt165P0.jpg",
-      "cast": [
-        {
-          "id": 82702,
-          "name": "Michael Jackson",
-          "character": "Michael Jackson",
-          "profile_path": "/7n395uswvEXjVLk7784q8yxugvx.jpg"
-        },
-        {
-          "id": 926,
-          "name": "Ola Ray",
-          "character": "Michael's Girlfriend",
-          "profile_path": "/ii6baCrYqNXBMFmPuGaCiUYlwdM.jpg"
-        },
-        {
-          "id": 1905,
-          "name": "Vincent Price",
-          "character": "Narrator (voice)",
-          "profile_path": "/7JIv7U5kwveryP7hrPYgHlKea4d.jpg"
-        },
-        {
-          "id": 99914,
-          "name": "Cynthia Garris",
-          "character": "Zombie (uncredited)",
-          "profile_path": "/uAys5RtdP3e2cAGFZ0sL7ACAbdf.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.justwatch.com/br",
-        "flatrate": [],
-        "free": [],
-        "rent": [],
-        "buy": []
-      }
-    },
-    {
       "id": 1317149,
-      "rank": 92,
+      "rank": 90,
       "imdb_id": "tt31514146",
       "title": "É Mais Forte do que Eu",
       "original_title": "I Swear",
@@ -7577,61 +7442,59 @@
       }
     },
     {
-      "id": 1139087,
-      "rank": 93,
-      "imdb_id": "tt28035641",
-      "title": "Era uma vez um Estúdio",
-      "original_title": "Once Upon a Studio",
-      "release_date": "2023-09-24",
-      "year": 2023,
-      "runtime": 9,
+      "id": 8587,
+      "rank": 91,
+      "imdb_id": "tt0110357",
+      "title": "O Rei Leão",
+      "original_title": "The Lion King",
+      "release_date": "1994-06-15",
+      "year": 1994,
+      "runtime": 89,
       "vote_average": 8.2,
-      "vote_count": 465,
+      "vote_count": 20634,
       "origin_country": [
         "US"
       ],
       "genres": [
         "Animação",
         "Família",
-        "Fantasia",
-        "Drama",
-        "Comédia"
+        "Drama"
       ],
       "directors": [
-        "Trent Correy",
-        "Dan Abraham"
+        "Roger Allers",
+        "Rob Minkoff"
       ],
-      "overview": "Um reencontro inesquecível de personagens adorados dos 100 anos da Disney Animation.",
-      "poster_path": "/s9kAmpg4F95vJXx1BD3T7zC9oYT.jpg",
-      "backdrop_path": "/8KJMOKyl9rpgb9ELEwhfBMIaTHw.jpg",
+      "overview": "Mufasa, o Rei Leão, e a rainha Sarabi apresentam ao reino o herdeiro do trono, Simba. O recém-nascido recebe a bênção do sábio babuíno Rafiki, mas ao crescer é envolvido nas artimanhas de seu tio Scar, o invejoso e maquiavélico irmão de Mufasa, que planeja livrar-se do sobrinho e herdar o trono.",
+      "poster_path": "/8aIvm8OaJISOpVTt7rMIh7X35G5.jpg",
+      "backdrop_path": "/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
       "cast": [
         {
-          "id": 1217648,
-          "name": "Chris Diamantopoulos",
-          "character": "Mickey Mouse (voice)",
-          "profile_path": "/oenBtpk0RTId4wacQKYU4cPcq8Z.jpg"
+          "id": 4756,
+          "name": "Matthew Broderick",
+          "character": "Simba (voice)",
+          "profile_path": "/papqFgpyroZJEqd7WvuNGN8ti2k.jpg"
         },
         {
-          "id": 1382187,
-          "name": "Kaitlyn Robrock",
-          "character": "Minnie Mouse (voice)",
-          "profile_path": "/1joOQrgyU9ap9W1cvimh01XmKcO.jpg"
+          "id": 20005,
+          "name": "Moira Kelly",
+          "character": "Nala (voice)",
+          "profile_path": "/3yQRnGSfbPWQDInZHTzzXsrAhUR.jpg"
         },
         {
-          "id": 34478,
-          "name": "Tony Anselmo",
-          "character": "Donald Duck (voice)",
-          "profile_path": "/8ocCq9OxVg7A0g7hf7EqeT0QenX.jpg"
+          "id": 16940,
+          "name": "Jeremy Irons",
+          "character": "Scar (voice)",
+          "profile_path": "/w8Ct1q02Ht3sWdOSqfp3B85TzT.jpg"
         },
         {
-          "id": 84213,
-          "name": "Bill Farmer",
-          "character": "Goofy / Pluto (voice)",
-          "profile_path": "/lhezx68R12s5Bsv7d77BrQb7tWA.jpg"
+          "id": 78729,
+          "name": "Nathan Lane",
+          "character": "Timon (voice)",
+          "profile_path": "/jLPp3RoDhwOpLimKj3NhhBofPfT.jpg"
         }
       ],
       "watch_br": {
-        "link": "https://www.themoviedb.org/movie/1139087-once-upon-a-studio/watch?locale=BR",
+        "link": "https://www.themoviedb.org/movie/8587-the-lion-king/watch?locale=BR",
         "flatrate": [
           {
             "provider_id": 337,
@@ -7642,11 +7505,21 @@
         "free": [],
         "rent": [],
         "buy": []
+      },
+      "awards": {
+        "oscar": {
+          "wins": 2,
+          "noms": 4
+        },
+        "golden_globe": {
+          "wins": 3,
+          "noms": 4
+        }
       }
     },
     {
       "id": 637920,
-      "rank": 94,
+      "rank": 92,
       "imdb_id": "tt10431500",
       "title": "Milagre na Cela 7",
       "original_title": "7. Koğuştaki Mucize",
@@ -7745,8 +7618,67 @@
       }
     },
     {
+      "id": 92060,
+      "rank": 93,
+      "imdb_id": "tt0088263",
+      "title": "Michael Jackson: Thriller",
+      "original_title": "Michael Jackson's Thriller",
+      "release_date": "1983-11-21",
+      "year": 1983,
+      "runtime": 14,
+      "vote_average": 8.2,
+      "vote_count": 833,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Terror",
+        "Música",
+        "Thriller"
+      ],
+      "directors": [
+        "John Landis"
+      ],
+      "overview": "Uma noite no cinema se transforma em um pesadelo quando Michael e seu par são atacados por uma horda de zumbis sedentos de sangue - apenas um \"Thriller\" pode salvá-los agora.",
+      "poster_path": "/djv4LM6uanJriwpsOyJzaaSp4gf.jpg",
+      "backdrop_path": "/aVefEnQsfNPUrgsuMszTDt165P0.jpg",
+      "cast": [
+        {
+          "id": 82702,
+          "name": "Michael Jackson",
+          "character": "Michael Jackson",
+          "profile_path": "/7n395uswvEXjVLk7784q8yxugvx.jpg"
+        },
+        {
+          "id": 926,
+          "name": "Ola Ray",
+          "character": "Michael's Girlfriend",
+          "profile_path": "/ii6baCrYqNXBMFmPuGaCiUYlwdM.jpg"
+        },
+        {
+          "id": 1905,
+          "name": "Vincent Price",
+          "character": "Narrator (voice)",
+          "profile_path": "/7JIv7U5kwveryP7hrPYgHlKea4d.jpg"
+        },
+        {
+          "id": 99914,
+          "name": "Cynthia Garris",
+          "character": "Zombie (uncredited)",
+          "profile_path": "/uAys5RtdP3e2cAGFZ0sL7ACAbdf.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.justwatch.com/br",
+        "flatrate": [],
+        "free": [],
+        "rent": [],
+        "buy": []
+      }
+    },
+    {
       "id": 299536,
-      "rank": 95,
+      "rank": 94,
       "imdb_id": "tt4154756",
       "title": "Vingadores: Guerra Infinita",
       "original_title": "Avengers: Infinity War",
@@ -7814,6 +7746,74 @@
           "wins": 0,
           "noms": 1
         }
+      }
+    },
+    {
+      "id": 1139087,
+      "rank": 95,
+      "imdb_id": "tt28035641",
+      "title": "Era uma vez um Estúdio",
+      "original_title": "Once Upon a Studio",
+      "release_date": "2023-09-24",
+      "year": 2023,
+      "runtime": 9,
+      "vote_average": 8.2,
+      "vote_count": 465,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Animação",
+        "Família",
+        "Fantasia",
+        "Drama",
+        "Comédia"
+      ],
+      "directors": [
+        "Trent Correy",
+        "Dan Abraham"
+      ],
+      "overview": "Um reencontro inesquecível de personagens adorados dos 100 anos da Disney Animation.",
+      "poster_path": "/s9kAmpg4F95vJXx1BD3T7zC9oYT.jpg",
+      "backdrop_path": "/8KJMOKyl9rpgb9ELEwhfBMIaTHw.jpg",
+      "cast": [
+        {
+          "id": 1217648,
+          "name": "Chris Diamantopoulos",
+          "character": "Mickey Mouse (voice)",
+          "profile_path": "/oenBtpk0RTId4wacQKYU4cPcq8Z.jpg"
+        },
+        {
+          "id": 1382187,
+          "name": "Kaitlyn Robrock",
+          "character": "Minnie Mouse (voice)",
+          "profile_path": "/1joOQrgyU9ap9W1cvimh01XmKcO.jpg"
+        },
+        {
+          "id": 34478,
+          "name": "Tony Anselmo",
+          "character": "Donald Duck (voice)",
+          "profile_path": "/8ocCq9OxVg7A0g7hf7EqeT0QenX.jpg"
+        },
+        {
+          "id": 84213,
+          "name": "Bill Farmer",
+          "character": "Goofy / Pluto (voice)",
+          "profile_path": "/lhezx68R12s5Bsv7d77BrQb7tWA.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/1139087-once-upon-a-studio/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 337,
+            "provider_name": "Disney+",
+            "logo_path": "/iLCmLLMD70OxdD9URgc9pHUpwV.png"
+          }
+        ],
+        "free": [],
+        "rent": [],
+        "buy": []
       }
     },
     {
@@ -8682,7 +8682,7 @@
       "year": 2020,
       "runtime": 117,
       "vote_average": 8.2,
-      "vote_count": 4786,
+      "vote_count": 4788,
       "origin_country": [
         "JP"
       ],
@@ -9064,7 +9064,7 @@
       "year": 2018,
       "runtime": 131,
       "vote_average": 8.2,
-      "vote_count": 13689,
+      "vote_count": 13690,
       "origin_country": [
         "US"
       ],
@@ -9619,7 +9619,7 @@
       "year": 2012,
       "runtime": 117,
       "vote_average": 8.2,
-      "vote_count": 2614,
+      "vote_count": 2615,
       "origin_country": [
         "JP"
       ],
@@ -9922,7 +9922,7 @@
       "year": 2017,
       "runtime": 109,
       "vote_average": 8.2,
-      "vote_count": 22104,
+      "vote_count": 22105,
       "origin_country": [
         "US"
       ],
@@ -10064,7 +10064,7 @@
       "year": 1977,
       "runtime": 121,
       "vote_average": 8.2,
-      "vote_count": 23450,
+      "vote_count": 23453,
       "origin_country": [
         "US"
       ],
@@ -11601,7 +11601,7 @@
       "year": 1979,
       "runtime": 117,
       "vote_average": 8.2,
-      "vote_count": 17399,
+      "vote_count": 17401,
       "origin_country": [
         "US"
       ],
@@ -12163,7 +12163,7 @@
       "year": 1965,
       "runtime": 185,
       "vote_average": 8.2,
-      "vote_count": 446,
+      "vote_count": 447,
       "origin_country": [
         "JP"
       ],
@@ -13026,90 +13026,8 @@
       }
     },
     {
-      "id": 1280738,
-      "rank": 163,
-      "imdb_id": "tt33311069",
-      "title": "Fúria Incansável",
-      "original_title": "火遮眼",
-      "release_date": "2026-06-10",
-      "year": 2026,
-      "runtime": 113,
-      "vote_average": 8.1,
-      "vote_count": 983,
-      "origin_country": [
-        "CN",
-        "HK"
-      ],
-      "genres": [
-        "Ação",
-        "Crime",
-        "Thriller"
-      ],
-      "directors": [
-        "谷垣健治"
-      ],
-      "overview": "Após a filha de Wang Wei ser sequestrada por uma rede criminosa e ele não receber ajuda da polícia corrupta, Wei decide encontrá-la por conta própria. Seu único aliado é Navin, um jornalista implacável cuja esposa desapareceu misteriosamente. Movidos por uma fúria vingativa, a dupla improvável enfrenta os sequestradores impiedosamente neste explosivo confronto de artes marciais.",
-      "poster_path": "/AsDF2DNjEPb3y7T6DRw8LiWN77P.jpg",
-      "backdrop_path": "/1AVF2fAevpfi2HP6AEpptG1kg8R.jpg",
-      "cast": [
-        {
-          "id": 83487,
-          "name": "谢苗",
-          "character": "Wang Wei",
-          "profile_path": "/fpuwLIVATZzqfnjR749rJkyQTLA.jpg"
-        },
-        {
-          "id": 592496,
-          "name": "Joe Taslim",
-          "character": "Navin",
-          "profile_path": "/bk2j6Oa8T02KtvpD4qOXXGJe4Vy.jpg"
-        },
-        {
-          "id": 2956442,
-          "name": "杨恩又",
-          "character": "Rainy",
-          "profile_path": "/jQKa5b3jpZv7fD2s2oaz8Hn80Ec.jpg"
-        },
-        {
-          "id": 142019,
-          "name": "Yayan Ruhian",
-          "character": "Tak",
-          "profile_path": "/y8ZLh6FZMuLFw8PhqDxcEsyozjJ.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/1280738-huo-zhe-yan/watch?locale=BR",
-        "flatrate": [],
-        "free": [],
-        "rent": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ],
-        "buy": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ]
-      }
-    },
-    {
       "id": 361743,
-      "rank": 164,
+      "rank": 163,
       "imdb_id": "tt1745960",
       "title": "Top Gun: Maverick",
       "original_title": "Top Gun: Maverick",
@@ -13211,6 +13129,88 @@
           "wins": 0,
           "noms": 2
         }
+      }
+    },
+    {
+      "id": 1280738,
+      "rank": 164,
+      "imdb_id": "tt33311069",
+      "title": "Fúria Incansável",
+      "original_title": "火遮眼",
+      "release_date": "2026-06-10",
+      "year": 2026,
+      "runtime": 113,
+      "vote_average": 8.1,
+      "vote_count": 983,
+      "origin_country": [
+        "CN",
+        "HK"
+      ],
+      "genres": [
+        "Ação",
+        "Crime",
+        "Thriller"
+      ],
+      "directors": [
+        "谷垣健治"
+      ],
+      "overview": "Após a filha de Wang Wei ser sequestrada por uma rede criminosa e ele não receber ajuda da polícia corrupta, Wei decide encontrá-la por conta própria. Seu único aliado é Navin, um jornalista implacável cuja esposa desapareceu misteriosamente. Movidos por uma fúria vingativa, a dupla improvável enfrenta os sequestradores impiedosamente neste explosivo confronto de artes marciais.",
+      "poster_path": "/AsDF2DNjEPb3y7T6DRw8LiWN77P.jpg",
+      "backdrop_path": "/1AVF2fAevpfi2HP6AEpptG1kg8R.jpg",
+      "cast": [
+        {
+          "id": 83487,
+          "name": "谢苗",
+          "character": "Wang Wei",
+          "profile_path": "/fpuwLIVATZzqfnjR749rJkyQTLA.jpg"
+        },
+        {
+          "id": 592496,
+          "name": "Joe Taslim",
+          "character": "Navin",
+          "profile_path": "/bk2j6Oa8T02KtvpD4qOXXGJe4Vy.jpg"
+        },
+        {
+          "id": 2956442,
+          "name": "杨恩又",
+          "character": "Rainy",
+          "profile_path": "/jQKa5b3jpZv7fD2s2oaz8Hn80Ec.jpg"
+        },
+        {
+          "id": 142019,
+          "name": "Yayan Ruhian",
+          "character": "Tak",
+          "profile_path": "/y8ZLh6FZMuLFw8PhqDxcEsyozjJ.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/1280738-huo-zhe-yan/watch?locale=BR",
+        "flatrate": [],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ]
       }
     },
     {
@@ -13648,93 +13648,8 @@
       }
     },
     {
-      "id": 1103621,
-      "rank": 170,
-      "imdb_id": "tt31392609",
-      "title": "Como Ganhar Milhões Antes Que a Avó Morra",
-      "original_title": "หลานม่า",
-      "release_date": "2024-04-04",
-      "year": 2024,
-      "runtime": 125,
-      "vote_average": 8.1,
-      "vote_count": 490,
-      "origin_country": [
-        "TH"
-      ],
-      "genres": [
-        "Drama"
-      ],
-      "directors": [
-        "พัฒน์ บุญนิธิพัฒน์"
-      ],
-      "overview": "Um homem abandona o trabalho para cuidar da avó, que está à beira da morte, motivado pela fortuna dela. Ele planeja conquistar a preferência dela antes que ela morra.",
-      "poster_path": "/5CQXxYfjDmxS4aQJP7U2J5shoMI.jpg",
-      "backdrop_path": "/6Ypt0zspYChnZM6JWVOirbUaBx3.jpg",
-      "cast": [
-        {
-          "id": 2729283,
-          "name": "พุฒิพงศ์ อัสสรัตนกุล",
-          "character": "M",
-          "profile_path": "/cYgyFUzV0kT7Ec9CJ0WpOF0skQl.jpg"
-        },
-        {
-          "id": 4544982,
-          "name": "อุษา เสมคำ",
-          "character": "Amah",
-          "profile_path": "/dJjJeB3lY3lHqtliLyXFwLvCOwR.jpg"
-        },
-        {
-          "id": 1270506,
-          "name": "สัญญา คุณากร",
-          "character": "Kiang",
-          "profile_path": "/3DQGTDFdAvWMf8XTp8GsOG2VNR1.jpg"
-        },
-        {
-          "id": 1659249,
-          "name": "สฤญรัตน์ โทมัส",
-          "character": "Sew",
-          "profile_path": "/jLASvduuxm0sFhaagMv6NCGYH8Q.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/1103621-hlanma/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 8,
-            "provider_name": "Netflix",
-            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
-          }
-        ],
-        "free": [],
-        "rent": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ],
-        "buy": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ]
-      }
-    },
-    {
       "id": 10681,
-      "rank": 171,
+      "rank": 170,
       "imdb_id": "tt0910970",
       "title": "WALL·E",
       "original_title": "WALL·E",
@@ -13809,7 +13724,7 @@
     },
     {
       "id": 426,
-      "rank": 172,
+      "rank": 171,
       "imdb_id": "tt0052357",
       "title": "Um Corpo Que Cai",
       "original_title": "Vertigo",
@@ -13905,6 +13820,91 @@
       }
     },
     {
+      "id": 1103621,
+      "rank": 172,
+      "imdb_id": "tt31392609",
+      "title": "Como Ganhar Milhões Antes Que a Avó Morra",
+      "original_title": "หลานม่า",
+      "release_date": "2024-04-04",
+      "year": 2024,
+      "runtime": 125,
+      "vote_average": 8.1,
+      "vote_count": 490,
+      "origin_country": [
+        "TH"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "directors": [
+        "พัฒน์ บุญนิธิพัฒน์"
+      ],
+      "overview": "Um homem abandona o trabalho para cuidar da avó, que está à beira da morte, motivado pela fortuna dela. Ele planeja conquistar a preferência dela antes que ela morra.",
+      "poster_path": "/5CQXxYfjDmxS4aQJP7U2J5shoMI.jpg",
+      "backdrop_path": "/6Ypt0zspYChnZM6JWVOirbUaBx3.jpg",
+      "cast": [
+        {
+          "id": 2729283,
+          "name": "พุฒิพงศ์ อัสสรัตนกุล",
+          "character": "M",
+          "profile_path": "/cYgyFUzV0kT7Ec9CJ0WpOF0skQl.jpg"
+        },
+        {
+          "id": 4544982,
+          "name": "อุษา เสมคำ",
+          "character": "Amah",
+          "profile_path": "/dJjJeB3lY3lHqtliLyXFwLvCOwR.jpg"
+        },
+        {
+          "id": 1270506,
+          "name": "สัญญา คุณากร",
+          "character": "Kiang",
+          "profile_path": "/3DQGTDFdAvWMf8XTp8GsOG2VNR1.jpg"
+        },
+        {
+          "id": 1659249,
+          "name": "สฤญรัตน์ โทมัส",
+          "character": "Sew",
+          "profile_path": "/jLASvduuxm0sFhaagMv6NCGYH8Q.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/1103621-hlanma/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 8,
+            "provider_name": "Netflix",
+            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
+          }
+        ],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ]
+      }
+    },
+    {
       "id": 1226863,
       "rank": 173,
       "imdb_id": "tt28650488",
@@ -13914,7 +13914,7 @@
       "year": 2026,
       "runtime": 95,
       "vote_average": 8.1,
-      "vote_count": 4112,
+      "vote_count": 4113,
       "origin_country": [
         "US"
       ],
@@ -13926,8 +13926,8 @@
         "Animação"
       ],
       "directors": [
-        "Michael Jelenic",
-        "Aaron Horvath"
+        "Aaron Horvath",
+        "Michael Jelenic"
       ],
       "overview": "Depois de salvar o Reino dos Cogumelos, Mario e seus amigos se encontram em uma missão intergaláctica para deter um novo vilão ameaçador.",
       "poster_path": "/b3WeTp42eJSRuE4UZfyPCOJW4c.jpg",
@@ -15084,7 +15084,7 @@
       "year": 1987,
       "runtime": 117,
       "vote_average": 8.1,
-      "vote_count": 12113,
+      "vote_count": 12115,
       "origin_country": [
         "US"
       ],
@@ -15995,7 +15995,7 @@
       "year": 1995,
       "runtime": 98,
       "vote_average": 8.1,
-      "vote_count": 4895,
+      "vote_count": 4896,
       "origin_country": [
         "FR"
       ],
@@ -20290,7 +20290,7 @@
       "year": 2017,
       "runtime": 115,
       "vote_average": 8,
-      "vote_count": 11486,
+      "vote_count": 11488,
       "origin_country": [
         "US"
       ],
@@ -20364,7 +20364,7 @@
       "year": 1968,
       "runtime": 148,
       "vote_average": 8,
-      "vote_count": 13349,
+      "vote_count": 13350,
       "origin_country": [
         "US"
       ],
@@ -20625,7 +20625,7 @@
       "year": 2024,
       "runtime": 85,
       "vote_average": 8,
-      "vote_count": 3313,
+      "vote_count": 3315,
       "origin_country": [
         "LV"
       ],
@@ -21594,7 +21594,7 @@
       "year": 1965,
       "runtime": 132,
       "vote_average": 8,
-      "vote_count": 4781,
+      "vote_count": 4782,
       "origin_country": [
         "IT"
       ],
@@ -21917,72 +21917,8 @@
       }
     },
     {
-      "id": 762975,
-      "rank": 275,
-      "imdb_id": "tt4614584",
-      "title": "Continência ao Amor",
-      "original_title": "Purple Hearts",
-      "release_date": "2022-07-29",
-      "year": 2022,
-      "runtime": 122,
-      "vote_average": 8,
-      "vote_count": 3011,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Romance",
-        "Drama"
-      ],
-      "directors": [
-        "Elizabeth Allen Rosenbaum"
-      ],
-      "overview": "Uma música e um militar prestes a ir para a guerra se casam por conveniência. Mas uma tragédia transforma esse relacionamento de fachada em realidade.",
-      "poster_path": "/ncBNV5G7EBLPK2X6cO55krYrPRw.jpg",
-      "backdrop_path": "/jdZM1Gs6DtRGvosgqaXRrIkvYX7.jpg",
-      "cast": [
-        {
-          "id": 1331457,
-          "name": "Sofia Carson",
-          "character": "Cassie Salazar",
-          "profile_path": "/aQudxuIAd2UEGQD1YWsdrHH11Kc.jpg"
-        },
-        {
-          "id": 1425934,
-          "name": "Nicholas Galitzine",
-          "character": "Luke Marrow",
-          "profile_path": "/hG4rH7eBMs117746bBOd8fUa4PA.jpg"
-        },
-        {
-          "id": 1382755,
-          "name": "John Harlan Kim",
-          "character": "Toby",
-          "profile_path": "/hnGA5MwUfNJzzqk1korHzXTILWN.jpg"
-        },
-        {
-          "id": 1643043,
-          "name": "Chosen Jacobs",
-          "character": "Frankie",
-          "profile_path": "/y7Aho0JOSIyT6SH7nyhheRibPCf.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/762975-purple-hearts/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 8,
-            "provider_name": "Netflix",
-            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
-          }
-        ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      }
-    },
-    {
       "id": 640344,
-      "rank": 276,
+      "rank": 275,
       "imdb_id": "tt11559652",
       "title": "Eu Contra Você: A Vingança do Sr. S",
       "original_title": "Me contro Te: Il film - La vendetta del Signor S",
@@ -22045,100 +21981,72 @@
       }
     },
     {
-      "id": 1377237,
-      "rank": 277,
-      "imdb_id": "tt31349844",
-      "title": "Três Horas Para Viver",
-      "original_title": "Runner",
-      "release_date": "2026-09-07",
-      "year": 2026,
-      "runtime": 98,
+      "id": 762975,
+      "rank": 276,
+      "imdb_id": "tt4614584",
+      "title": "Continência ao Amor",
+      "original_title": "Purple Hearts",
+      "release_date": "2022-07-29",
+      "year": 2022,
+      "runtime": 122,
       "vote_average": 8,
-      "vote_count": 1024,
+      "vote_count": 3011,
       "origin_country": [
         "US"
       ],
       "genres": [
-        "Ação",
-        "Comédia",
-        "Thriller"
+        "Romance",
+        "Drama"
       ],
       "directors": [
-        "Scott Waugh"
+        "Elizabeth Allen Rosenbaum"
       ],
-      "overview": "Um transportador de elite embarca em uma missão urgente: entregar um órgão vital para salvar a vida de uma garotinha de sete anos. O que parecia ser uma tarefa objetiva logo se transforma em uma corrida frenética contra o tempo quando uma perigosa organização criminosa entra em cena para impedir o sucesso da entrega.",
-      "poster_path": "/cFpgpQi2IJlsffcO8FqEw4x1Rm2.jpg",
-      "backdrop_path": "/npXZNWjOEYrqdMDPQ11SGBrXqAG.jpg",
+      "overview": "Uma música e um militar prestes a ir para a guerra se casam por conveniência. Mas uma tragédia transforma esse relacionamento de fachada em realidade.",
+      "poster_path": "/ncBNV5G7EBLPK2X6cO55krYrPRw.jpg",
+      "backdrop_path": "/jdZM1Gs6DtRGvosgqaXRrIkvYX7.jpg",
       "cast": [
         {
-          "id": 64295,
-          "name": "Alan Michael Ritchson",
-          "character": "Hank Malone",
-          "profile_path": "/92YNEEpCyugkTzPprJwZpvVtvuK.jpg"
+          "id": 1331457,
+          "name": "Sofia Carson",
+          "character": "Cassie Salazar",
+          "profile_path": "/aQudxuIAd2UEGQD1YWsdrHH11Kc.jpg"
         },
         {
-          "id": 887,
-          "name": "Owen Wilson",
-          "character": "Ben Bishop",
-          "profile_path": "/lFxHIlcywMlYpe6wkW39sfBrqag.jpg"
+          "id": 1425934,
+          "name": "Nicholas Galitzine",
+          "character": "Luke Marrow",
+          "profile_path": "/hG4rH7eBMs117746bBOd8fUa4PA.jpg"
         },
         {
-          "id": 17289,
-          "name": "Rodrigo Santoro",
-          "character": "Damian Zaldivar",
-          "profile_path": "/d3MaF9SPHDn2PMYHuqdnO0Csik6.jpg"
+          "id": 1382755,
+          "name": "John Harlan Kim",
+          "character": "Toby",
+          "profile_path": "/hnGA5MwUfNJzzqk1korHzXTILWN.jpg"
         },
         {
-          "id": 1681867,
-          "name": "Leila George",
-          "character": "Kate Baker",
-          "profile_path": "/s46DMiPDGSMq6qad5TL8mG5qfdy.jpg"
+          "id": 1643043,
+          "name": "Chosen Jacobs",
+          "character": "Frankie",
+          "profile_path": "/y7Aho0JOSIyT6SH7nyhheRibPCf.jpg"
         }
       ],
       "watch_br": {
-        "link": "https://www.themoviedb.org/movie/1377237-runner/watch?locale=BR",
+        "link": "https://www.themoviedb.org/movie/762975-purple-hearts/watch?locale=BR",
         "flatrate": [
           {
-            "provider_id": 119,
-            "provider_name": "Amazon Prime Video",
-            "logo_path": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png"
-          },
-          {
-            "provider_id": 484,
-            "provider_name": "Claro tv+",
-            "logo_path": "/AKPuy0L5W1YZGDh1THWau3Hnwd.png"
+            "provider_id": 8,
+            "provider_name": "Netflix",
+            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
           }
         ],
         "free": [],
-        "rent": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ],
-        "buy": [
-          {
-            "provider_id": 2,
-            "provider_name": "Apple TV Store",
-            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
-          },
-          {
-            "provider_id": 10,
-            "provider_name": "Amazon Video",
-            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
-          }
-        ]
+        "rent": [],
+        "buy": []
       }
     },
     {
       "id": 14696,
-      "rank": 278,
+      "rank": 277,
       "imdb_id": "tt0046478",
       "title": "Contos da Lua Vaga",
       "original_title": "雨月物語",
@@ -22220,7 +22128,7 @@
     },
     {
       "id": 20334,
-      "rank": 279,
+      "rank": 278,
       "imdb_id": "tt0033045",
       "title": "A Loja da Esquina",
       "original_title": "The Shop Around the Corner",
@@ -22290,7 +22198,7 @@
     },
     {
       "id": 9277,
-      "rank": 280,
+      "rank": 279,
       "imdb_id": "tt0070735",
       "title": "Golpe de Mestre",
       "original_title": "The Sting",
@@ -22403,7 +22311,7 @@
     },
     {
       "id": 439,
-      "rank": 281,
+      "rank": 280,
       "imdb_id": "tt0053779",
       "title": "A Doce Vida",
       "original_title": "La dolce vita",
@@ -22467,6 +22375,98 @@
           "wins": 1,
           "noms": 1
         }
+      }
+    },
+    {
+      "id": 1377237,
+      "rank": 281,
+      "imdb_id": "tt31349844",
+      "title": "Três Horas Para Viver",
+      "original_title": "Runner",
+      "release_date": "2026-09-07",
+      "year": 2026,
+      "runtime": 98,
+      "vote_average": 8,
+      "vote_count": 1024,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Ação",
+        "Comédia",
+        "Thriller"
+      ],
+      "directors": [
+        "Scott Waugh"
+      ],
+      "overview": "Um transportador de elite embarca em uma missão urgente: entregar um órgão vital para salvar a vida de uma garotinha de sete anos. O que parecia ser uma tarefa objetiva logo se transforma em uma corrida frenética contra o tempo quando uma perigosa organização criminosa entra em cena para impedir o sucesso da entrega.",
+      "poster_path": "/cFpgpQi2IJlsffcO8FqEw4x1Rm2.jpg",
+      "backdrop_path": "/npXZNWjOEYrqdMDPQ11SGBrXqAG.jpg",
+      "cast": [
+        {
+          "id": 64295,
+          "name": "Alan Michael Ritchson",
+          "character": "Hank Malone",
+          "profile_path": "/92YNEEpCyugkTzPprJwZpvVtvuK.jpg"
+        },
+        {
+          "id": 887,
+          "name": "Owen Wilson",
+          "character": "Ben Bishop",
+          "profile_path": "/lFxHIlcywMlYpe6wkW39sfBrqag.jpg"
+        },
+        {
+          "id": 17289,
+          "name": "Rodrigo Santoro",
+          "character": "Damian Zaldivar",
+          "profile_path": "/d3MaF9SPHDn2PMYHuqdnO0Csik6.jpg"
+        },
+        {
+          "id": 1681867,
+          "name": "Leila George",
+          "character": "Kate Baker",
+          "profile_path": "/s46DMiPDGSMq6qad5TL8mG5qfdy.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/1377237-runner/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 119,
+            "provider_name": "Amazon Prime Video",
+            "logo_path": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png"
+          },
+          {
+            "provider_id": 484,
+            "provider_name": "Claro tv+",
+            "logo_path": "/AKPuy0L5W1YZGDh1THWau3Hnwd.png"
+          }
+        ],
+        "free": [],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 10,
+            "provider_name": "Amazon Video",
+            "logo_path": "/yWBzCH5EICpJ10dOl5iyg6uEthy.png"
+          }
+        ]
       }
     },
     {
@@ -24902,7 +24902,7 @@
       "year": 1948,
       "runtime": 133,
       "vote_average": 8,
-      "vote_count": 811,
+      "vote_count": 812,
       "origin_country": [
         "GB"
       ],
@@ -25534,8 +25534,84 @@
       }
     },
     {
-      "id": 472454,
+      "id": 555604,
       "rank": 319,
+      "imdb_id": "tt1488589",
+      "title": "Pinóquio por Guillermo del Toro",
+      "original_title": "Guillermo del Toro's Pinocchio",
+      "release_date": "2022-11-09",
+      "year": 2022,
+      "runtime": 117,
+      "vote_average": 8,
+      "vote_count": 3592,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Animação",
+        "Fantasia",
+        "Aventura"
+      ],
+      "directors": [
+        "Mark Gustafson",
+        "Guillermo del Toro"
+      ],
+      "overview": "Uma versão mais sombria do clássico conto de fadas infantil, onde um boneco de madeira se transforma em um menino vivo de verdade.",
+      "poster_path": "/x3IkO2sW4rSSVluFDz8isr6YDm8.jpg",
+      "backdrop_path": "/e782pDRAlu4BG0ahd777n8zfPzZ.jpg",
+      "cast": [
+        {
+          "id": 3061,
+          "name": "Ewan McGregor",
+          "character": "Cricket (voice)",
+          "profile_path": "/q2UDxfwWnmXTB7khOUF3J9puBVP.jpg"
+        },
+        {
+          "id": 11180,
+          "name": "David Bradley",
+          "character": "Geppetto (voice)",
+          "profile_path": "/znpkwHitb3pcaJbUmgDqG0YenYp.jpg"
+        },
+        {
+          "id": 2099810,
+          "name": "Gregory Mann",
+          "character": "Pinocchio / Carlo (voice)",
+          "profile_path": "/j2CUCIhS3N7JsVHOUXVxPQT0kxC.jpg"
+        },
+        {
+          "id": 39659,
+          "name": "Burn Gorman",
+          "character": "Priest (voice)",
+          "profile_path": "/dri6CT3JlJk13cbLREUFiDwpP0M.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/555604-guillermo-del-toro-s-pinocchio/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 8,
+            "provider_name": "Netflix",
+            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
+          }
+        ],
+        "free": [],
+        "rent": [],
+        "buy": []
+      },
+      "awards": {
+        "oscar": {
+          "wins": 1,
+          "noms": 1
+        },
+        "golden_globe": {
+          "wins": 1,
+          "noms": 3
+        }
+      }
+    },
+    {
+      "id": 472454,
+      "rank": 320,
       "imdb_id": "tt6316138",
       "title": "Ayla: A Filha da Guerra",
       "original_title": "Ayla",
@@ -25594,7 +25670,7 @@
     },
     {
       "id": 698687,
-      "rank": 320,
+      "rank": 321,
       "imdb_id": "tt8864596",
       "title": "Transformers: O Início",
       "original_title": "Transformers One",
@@ -25687,7 +25763,7 @@
     },
     {
       "id": 400928,
-      "rank": 321,
+      "rank": 322,
       "imdb_id": "tt4481414",
       "title": "Um Laço de Amor",
       "original_title": "Gifted",
@@ -25751,7 +25827,7 @@
     },
     {
       "id": 205596,
-      "rank": 322,
+      "rank": 323,
       "imdb_id": "tt2084970",
       "title": "O Jogo da Imitação",
       "original_title": "The Imitation Game",
@@ -25854,7 +25930,7 @@
     },
     {
       "id": 503314,
-      "rank": 323,
+      "rank": 324,
       "imdb_id": "tt7961060",
       "title": "Dragon Ball Super: Broly",
       "original_title": "ドラゴンボール超 ブロリー",
@@ -25913,7 +25989,7 @@
     },
     {
       "id": 11658,
-      "rank": 324,
+      "rank": 325,
       "imdb_id": "tt0386064",
       "title": "A Irmandade da Guerra",
       "original_title": "태극기 휘날리며",
@@ -25975,7 +26051,7 @@
     },
     {
       "id": 180147,
-      "rank": 325,
+      "rank": 326,
       "imdb_id": "tt2222394",
       "title": "Los Nobles: Quando os Ricos Quebram a Cara",
       "original_title": "Nosotros los nobles",
@@ -26038,7 +26114,7 @@
     },
     {
       "id": 780,
-      "rank": 326,
+      "rank": 327,
       "imdb_id": "tt0019254",
       "title": "O Martírio de Joana D'Arc",
       "original_title": "La Passion de Jeanne d'Arc",
@@ -26107,7 +26183,7 @@
     },
     {
       "id": 785534,
-      "rank": 327,
+      "rank": 328,
       "imdb_id": "tt13045890",
       "title": "Filhos de Istambul",
       "original_title": "Kağıttan Hayatlar",
@@ -26170,7 +26246,7 @@
     },
     {
       "id": 11104,
-      "rank": 328,
+      "rank": 329,
       "imdb_id": "tt0109424",
       "title": "Amores Expressos",
       "original_title": "重慶森林",
@@ -26247,7 +26323,7 @@
     },
     {
       "id": 10515,
-      "rank": 329,
+      "rank": 330,
       "imdb_id": "tt0092067",
       "title": "O Castelo no Céu",
       "original_title": "天空の城ラピュタ",
@@ -26314,7 +26390,7 @@
     },
     {
       "id": 76,
-      "rank": 330,
+      "rank": 331,
       "imdb_id": "tt0112471",
       "title": "Antes do Amanhecer",
       "original_title": "Before Sunrise",
@@ -26399,51 +26475,6 @@
       }
     },
     {
-      "id": 823754,
-      "rank": 331,
-      "imdb_id": "tt14544192",
-      "title": "Bo Burnham: Inside",
-      "original_title": "Bo Burnham: Inside",
-      "release_date": "2021-07-22",
-      "year": 2021,
-      "runtime": 88,
-      "vote_average": 8,
-      "vote_count": 679,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Comédia"
-      ],
-      "directors": [
-        "Bo Burnham"
-      ],
-      "overview": "Bo Burnham gravou e estrelou esta comédia musical sozinho durante um ano muito incomum.",
-      "poster_path": "/ku1UvTWYvhFQbSesOD6zteY7bXT.jpg",
-      "backdrop_path": "/9sfVyE3sP2dkCwDyV7UlYP5TAAR.jpg",
-      "cast": [
-        {
-          "id": 115128,
-          "name": "Bo Burnham",
-          "character": "Self",
-          "profile_path": "/xMAatohXadCfz9ipvqvIaTLwOmV.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/823754-bo-burnham-inside/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 8,
-            "provider_name": "Netflix",
-            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
-          }
-        ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      }
-    },
-    {
       "id": 679,
       "rank": 332,
       "imdb_id": "tt0090605",
@@ -26519,8 +26550,53 @@
       }
     },
     {
-      "id": 140420,
+      "id": 823754,
       "rank": 333,
+      "imdb_id": "tt14544192",
+      "title": "Bo Burnham: Inside",
+      "original_title": "Bo Burnham: Inside",
+      "release_date": "2021-07-22",
+      "year": 2021,
+      "runtime": 88,
+      "vote_average": 8,
+      "vote_count": 679,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Comédia"
+      ],
+      "directors": [
+        "Bo Burnham"
+      ],
+      "overview": "Bo Burnham gravou e estrelou esta comédia musical sozinho durante um ano muito incomum.",
+      "poster_path": "/ku1UvTWYvhFQbSesOD6zteY7bXT.jpg",
+      "backdrop_path": "/9sfVyE3sP2dkCwDyV7UlYP5TAAR.jpg",
+      "cast": [
+        {
+          "id": 115128,
+          "name": "Bo Burnham",
+          "character": "Self",
+          "profile_path": "/xMAatohXadCfz9ipvqvIaTLwOmV.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/823754-bo-burnham-inside/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 8,
+            "provider_name": "Netflix",
+            "logo_path": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png"
+          }
+        ],
+        "free": [],
+        "rent": [],
+        "buy": []
+      }
+    },
+    {
+      "id": 140420,
+      "rank": 334,
       "imdb_id": "tt2388725",
       "title": "O Avião de Papel",
       "original_title": "Paperman",
@@ -26587,7 +26663,7 @@
     },
     {
       "id": 10386,
-      "rank": 334,
+      "rank": 335,
       "imdb_id": "tt0129167",
       "title": "O Gigante de Ferro",
       "original_title": "The Iron Giant",
@@ -26595,7 +26671,7 @@
       "year": 1999,
       "runtime": 87,
       "vote_average": 8,
-      "vote_count": 6561,
+      "vote_count": 6562,
       "origin_country": [
         "US"
       ],
@@ -26670,7 +26746,7 @@
     },
     {
       "id": 24,
-      "rank": 335,
+      "rank": 336,
       "imdb_id": "tt0266697",
       "title": "Kill Bill: Volume 1",
       "original_title": "Kill Bill: Vol. 1",
@@ -26762,7 +26838,7 @@
     },
     {
       "id": 38286,
-      "rank": 336,
+      "rank": 337,
       "imdb_id": "tt0135007",
       "title": "Tre uomini e una gamba",
       "original_title": "Tre uomini e una gamba",
@@ -26822,7 +26898,7 @@
     },
     {
       "id": 25376,
-      "rank": 337,
+      "rank": 338,
       "imdb_id": "tt1305806",
       "title": "O Segredo dos seus Olhos",
       "original_title": "El secreto de sus ojos",
@@ -26888,7 +26964,7 @@
     },
     {
       "id": 15244,
-      "rank": 338,
+      "rank": 339,
       "imdb_id": "tt0049902",
       "title": "Um Condenado à Morte Escapou",
       "original_title": "Un condamné à mort s'est échappé",
@@ -26963,7 +27039,7 @@
     },
     {
       "id": 12761,
-      "rank": 339,
+      "rank": 340,
       "imdb_id": "tt0077711",
       "title": "Sonata de Outono",
       "original_title": "Höstsonaten",
@@ -27030,7 +27106,7 @@
     },
     {
       "id": 568160,
-      "rank": 340,
+      "rank": 341,
       "imdb_id": "tt9426210",
       "title": "O Tempo com Você",
       "original_title": "天気の子",
@@ -27096,7 +27172,7 @@
     },
     {
       "id": 515001,
-      "rank": 341,
+      "rank": 342,
       "imdb_id": "tt2584384",
       "title": "Jojo Rabbit",
       "original_title": "Jojo Rabbit",
@@ -27171,7 +27247,7 @@
     },
     {
       "id": 213,
-      "rank": 342,
+      "rank": 343,
       "imdb_id": "tt0053125",
       "title": "Intriga Internacional",
       "original_title": "North by Northwest",
@@ -27268,7 +27344,7 @@
     },
     {
       "id": 15,
-      "rank": 343,
+      "rank": 344,
       "imdb_id": "tt0033467",
       "title": "Cidadão Kane",
       "original_title": "Citizen Kane",
@@ -27365,7 +27441,7 @@
     },
     {
       "id": 962,
-      "rank": 344,
+      "rank": 345,
       "imdb_id": "tt0015864",
       "title": "Em Busca do Ouro",
       "original_title": "The Gold Rush",
@@ -27457,7 +27533,7 @@
     },
     {
       "id": 829402,
-      "rank": 345,
+      "rank": 346,
       "imdb_id": "tt9471678",
       "title": "Ultraman: A Ascensão",
       "original_title": "Ultraman: Rising",
@@ -27524,7 +27600,7 @@
     },
     {
       "id": 626332,
-      "rank": 346,
+      "rank": 347,
       "imdb_id": "tt8105234",
       "title": "Flamin' Hot: O Sabor que Mudou a História",
       "original_title": "Flamin' Hot",
@@ -27594,7 +27670,7 @@
     },
     {
       "id": 14160,
-      "rank": 347,
+      "rank": 348,
       "imdb_id": "tt1049413",
       "title": "Up: Altas Aventuras",
       "original_title": "Up",
@@ -27674,7 +27750,7 @@
     },
     {
       "id": 19426,
-      "rank": 348,
+      "rank": 349,
       "imdb_id": "tt0050783",
       "title": "Noites de Cabíria",
       "original_title": "Le notti di Cabiria",
@@ -27760,7 +27836,7 @@
     },
     {
       "id": 745,
-      "rank": 349,
+      "rank": 350,
       "imdb_id": "tt0167404",
       "title": "O Sexto Sentido",
       "original_title": "The Sixth Sense",
@@ -27840,7 +27916,7 @@
     },
     {
       "id": 627,
-      "rank": 350,
+      "rank": 351,
       "imdb_id": "tt0117951",
       "title": "Trainspotting: Sem Limites",
       "original_title": "Trainspotting",
@@ -27908,7 +27984,7 @@
     },
     {
       "id": 906126,
-      "rank": 351,
+      "rank": 352,
       "imdb_id": "tt16277242",
       "title": "A Sociedade da Neve",
       "original_title": "La sociedad de la nieve",
@@ -27982,7 +28058,7 @@
     },
     {
       "id": 25538,
-      "rank": 352,
+      "rank": 353,
       "imdb_id": "tt0244316",
       "title": "As Coisas Simples da Vida",
       "original_title": "一一",
@@ -28045,7 +28121,7 @@
     },
     {
       "id": 70,
-      "rank": 353,
+      "rank": 354,
       "imdb_id": "tt0405159",
       "title": "Menina de Ouro",
       "original_title": "Million Dollar Baby",
@@ -28118,7 +28194,7 @@
     },
     {
       "id": 14836,
-      "rank": 354,
+      "rank": 355,
       "imdb_id": "tt0327597",
       "title": "Coraline e o Mundo Secreto",
       "original_title": "Coraline",
@@ -28200,7 +28276,7 @@
     },
     {
       "id": 12104,
-      "rank": 355,
+      "rank": 356,
       "imdb_id": "tt0084503",
       "title": "Pink Floyd: The Wall",
       "original_title": "Pink Floyd: The Wall",
@@ -28264,7 +28340,7 @@
     },
     {
       "id": 6977,
-      "rank": 356,
+      "rank": 357,
       "imdb_id": "tt0477348",
       "title": "Onde os Fracos Não Têm Vez",
       "original_title": "No Country for Old Men",
@@ -28366,7 +28442,7 @@
     },
     {
       "id": 949,
-      "rank": 357,
+      "rank": 358,
       "imdb_id": "tt0113277",
       "title": "Fogo Contra Fogo",
       "original_title": "Heat",
@@ -28431,7 +28507,7 @@
     },
     {
       "id": 838240,
-      "rank": 358,
+      "rank": 359,
       "imdb_id": "tt13429870",
       "title": "Meu Amigo Robô",
       "original_title": "Robot Dreams",
@@ -28525,7 +28601,7 @@
     },
     {
       "id": 455661,
-      "rank": 359,
+      "rank": 360,
       "imdb_id": "tt6969946",
       "title": "Num piscar de Olhos",
       "original_title": "In a Heartbeat",
@@ -28579,7 +28655,7 @@
     },
     {
       "id": 11778,
-      "rank": 360,
+      "rank": 361,
       "imdb_id": "tt0077416",
       "title": "O Franco Atirador",
       "original_title": "The Deer Hunter",
@@ -28669,7 +28745,7 @@
     },
     {
       "id": 337404,
-      "rank": 361,
+      "rank": 362,
       "imdb_id": "tt3228774",
       "title": "Cruella",
       "original_title": "Cruella",
@@ -28743,7 +28819,7 @@
     },
     {
       "id": 30017,
-      "rank": 362,
+      "rank": 363,
       "imdb_id": "tt0100234",
       "title": "Close-Up",
       "original_title": "کلوزآپ ، نمای نزدیک",
@@ -28801,7 +28877,7 @@
     },
     {
       "id": 449176,
-      "rank": 363,
+      "rank": 364,
       "imdb_id": "tt5164432",
       "title": "Com Amor, Simon",
       "original_title": "Love, Simon",
@@ -28876,7 +28952,7 @@
     },
     {
       "id": 3090,
-      "rank": 364,
+      "rank": 365,
       "imdb_id": "tt0040897",
       "title": "O Tesouro de Sierra Madre",
       "original_title": "The Treasure of the Sierra Madre",
@@ -28973,7 +29049,7 @@
     },
     {
       "id": 895,
-      "rank": 365,
+      "rank": 366,
       "imdb_id": "tt0060107",
       "title": "Andrei Rublev",
       "original_title": "Андрей Рублёв",
@@ -29055,7 +29131,7 @@
     },
     {
       "id": 197,
-      "rank": 366,
+      "rank": 367,
       "imdb_id": "tt0112573",
       "title": "Coração Valente",
       "original_title": "Braveheart",
@@ -29142,7 +29218,7 @@
     },
     {
       "id": 1050035,
-      "rank": 367,
+      "rank": 368,
       "imdb_id": "tt23736044",
       "title": "Monster",
       "original_title": "怪物",
@@ -29219,7 +29295,7 @@
     },
     {
       "id": 634649,
-      "rank": 368,
+      "rank": 369,
       "imdb_id": "tt10872600",
       "title": "Homem-Aranha: Sem Volta Para Casa",
       "original_title": "Spider-Man: No Way Home",
@@ -29323,7 +29399,7 @@
     },
     {
       "id": 424694,
-      "rank": 369,
+      "rank": 370,
       "imdb_id": "tt1727824",
       "title": "Bohemian Rhapsody",
       "original_title": "Bohemian Rhapsody",
@@ -29413,7 +29489,7 @@
     },
     {
       "id": 81,
-      "rank": 370,
+      "rank": 371,
       "imdb_id": "tt0087544",
       "title": "Nausicaä do Vale do Vento",
       "original_title": "風の谷のナウシカ",
@@ -29478,7 +29554,7 @@
     },
     {
       "id": 149,
-      "rank": 371,
+      "rank": 372,
       "imdb_id": "tt0094625",
       "title": "Akira",
       "original_title": "AKIRA",
@@ -29565,7 +29641,7 @@
     },
     {
       "id": 48035,
-      "rank": 372,
+      "rank": 373,
       "imdb_id": "tt0048452",
       "title": "A Palavra",
       "original_title": "Ordet",
@@ -29634,7 +29710,7 @@
     },
     {
       "id": 378108,
-      "rank": 373,
+      "rank": 374,
       "imdb_id": "tt4769824",
       "title": "Neste Canto do Mundo",
       "original_title": "この世界の片隅に",
@@ -29694,7 +29770,7 @@
     },
     {
       "id": 37797,
-      "rank": 374,
+      "rank": 375,
       "imdb_id": "tt0113824",
       "title": "Sussurros do Coração",
       "original_title": "耳をすませば",
@@ -29759,7 +29835,7 @@
     },
     {
       "id": 11712,
-      "rank": 375,
+      "rank": 376,
       "imdb_id": "tt0056443",
       "title": "Sanjuro",
       "original_title": "椿三十郎",
@@ -29767,7 +29843,7 @@
       "year": 1962,
       "runtime": 96,
       "vote_average": 7.9,
-      "vote_count": 783,
+      "vote_count": 784,
       "origin_country": [
         "JP"
       ],
@@ -29818,7 +29894,7 @@
     },
     {
       "id": 803796,
-      "rank": 376,
+      "rank": 377,
       "imdb_id": "tt14205554",
       "title": "Guerreiras do K-Pop",
       "original_title": "KPop Demon Hunters",
@@ -29895,7 +29971,7 @@
     },
     {
       "id": 9764,
-      "rank": 377,
+      "rank": 378,
       "imdb_id": "tt0071411",
       "title": "Dersu Uzala",
       "original_title": "Дерсу Узала",
@@ -29959,7 +30035,7 @@
     },
     {
       "id": 554596,
-      "rank": 378,
+      "rank": 379,
       "imdb_id": "tt9019352",
       "title": "Ninguém Merece, Frida 2",
       "original_title": "No manches, Frida 2: paraíso destruido",
@@ -30038,7 +30114,7 @@
     },
     {
       "id": 78,
-      "rank": 379,
+      "rank": 380,
       "imdb_id": "tt0083658",
       "title": "Blade Runner: O Caçador de Andróides",
       "original_title": "Blade Runner",
@@ -30130,7 +30206,7 @@
     },
     {
       "id": 574074,
-      "rank": 380,
+      "rank": 381,
       "imdb_id": "tt9536832",
       "title": "Gat-Bull",
       "original_title": "Kitbull",
@@ -30170,7 +30246,7 @@
     },
     {
       "id": 41050,
-      "rank": 381,
+      "rank": 382,
       "imdb_id": "tt0054130",
       "title": "A Noite",
       "original_title": "La notte",
@@ -30228,7 +30304,7 @@
     },
     {
       "id": 38360,
-      "rank": 382,
+      "rank": 383,
       "imdb_id": "tt0050634",
       "title": "Quando Voam as Cegonhas",
       "original_title": "Летят журавли",
@@ -30299,7 +30375,7 @@
     },
     {
       "id": 85,
-      "rank": 383,
+      "rank": 384,
       "imdb_id": "tt0082971",
       "title": "Indiana Jones e os Caçadores da Arca Perdida",
       "original_title": "Raiders of the Lost Ark",
@@ -30405,7 +30481,7 @@
     },
     {
       "id": 678512,
-      "rank": 384,
+      "rank": 385,
       "imdb_id": "tt7599146",
       "title": "Som da Liberdade",
       "original_title": "Sound of Freedom",
@@ -30486,7 +30562,7 @@
     },
     {
       "id": 142061,
-      "rank": 385,
+      "rank": 386,
       "imdb_id": "tt2166834",
       "title": "Batman: O Cavaleiro das Trevas, Parte 2",
       "original_title": "Batman: The Dark Knight Returns, Part 2",
@@ -30563,7 +30639,7 @@
     },
     {
       "id": 9323,
-      "rank": 386,
+      "rank": 387,
       "imdb_id": "tt0113568",
       "title": "Ghost in the Shell: O Fantasma do Futuro",
       "original_title": "GHOST IN THE SHELL / 攻殻機動隊",
@@ -30634,7 +30710,7 @@
     },
     {
       "id": 20803,
-      "rank": 387,
+      "rank": 388,
       "imdb_id": "tt0070233",
       "title": "Иван Васильевич меняет профессию",
       "original_title": "Иван Васильевич меняет профессию",
@@ -30692,7 +30768,7 @@
     },
     {
       "id": 3777,
-      "rank": 388,
+      "rank": 389,
       "imdb_id": "tt0050613",
       "title": "Trono Manchado de Sangue",
       "original_title": "蜘蛛巣城",
@@ -30762,7 +30838,7 @@
     },
     {
       "id": 447365,
-      "rank": 389,
+      "rank": 390,
       "imdb_id": "tt6791350",
       "title": "Guardiões da Galáxia: Vol. 3",
       "original_title": "Guardians of the Galaxy Vol. 3",
@@ -30837,7 +30913,7 @@
     },
     {
       "id": 296096,
-      "rank": 390,
+      "rank": 391,
       "imdb_id": "tt2674426",
       "title": "Como Eu Era Antes de Você",
       "original_title": "Me Before You",
@@ -30917,7 +30993,7 @@
     },
     {
       "id": 237791,
-      "rank": 391,
+      "rank": 392,
       "imdb_id": "tt1702014",
       "title": "Hoje Eu Quero Voltar Sozinho",
       "original_title": "Hoje Eu Quero Voltar Sozinho",
@@ -30987,7 +31063,7 @@
     },
     {
       "id": 1580,
-      "rank": 392,
+      "rank": 393,
       "imdb_id": "tt0040746",
       "title": "Festim Diabólico",
       "original_title": "Rope",
@@ -30995,7 +31071,7 @@
       "year": 1948,
       "runtime": 80,
       "vote_average": 7.9,
-      "vote_count": 3204,
+      "vote_count": 3205,
       "origin_country": [
         "US"
       ],
@@ -31079,7 +31155,7 @@
     },
     {
       "id": 1396,
-      "rank": 393,
+      "rank": 394,
       "imdb_id": "tt0072443",
       "title": "O Espelho",
       "original_title": "Зеркало",
@@ -31143,7 +31219,7 @@
     },
     {
       "id": 76203,
-      "rank": 394,
+      "rank": 395,
       "imdb_id": "tt2024544",
       "title": "12 Anos de Escravidão",
       "original_title": "12 Years a Slave",
@@ -31151,7 +31227,7 @@
       "year": 2013,
       "runtime": 134,
       "vote_average": 7.9,
-      "vote_count": 12494,
+      "vote_count": 12495,
       "origin_country": [
         "US"
       ],
@@ -31222,7 +31298,7 @@
     },
     {
       "id": 5925,
-      "rank": 395,
+      "rank": 396,
       "imdb_id": "tt0057115",
       "title": "Fugindo do Inferno",
       "original_title": "The Great Escape",
@@ -31319,7 +31395,7 @@
     },
     {
       "id": 930094,
-      "rank": 396,
+      "rank": 397,
       "imdb_id": "tt10172266",
       "title": "Vermelho, Branco e Sangue Azul",
       "original_title": "Red, White & Royal Blue",
@@ -31383,7 +31459,7 @@
     },
     {
       "id": 489412,
-      "rank": 397,
+      "rank": 398,
       "imdb_id": "tt2396224",
       "title": "It's Such a Beautiful Day",
       "original_title": "It's Such a Beautiful Day",
@@ -31429,7 +31505,7 @@
     },
     {
       "id": 530254,
-      "rank": 398,
+      "rank": 399,
       "imdb_id": "tt8574252",
       "title": "A Bruxa - Parte 1: A Subversão",
       "original_title": "마녀",
@@ -31510,7 +31586,7 @@
     },
     {
       "id": 28978,
-      "rank": 399,
+      "rank": 400,
       "imdb_id": "tt0018773",
       "title": "O Circo",
       "original_title": "The Circus",
@@ -31580,7 +31656,7 @@
     },
     {
       "id": 28422,
-      "rank": 400,
+      "rank": 401,
       "imdb_id": "tt1128075",
       "title": "Exposição de Amor",
       "original_title": "愛のむきだし",
@@ -31640,7 +31716,7 @@
     },
     {
       "id": 891621,
-      "rank": 401,
+      "rank": 402,
       "imdb_id": "tt15799564",
       "title": "Cavalo Selvagem Nove",
       "original_title": "Wild Horse Nine",
@@ -31705,7 +31781,7 @@
     },
     {
       "id": 1646,
-      "rank": 402,
+      "rank": 403,
       "imdb_id": "tt0463998",
       "title": "Escritores da Liberdade",
       "original_title": "Freedom Writers",
@@ -31792,7 +31868,7 @@
     },
     {
       "id": 194,
-      "rank": 403,
+      "rank": 404,
       "imdb_id": "tt0211915",
       "title": "O Fabuloso Destino de Amélie Poulain",
       "original_title": "Le Fabuleux Destin d'Amélie Poulain",
@@ -31881,7 +31957,7 @@
     },
     {
       "id": 354857,
-      "rank": 404,
+      "rank": 405,
       "imdb_id": "tt4920274",
       "title": "Apenas um Show: O Filme",
       "original_title": "Regular Show: The Movie",
@@ -31947,7 +32023,7 @@
     },
     {
       "id": 234,
-      "rank": 405,
+      "rank": 406,
       "imdb_id": "tt0010323",
       "title": "O Gabinete do Dr. Caligari",
       "original_title": "Das Cabinet des Dr. Caligari",
@@ -31955,7 +32031,7 @@
       "year": 1920,
       "runtime": 78,
       "vote_average": 7.9,
-      "vote_count": 1888,
+      "vote_count": 1889,
       "origin_country": [
         "DE"
       ],
@@ -32045,7 +32121,7 @@
     },
     {
       "id": 17295,
-      "rank": 406,
+      "rank": 407,
       "imdb_id": "tt0058946",
       "title": "A Batalha de Argel",
       "original_title": "La battaglia di Algeri",
@@ -32116,7 +32192,7 @@
     },
     {
       "id": 8290,
-      "rank": 407,
+      "rank": 408,
       "imdb_id": "tt0060474",
       "title": "A Grande Escapada",
       "original_title": "La Grande Vadrouille",
@@ -32174,7 +32250,7 @@
     },
     {
       "id": 33,
-      "rank": 408,
+      "rank": 409,
       "imdb_id": "tt0105695",
       "title": "Os Imperdoáveis",
       "original_title": "Unforgiven",
@@ -32269,7 +32345,7 @@
     },
     {
       "id": 60243,
-      "rank": 409,
+      "rank": 410,
       "imdb_id": "tt1832382",
       "title": "A Separação",
       "original_title": "جدایی نادر از سیمین",
@@ -32336,7 +32412,7 @@
     },
     {
       "id": 726684,
-      "rank": 410,
+      "rank": 411,
       "imdb_id": "tt12816634",
       "title": "Miraculous World: Xangai, a Lenda de Ladydragon",
       "original_title": "Miraculous World : Shanghai, la légende de Ladydragon",
@@ -32397,7 +32473,7 @@
     },
     {
       "id": 49964,
-      "rank": 411,
+      "rank": 412,
       "imdb_id": "tt0093342",
       "title": "Onde Fica a Casa do Meu Amigo?",
       "original_title": "خانه‌ی دوست کجاست؟",
@@ -32461,7 +32537,7 @@
     },
     {
       "id": 1892,
-      "rank": 412,
+      "rank": 413,
       "imdb_id": "tt0086190",
       "title": "Guerra nas Estrelas: O Retorno de Jedi",
       "original_title": "Return of the Jedi",
@@ -32532,7 +32608,7 @@
     },
     {
       "id": 961,
-      "rank": 413,
+      "rank": 414,
       "imdb_id": "tt0017925",
       "title": "A General",
       "original_title": "The General",
@@ -32638,7 +32714,7 @@
     },
     {
       "id": 1087192,
-      "rank": 414,
+      "rank": 415,
       "imdb_id": "tt26743210",
       "title": "Como Treinar o Seu Dragão",
       "original_title": "How to Train Your Dragon",
@@ -32726,7 +32802,7 @@
     },
     {
       "id": 1000837,
-      "rank": 415,
+      "rank": 416,
       "imdb_id": "tt14961016",
       "title": "Ainda Estou Aqui",
       "original_title": "Ainda Estou Aqui",
@@ -32805,7 +32881,7 @@
     },
     {
       "id": 1607,
-      "rank": 416,
+      "rank": 417,
       "imdb_id": "tt0106489",
       "title": "Desafio no Bronx",
       "original_title": "A Bronx Tale",
@@ -32863,7 +32939,7 @@
     },
     {
       "id": 829,
-      "rank": 417,
+      "rank": 418,
       "imdb_id": "tt0071315",
       "title": "Chinatown",
       "original_title": "Chinatown",
@@ -32960,7 +33036,7 @@
     },
     {
       "id": 20722,
-      "rank": 418,
+      "rank": 419,
       "imdb_id": "tt1361566",
       "title": "A Casa dos Pequenos Cubos",
       "original_title": "つみきのいえ",
@@ -33000,7 +33076,7 @@
     },
     {
       "id": 10728,
-      "rank": 419,
+      "rank": 420,
       "imdb_id": "tt0016847",
       "title": "Fausto",
       "original_title": "Faust - Eine deutsche Volkssage",
@@ -33071,7 +33147,7 @@
     },
     {
       "id": 150540,
-      "rank": 420,
+      "rank": 421,
       "imdb_id": "tt2096673",
       "title": "Divertida Mente",
       "original_title": "Inside Out",
@@ -33148,7 +33224,7 @@
     },
     {
       "id": 118340,
-      "rank": 421,
+      "rank": 422,
       "imdb_id": "tt2015381",
       "title": "Guardiões da Galáxia",
       "original_title": "Guardians of the Galaxy",
@@ -33219,7 +33295,7 @@
     },
     {
       "id": 18438,
-      "rank": 422,
+      "rank": 423,
       "imdb_id": "tt1499666",
       "title": "Náufrago da Lua",
       "original_title": "김씨 표류기",
@@ -33278,7 +33354,7 @@
     },
     {
       "id": 615453,
-      "rank": 423,
+      "rank": 424,
       "imdb_id": "tt10627720",
       "title": "Ne Zha",
       "original_title": "哪吒之魔童降世",
@@ -33337,7 +33413,7 @@
     },
     {
       "id": 11010,
-      "rank": 424,
+      "rank": 425,
       "imdb_id": "tt0110877",
       "title": "O Carteiro e o Poeta",
       "original_title": "Il postino",
@@ -33408,7 +33484,7 @@
     },
     {
       "id": 671,
-      "rank": 425,
+      "rank": 426,
       "imdb_id": "tt0241527",
       "title": "Harry Potter e a Pedra Filosofal",
       "original_title": "Harry Potter and the Philosopher's Stone",
@@ -33505,7 +33581,7 @@
     },
     {
       "id": 94047,
-      "rank": 426,
+      "rank": 427,
       "imdb_id": "tt1606384",
       "title": "My Way - Prisioneiros de Guerra",
       "original_title": "마이웨이",
@@ -33561,81 +33637,6 @@
         "free": [],
         "rent": [],
         "buy": []
-      }
-    },
-    {
-      "id": 405,
-      "rank": 427,
-      "imdb_id": "tt0047528",
-      "title": "A Estrada da Vida",
-      "original_title": "La strada",
-      "release_date": "1954-09-23",
-      "year": 1954,
-      "runtime": 108,
-      "vote_average": 7.9,
-      "vote_count": 1232,
-      "origin_country": [
-        "IT"
-      ],
-      "genres": [
-        "Drama"
-      ],
-      "directors": [
-        "Federico Fellini"
-      ],
-      "overview": "Gelsomina é vendida por sua mãe para Zampanò. Ambos não têm nada em comum: o jeito ingênuo e humilde da jovem é o oposto da rudeza de Zampanò, um artista mambembe. A chegada de um equilibrista que admira especialmente Gelsomina trará acontecimentos inesperados.",
-      "poster_path": "/tYt9BXQ0xgKhopp4Z9Y8rPa9XY1.jpg",
-      "backdrop_path": "/p6qM3hlviWYIgpPq4zNwrttn6Io.jpg",
-      "cast": [
-        {
-          "id": 5402,
-          "name": "Giulietta Masina",
-          "character": "Gelsomina",
-          "profile_path": "/rngVu8zHDnzjWKSMpAV4kwoCLjj.jpg"
-        },
-        {
-          "id": 5401,
-          "name": "Anthony Quinn",
-          "character": "Zampanò",
-          "profile_path": "/aBxjWWvZR63rTQfrtBPiI0CbGKA.jpg"
-        },
-        {
-          "id": 5403,
-          "name": "Richard Basehart",
-          "character": "Matto",
-          "profile_path": "/rlk0wF1UbQH7DPGmkXKd1tMzDWo.jpg"
-        },
-        {
-          "id": 5404,
-          "name": "Aldo Silvani",
-          "character": "Mr. Giraffa",
-          "profile_path": "/vKwW85TjlEQylYBpJreVcV78bok.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/405-la-strada/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 47,
-            "provider_name": "Looke",
-            "logo_path": "/2GanZXm8DQQuD84mx1Hd2M5p5BJ.png"
-          }
-        ],
-        "free": [
-          {
-            "provider_id": 19,
-            "provider_name": "NetMovies",
-            "logo_path": "/uk7jKGxhmCRO545hsM84vOqE0nJ.png"
-          }
-        ],
-        "rent": [],
-        "buy": []
-      },
-      "awards": {
-        "oscar": {
-          "wins": 1,
-          "noms": 2
-        }
       }
     },
     {
@@ -34308,7 +34309,7 @@
       "year": 2013,
       "runtime": 123,
       "vote_average": 7.9,
-      "vote_count": 9809,
+      "vote_count": 9810,
       "origin_country": [
         "GB"
       ],
@@ -34673,83 +34674,8 @@
       }
     },
     {
-      "id": 210577,
-      "rank": 441,
-      "imdb_id": "tt2267998",
-      "title": "Garota Exemplar",
-      "original_title": "Gone Girl",
-      "release_date": "2014-10-01",
-      "year": 2014,
-      "runtime": 149,
-      "vote_average": 7.9,
-      "vote_count": 20927,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Mistério",
-        "Thriller",
-        "Drama"
-      ],
-      "directors": [
-        "David Fincher"
-      ],
-      "overview": "Amy Dunne desaparece no dia do seu aniversário de casamento, deixando o marido Nick em apuros. Ele começa a agir descontroladamente, abusando das mentiras, e se torna o suspeito número um da polícia. Com o apoio da sua irmã gêmea, Margo, Nick tenta provar a sua inocência e, ao mesmo tempo, procura descobrir o que aconteceu com Amy.",
-      "poster_path": "/54nI3vSKlPp42WhJmKVRdmMbkzl.jpg",
-      "backdrop_path": "/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg",
-      "cast": [
-        {
-          "id": 880,
-          "name": "Ben Affleck",
-          "character": "Nick Dunne",
-          "profile_path": "/aTcqu8cI4wMohU17xTdqmXKTGrw.jpg"
-        },
-        {
-          "id": 10882,
-          "name": "Rosamund Pike",
-          "character": "Amy Dunne",
-          "profile_path": "/8ObNklHDi2hjdz0ayzJFB9jtqzm.jpg"
-        },
-        {
-          "id": 41686,
-          "name": "Neil Patrick Harris",
-          "character": "Desi Collings",
-          "profile_path": "/rpdnM30mpwVapsQhwV2dLNEmFEL.jpg"
-        },
-        {
-          "id": 80602,
-          "name": "Tyler Perry",
-          "character": "Tanner Bolt",
-          "profile_path": "/8KU0OizemVLrERXt5HJIa0PAkIN.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/210577-gone-girl/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 119,
-            "provider_name": "Amazon Prime Video",
-            "logo_path": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png"
-          }
-        ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      },
-      "awards": {
-        "oscar": {
-          "wins": 0,
-          "noms": 1
-        },
-        "golden_globe": {
-          "wins": 0,
-          "noms": 4
-        }
-      }
-    },
-    {
       "id": 665,
-      "rank": 442,
+      "rank": 441,
       "imdb_id": "tt0052618",
       "title": "Ben-Hur",
       "original_title": "Ben-Hur",
@@ -34846,8 +34772,200 @@
       }
     },
     {
-      "id": 313369,
+      "id": 210577,
+      "rank": 442,
+      "imdb_id": "tt2267998",
+      "title": "Garota Exemplar",
+      "original_title": "Gone Girl",
+      "release_date": "2014-10-01",
+      "year": 2014,
+      "runtime": 149,
+      "vote_average": 7.9,
+      "vote_count": 20927,
+      "origin_country": [
+        "US"
+      ],
+      "genres": [
+        "Mistério",
+        "Thriller",
+        "Drama"
+      ],
+      "directors": [
+        "David Fincher"
+      ],
+      "overview": "Amy Dunne desaparece no dia do seu aniversário de casamento, deixando o marido Nick em apuros. Ele começa a agir descontroladamente, abusando das mentiras, e se torna o suspeito número um da polícia. Com o apoio da sua irmã gêmea, Margo, Nick tenta provar a sua inocência e, ao mesmo tempo, procura descobrir o que aconteceu com Amy.",
+      "poster_path": "/54nI3vSKlPp42WhJmKVRdmMbkzl.jpg",
+      "backdrop_path": "/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg",
+      "cast": [
+        {
+          "id": 880,
+          "name": "Ben Affleck",
+          "character": "Nick Dunne",
+          "profile_path": "/aTcqu8cI4wMohU17xTdqmXKTGrw.jpg"
+        },
+        {
+          "id": 10882,
+          "name": "Rosamund Pike",
+          "character": "Amy Dunne",
+          "profile_path": "/8ObNklHDi2hjdz0ayzJFB9jtqzm.jpg"
+        },
+        {
+          "id": 41686,
+          "name": "Neil Patrick Harris",
+          "character": "Desi Collings",
+          "profile_path": "/rpdnM30mpwVapsQhwV2dLNEmFEL.jpg"
+        },
+        {
+          "id": 80602,
+          "name": "Tyler Perry",
+          "character": "Tanner Bolt",
+          "profile_path": "/8KU0OizemVLrERXt5HJIa0PAkIN.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/210577-gone-girl/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 119,
+            "provider_name": "Amazon Prime Video",
+            "logo_path": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png"
+          }
+        ],
+        "free": [],
+        "rent": [],
+        "buy": []
+      },
+      "awards": {
+        "oscar": {
+          "wins": 0,
+          "noms": 1
+        },
+        "golden_globe": {
+          "wins": 0,
+          "noms": 4
+        }
+      }
+    },
+    {
+      "id": 1092,
       "rank": 443,
+      "imdb_id": "tt0041959",
+      "title": "O 3º Homem",
+      "original_title": "The Third Man",
+      "release_date": "1949-08-31",
+      "year": 1949,
+      "runtime": 104,
+      "vote_average": 7.9,
+      "vote_count": 2273,
+      "origin_country": [
+        "GB"
+      ],
+      "genres": [
+        "Thriller",
+        "Mistério"
+      ],
+      "directors": [
+        "Carol Reed"
+      ],
+      "overview": "Um escritor americano chega na Viena pós segunda guerra e descobre que o amigo que iria encontrá lo foi morto sobre circunstâncias misteriosas. Ao investigar o que de fato aconteceu, ele descobre uma trama que envolve o mercado negro de armas, espionagem internacional e uma sedutora jovem.",
+      "poster_path": "/B1MT9bSEfrSnCuNRDj8dRbiuY1.jpg",
+      "backdrop_path": "/rLLhOCgAjuvlKmjUqVb7P1UAbUI.jpg",
+      "cast": [
+        {
+          "id": 7664,
+          "name": "Joseph Cotten",
+          "character": "Holly Martins",
+          "profile_path": "/djfCB0jPOgmq3w7RD3BMLzWsAu8.jpg"
+        },
+        {
+          "id": 15385,
+          "name": "Alida Valli",
+          "character": "Anna Schmidt",
+          "profile_path": "/11s7AosF2LHIGgdACpyPyoPlAyI.jpg"
+        },
+        {
+          "id": 12726,
+          "name": "Trevor Howard",
+          "character": "Major Calloway",
+          "profile_path": "/6HDJGXcedqyHx7oCPtUdCXn4z76.jpg"
+        },
+        {
+          "id": 40,
+          "name": "Orson Welles",
+          "character": "Harry Lime",
+          "profile_path": "/e9lGmqQq3EsHeUQgQLByo275hcc.jpg"
+        }
+      ],
+      "watch_br": {
+        "link": "https://www.themoviedb.org/movie/1092-the-third-man/watch?locale=BR",
+        "flatrate": [
+          {
+            "provider_id": 47,
+            "provider_name": "Looke",
+            "logo_path": "/2GanZXm8DQQuD84mx1Hd2M5p5BJ.png"
+          },
+          {
+            "provider_id": 447,
+            "provider_name": "Belas Artes à La Carte",
+            "logo_path": "/jG3KV34Cs2VZG6vCfDlNaRoXb1E.png"
+          },
+          {
+            "provider_id": 1973,
+            "provider_name": "Filmicca",
+            "logo_path": "/pXHVhwriJUgtopyYxDoY8O3acSo.png"
+          },
+          {
+            "provider_id": 2623,
+            "provider_name": "Artiflix",
+            "logo_path": "/e1L7WKKO6QQQbNvwmeNtjrkhlxu.png"
+          }
+        ],
+        "free": [
+          {
+            "provider_id": 19,
+            "provider_name": "NetMovies",
+            "logo_path": "/uk7jKGxhmCRO545hsM84vOqE0nJ.png"
+          },
+          {
+            "provider_id": 538,
+            "provider_name": "Plex",
+            "logo_path": "/c9uUCqNjgwqgv9K6NlwDpmDQSjg.png"
+          }
+        ],
+        "rent": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          },
+          {
+            "provider_id": 2765,
+            "provider_name": "Pijama Films",
+            "logo_path": "/8hCRb7SQUBQ3eZsyiUrOPbCJeA9.png"
+          }
+        ],
+        "buy": [
+          {
+            "provider_id": 2,
+            "provider_name": "Apple TV Store",
+            "logo_path": "/r2TvTKOnkn3zNco2GsmR1IcvUdK.png"
+          }
+        ]
+      },
+      "awards": {
+        "oscar": {
+          "wins": 1,
+          "noms": 3
+        },
+        "cannes": {
+          "wins": 1,
+          "noms": 1
+        }
+      }
+    },
+    {
+      "id": 313369,
+      "rank": 444,
       "imdb_id": "tt3783958",
       "title": "La La Land: Cantando Estações",
       "original_title": "La La Land",
@@ -34855,7 +34973,7 @@
       "year": 2016,
       "runtime": 128,
       "vote_average": 7.9,
-      "vote_count": 18967,
+      "vote_count": 18968,
       "origin_country": [
         "US"
       ],
@@ -34944,7 +35062,7 @@
     },
     {
       "id": 33602,
-      "rank": 444,
+      "rank": 445,
       "imdb_id": "tt1278469",
       "title": "Temple Grandin",
       "original_title": "Temple Grandin",
@@ -35008,7 +35126,7 @@
     },
     {
       "id": 16237,
-      "rank": 445,
+      "rank": 446,
       "imdb_id": "tt0816671",
       "title": "Os Jovens Titãs: Missão Tóquio",
       "original_title": "Teen Titans: Trouble in Tokyo",
@@ -35098,7 +35216,7 @@
     },
     {
       "id": 916224,
-      "rank": 446,
+      "rank": 447,
       "imdb_id": "tt16428256",
       "title": "Suzume",
       "original_title": "すずめの戸締まり",
@@ -35180,7 +35298,7 @@
     },
     {
       "id": 178682,
-      "rank": 447,
+      "rank": 448,
       "imdb_id": "tt2448374",
       "title": "Os Feiticeiros Retornam: Alex vs. Alex",
       "original_title": "The Wizards Return: Alex vs. Alex",
@@ -35240,7 +35358,7 @@
     },
     {
       "id": 833,
-      "rank": 448,
+      "rank": 449,
       "imdb_id": "tt0045274",
       "title": "Umberto D.",
       "original_title": "Umberto D.",
@@ -35307,7 +35425,7 @@
     },
     {
       "id": 491480,
-      "rank": 449,
+      "rank": 450,
       "imdb_id": "tt7533152",
       "title": "O Menino que Descobriu o Vento",
       "original_title": "The Boy Who Harnessed the Wind",
@@ -35372,7 +35490,7 @@
     },
     {
       "id": 610150,
-      "rank": 450,
+      "rank": 451,
       "imdb_id": "tt14614892",
       "title": "Dragon Ball Super: Super Hero",
       "original_title": "ドラゴンボール超 スーパーヒーロー",
@@ -35442,7 +35560,7 @@
     },
     {
       "id": 334533,
-      "rank": 451,
+      "rank": 452,
       "imdb_id": "tt3553976",
       "title": "Capitão Fantástico",
       "original_title": "Captain Fantastic",
@@ -35537,7 +35655,7 @@
     },
     {
       "id": 183011,
-      "rank": 452,
+      "rank": 453,
       "imdb_id": "tt2820466",
       "title": "Liga da Justiça: Ponto de Ignição",
       "original_title": "Justice League: The Flashpoint Paradox",
@@ -35624,7 +35742,7 @@
     },
     {
       "id": 21334,
-      "rank": 453,
+      "rank": 454,
       "imdb_id": "tt0118849",
       "title": "Filhos do Paraíso",
       "original_title": "بچه‌های آسمان",
@@ -35688,7 +35806,7 @@
     },
     {
       "id": 11036,
-      "rank": 454,
+      "rank": 455,
       "imdb_id": "tt0332280",
       "title": "Diário de uma Paixão",
       "original_title": "The Notebook",
@@ -35779,7 +35897,7 @@
     },
     {
       "id": 1578,
-      "rank": 455,
+      "rank": 456,
       "imdb_id": "tt0081398",
       "title": "Touro Indomável",
       "original_title": "Raging Bull",
@@ -35875,7 +35993,7 @@
     },
     {
       "id": 426618,
-      "rank": 456,
+      "rank": 457,
       "imdb_id": "tt1235187",
       "title": "Amor em Tempos de Ódio",
       "original_title": "Where Hands Touch",
@@ -35961,7 +36079,7 @@
     },
     {
       "id": 110,
-      "rank": 457,
+      "rank": 458,
       "imdb_id": "tt0111495",
       "title": "A Fraternidade é Vermelha",
       "original_title": "Trois couleurs : Rouge",
@@ -36046,7 +36164,7 @@
     },
     {
       "id": 1000492,
-      "rank": 458,
+      "rank": 459,
       "imdb_id": "tt24070754",
       "title": "O poder do diálogo",
       "original_title": "Je verrai toujours vos visages",
@@ -36103,7 +36221,7 @@
     },
     {
       "id": 20271,
-      "rank": 459,
+      "rank": 460,
       "imdb_id": "tt0055913",
       "title": "Divórcio à Italiana",
       "original_title": "Divorzio all'italiana",
@@ -36175,7 +36293,7 @@
     },
     {
       "id": 10242,
-      "rank": 460,
+      "rank": 461,
       "imdb_id": "tt0056687",
       "title": "O Que Terá Acontecido a Baby Jane?",
       "original_title": "What Ever Happened to Baby Jane?",
@@ -36259,7 +36377,7 @@
     },
     {
       "id": 1402,
-      "rank": 461,
+      "rank": 462,
       "imdb_id": "tt0454921",
       "title": "À Procura da Felicidade",
       "original_title": "The Pursuit of Happyness",
@@ -36359,7 +36477,7 @@
     },
     {
       "id": 7984,
-      "rank": 462,
+      "rank": 463,
       "imdb_id": "tt0107207",
       "title": "Em Nome do Pai",
       "original_title": "In the Name of the Father",
@@ -36453,7 +36571,7 @@
     },
     {
       "id": 1084736,
-      "rank": 463,
+      "rank": 464,
       "imdb_id": "tt26446278",
       "title": "O Conde de Monte Cristo",
       "original_title": "Le Comte de Monte-Cristo",
@@ -36535,7 +36653,7 @@
     },
     {
       "id": 223,
-      "rank": 464,
+      "rank": 465,
       "imdb_id": "tt0032976",
       "title": "Rebecca, A Mulher Inesquecível",
       "original_title": "Rebecca",
@@ -36627,7 +36745,7 @@
     },
     {
       "id": 24238,
-      "rank": 465,
+      "rank": 466,
       "imdb_id": "tt0978762",
       "title": "Mary e Max: Uma Amizade Diferente",
       "original_title": "Mary and Max",
@@ -36686,7 +36804,7 @@
     },
     {
       "id": 11293,
-      "rank": 466,
+      "rank": 467,
       "imdb_id": "tt0070510",
       "title": "Lua de Papel",
       "original_title": "Paper Moon",
@@ -36789,7 +36907,7 @@
     },
     {
       "id": 581528,
-      "rank": 467,
+      "rank": 468,
       "imdb_id": "tt10208198",
       "title": "O Gângster, o Policial e o Diabo",
       "original_title": "악인전",
@@ -36860,7 +36978,7 @@
     },
     {
       "id": 505262,
-      "rank": 468,
+      "rank": 469,
       "imdb_id": "tt7745068",
       "title": "My Hero Academia: 2 Heróis - O Filme",
       "original_title": "僕のヒーローアカデミア THE MOVIE ～2人の英雄～",
@@ -36938,7 +37056,7 @@
     },
     {
       "id": 29455,
-      "rank": 469,
+      "rank": 470,
       "imdb_id": "tt0057358",
       "title": "Luz de Inverno",
       "original_title": "Nattvardsgästerna",
@@ -36995,7 +37113,7 @@
     },
     {
       "id": 404378,
-      "rank": 470,
+      "rank": 471,
       "imdb_id": "tt3606888",
       "title": "Um Gato de Rua Chamado Bob",
       "original_title": "A Street Cat Named Bob",
@@ -37080,7 +37198,7 @@
     },
     {
       "id": 23160,
-      "rank": 471,
+      "rank": 472,
       "imdb_id": "tt0249241",
       "title": "As Harmonias de Werckmeister",
       "original_title": "Werckmeister harmóniák",
@@ -37137,7 +37255,7 @@
     },
     {
       "id": 1263337,
-      "rank": 472,
+      "rank": 473,
       "imdb_id": "tt7526136",
       "title": "Coração Selvagem",
       "original_title": "Heart of the Beast",
@@ -37223,7 +37341,7 @@
     },
     {
       "id": 776503,
-      "rank": 473,
+      "rank": 474,
       "imdb_id": "tt10366460",
       "title": "No Ritmo do Coração",
       "original_title": "CODA",
@@ -37325,7 +37443,7 @@
     },
     {
       "id": 360814,
-      "rank": 474,
+      "rank": 475,
       "imdb_id": "tt5074352",
       "title": "Dangal",
       "original_title": "दंगल",
@@ -37390,7 +37508,7 @@
     },
     {
       "id": 573164,
-      "rank": 475,
+      "rank": 476,
       "imdb_id": "tt8049994",
       "title": "Cantando de Galo: O Resgate dos Ovinhos",
       "original_title": "Un rescate de huevitos",
@@ -37463,7 +37581,7 @@
     },
     {
       "id": 158445,
-      "rank": 476,
+      "rank": 477,
       "imdb_id": "tt2659414",
       "title": "Milagre na Cela 7",
       "original_title": "7번방의 선물",
@@ -37560,7 +37678,7 @@
     },
     {
       "id": 16804,
-      "rank": 477,
+      "rank": 478,
       "imdb_id": "tt1069238",
       "title": "A Partida",
       "original_title": "おくりびと",
@@ -37623,7 +37741,7 @@
     },
     {
       "id": 2011,
-      "rank": 478,
+      "rank": 479,
       "imdb_id": "tt0808417",
       "title": "Persépolis",
       "original_title": "Persepolis",
@@ -37696,7 +37814,7 @@
     },
     {
       "id": 10191,
-      "rank": 479,
+      "rank": 480,
       "imdb_id": "tt0892769",
       "title": "Como Treinar o Seu Dragão",
       "original_title": "How to Train Your Dragon",
@@ -37704,7 +37822,7 @@
       "year": 2010,
       "runtime": 98,
       "vote_average": 7.9,
-      "vote_count": 15117,
+      "vote_count": 15118,
       "origin_country": [
         "US"
       ],
@@ -37805,7 +37923,7 @@
     },
     {
       "id": 393,
-      "rank": 480,
+      "rank": 481,
       "imdb_id": "tt0378194",
       "title": "Kill Bill: Volume 2",
       "original_title": "Kill Bill: Vol. 2",
@@ -37893,7 +38011,7 @@
     },
     {
       "id": 47796,
-      "rank": 481,
+      "rank": 482,
       "imdb_id": "tt0056215",
       "title": "Mamma Roma",
       "original_title": "Mamma Roma",
@@ -37983,7 +38101,7 @@
     },
     {
       "id": 613,
-      "rank": 482,
+      "rank": 483,
       "imdb_id": "tt0363163",
       "title": "A Queda! As Últimas Horas de Hitler",
       "original_title": "Der Untergang",
@@ -37991,7 +38109,7 @@
       "year": 2004,
       "runtime": 156,
       "vote_average": 7.9,
-      "vote_count": 4616,
+      "vote_count": 4617,
       "origin_country": [
         "DE"
       ],
@@ -38048,7 +38166,7 @@
     },
     {
       "id": 265195,
-      "rank": 483,
+      "rank": 484,
       "imdb_id": "tt3011894",
       "title": "Relatos Selvagens",
       "original_title": "Relatos salvajes",
@@ -38145,7 +38263,7 @@
     },
     {
       "id": 33320,
-      "rank": 484,
+      "rank": 485,
       "imdb_id": "tt0291350",
       "title": "Atriz Milenar",
       "original_title": "千年女優",
@@ -38204,7 +38322,7 @@
     },
     {
       "id": 940009,
-      "rank": 485,
+      "rank": 486,
       "imdb_id": "tt18270542",
       "title": "Ray Gunn",
       "original_title": "Ray Gunn",
@@ -38276,7 +38394,7 @@
     },
     {
       "id": 323272,
-      "rank": 486,
+      "rank": 487,
       "imdb_id": "tt3832914",
       "title": "Quarto de Guerra",
       "original_title": "War Room",
@@ -38366,7 +38484,7 @@
     },
     {
       "id": 585,
-      "rank": 487,
+      "rank": 488,
       "imdb_id": "tt0198781",
       "title": "Monstros S.A.",
       "original_title": "Monsters, Inc.",
@@ -38374,7 +38492,7 @@
       "year": 2001,
       "runtime": 92,
       "vote_average": 7.9,
-      "vote_count": 20740,
+      "vote_count": 20742,
       "origin_country": [
         "US"
       ],
@@ -38438,7 +38556,7 @@
     },
     {
       "id": 968,
-      "rank": 488,
+      "rank": 489,
       "imdb_id": "tt0072890",
       "title": "Um Dia de Cão",
       "original_title": "Dog Day Afternoon",
@@ -38529,7 +38647,7 @@
     },
     {
       "id": 827,
-      "rank": 489,
+      "rank": 490,
       "imdb_id": "tt0046911",
       "title": "As Diabólicas",
       "original_title": "Les Diaboliques",
@@ -38615,7 +38733,7 @@
     },
     {
       "id": 369557,
-      "rank": 490,
+      "rank": 491,
       "imdb_id": "tt3544112",
       "title": "Sing Street: Música e Sonho",
       "original_title": "Sing Street",
@@ -38693,7 +38811,7 @@
     },
     {
       "id": 89,
-      "rank": 491,
+      "rank": 492,
       "imdb_id": "tt0097576",
       "title": "Indiana Jones e a Última Cruzada",
       "original_title": "Indiana Jones and the Last Crusade",
@@ -38701,7 +38819,7 @@
       "year": 1989,
       "runtime": 127,
       "vote_average": 7.9,
-      "vote_count": 11709,
+      "vote_count": 11710,
       "origin_country": [
         "US"
       ],
@@ -38794,7 +38912,7 @@
     },
     {
       "id": 10238,
-      "rank": 492,
+      "rank": 493,
       "imdb_id": "tt0069467",
       "title": "Gritos e Sussurros",
       "original_title": "Viskningar och rop",
@@ -38871,7 +38989,7 @@
     },
     {
       "id": 9479,
-      "rank": 493,
+      "rank": 494,
       "imdb_id": "tt0107688",
       "title": "O Estranho Mundo de Jack",
       "original_title": "The Nightmare Before Christmas",
@@ -38879,7 +38997,7 @@
       "year": 1993,
       "runtime": 76,
       "vote_average": 7.9,
-      "vote_count": 11105,
+      "vote_count": 11107,
       "origin_country": [
         "US"
       ],
@@ -38946,7 +39064,7 @@
     },
     {
       "id": 775,
-      "rank": 494,
+      "rank": 495,
       "imdb_id": "tt0000417",
       "title": "Viagem à Lua",
       "original_title": "Le Voyage dans la Lune",
@@ -39027,7 +39145,7 @@
     },
     {
       "id": 488623,
-      "rank": 495,
+      "rank": 496,
       "imdb_id": "tt7057496",
       "title": "Rastros de um Sequestro",
       "original_title": "기억의 밤",
@@ -39092,7 +39210,7 @@
     },
     {
       "id": 22683,
-      "rank": 496,
+      "rank": 497,
       "imdb_id": "tt1295085",
       "title": "Mãos Talentosas: A História de Ben Carson",
       "original_title": "Gifted Hands: The Ben Carson Story",
@@ -39171,7 +39289,7 @@
     },
     {
       "id": 115,
-      "rank": 497,
+      "rank": 498,
       "imdb_id": "tt0118715",
       "title": "O Grande Lebowski",
       "original_title": "The Big Lebowski",
@@ -39257,7 +39375,7 @@
     },
     {
       "id": 11656,
-      "rank": 498,
+      "rank": 499,
       "imdb_id": "tt0053976",
       "title": "A Fonte da Donzela",
       "original_title": "Jungfrukällan",
@@ -39341,7 +39459,7 @@
     },
     {
       "id": 453,
-      "rank": 499,
+      "rank": 500,
       "imdb_id": "tt0268978",
       "title": "Uma Mente Brilhante",
       "original_title": "A Beautiful Mind",
@@ -39438,82 +39556,6 @@
         "golden_globe": {
           "wins": 4,
           "noms": 6
-        }
-      }
-    },
-    {
-      "id": 2062,
-      "rank": 500,
-      "imdb_id": "tt0382932",
-      "title": "Ratatouille",
-      "original_title": "Ratatouille",
-      "release_date": "2007-06-28",
-      "year": 2007,
-      "runtime": 110,
-      "vote_average": 7.9,
-      "vote_count": 19442,
-      "origin_country": [
-        "US"
-      ],
-      "genres": [
-        "Animação",
-        "Comédia",
-        "Família",
-        "Fantasia"
-      ],
-      "directors": [
-        "Brad Bird"
-      ],
-      "overview": "Remy, morador de Paris, aprecia boa comida e tem um paladar bastante sofisticado. Ele adoraria se tornar um chef para poder criar e desfrutar de obras-primas culinárias para o deleite de seu coração. O único problema é que Remy é um rato. Quando acaba no esgoto debaixo de um dos melhores restaurantes de Paris, o roedor gourmet encontra-se na posição ideal para realizar o seu sonho.",
-      "poster_path": "/41Co0TRUJNyvjr2vHBEcAKAEFpX.jpg",
-      "backdrop_path": "/zeoaHdXRDd5IoUiMVsNhwTZm78B.jpg",
-      "cast": [
-        {
-          "id": 10872,
-          "name": "Patton Oswalt",
-          "character": "Remy (voice)",
-          "profile_path": "/ljQvjbPmcIAl205Lb2Mu4CW8WO7.jpg"
-        },
-        {
-          "id": 7962,
-          "name": "Lou Romano",
-          "character": "Linguini (voice)",
-          "profile_path": "/1qOuqRzlp5BghzTkYSN3MsaEXgF.jpg"
-        },
-        {
-          "id": 65,
-          "name": "Ian Holm",
-          "character": "Skinner (voice)",
-          "profile_path": "/cOJDgvgj4nMec6Inzj1H5nugTO5.jpg"
-        },
-        {
-          "id": 6197,
-          "name": "Brian Dennehy",
-          "character": "Django (voice)",
-          "profile_path": "/cg7CwS1vMJXCzZ0FUm4RbrjAJ2t.jpg"
-        }
-      ],
-      "watch_br": {
-        "link": "https://www.themoviedb.org/movie/2062-ratatouille/watch?locale=BR",
-        "flatrate": [
-          {
-            "provider_id": 337,
-            "provider_name": "Disney+",
-            "logo_path": "/iLCmLLMD70OxdD9URgc9pHUpwV.png"
-          }
-        ],
-        "free": [],
-        "rent": [],
-        "buy": []
-      },
-      "awards": {
-        "oscar": {
-          "wins": 1,
-          "noms": 5
-        },
-        "golden_globe": {
-          "wins": 1,
-          "noms": 1
         }
       }
     }

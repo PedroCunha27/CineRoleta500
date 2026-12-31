@@ -39,7 +39,7 @@ const SPECIAL_1001_MAP = {
     { title: 'Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles', year: 1975, tmdbId: 44012, mediaType: 'movie' }
   ],
   'LOVERS ROCK|2020': [
-    { title: 'Lovers Rock', year: 2020, imdbId: 'tt10551102', tmdbId: 1827571, mediaType: 'movie' }
+    { title: 'Lovers Rock', year: 2020, imdbId: 'tt10551102', tmdbId: 90705, mediaType: 'tv', season: 1, episode: 2, forceOverride: true }
   ],
   'THE SORROW AND THE PITY|1969': [
     { title: 'The Sorrow and the Pity', year: 1969, imdbId: 'tt0066904', tmdbId: 128062, mediaType: 'tv' }
@@ -452,7 +452,10 @@ async function read1001FromCsv() {
           year: item.year,
           tmdbId: item.tmdbId || tmdbId || null,
           imdbId: item.imdbId || null,
-          mediaType: item.mediaType || 'movie'
+          mediaType: item.mediaType || 'movie',
+          season: item.season || null,
+          episode: item.episode || null,
+          forceOverride: Boolean(item.forceOverride)
         });
       }
     }
@@ -530,7 +533,24 @@ async function resolveMediaByImdb(imdbId, cache) {
     cache[key] = found;
     return found;
   }
+  const ep = data.tv_episode_results?.[0] || null;
+  if (ep?.show_id) {
+    const found = {
+      tmdbId: ep.show_id,
+      mediaType: 'tv',
+      season: ep.season_number || null,
+      episode: ep.episode_number || null
+    };
+    cache[key] = found;
+    return found;
+  }
   return null;
+}
+
+// Usado pelo loop do Oscar (não afeta os títulos de TV dos 1001 Filmes)
+async function resolveTmdbByImdb(imdbId, cache) {
+  const found = await resolveMediaByImdb(imdbId, cache);
+  return found?.mediaType === 'movie' ? found.tmdbId : null;
 }
 
 const makeCatalogKey = (tmdbId, mediaType = 'movie') =>
@@ -617,11 +637,25 @@ async function main() {
       try {
         let resolved = null;
 
-        if (item.imdbId) {
+        if (item.forceOverride && item.tmdbId) {
+          resolved = {
+            tmdbId: item.tmdbId,
+            mediaType: item.mediaType || 'movie',
+            season: item.season || null,
+            episode: item.episode || null
+          };
+          if (item.imdbId) cache[`imdb_media|${item.imdbId}`] = resolved;
+        }
+        if (!resolved && item.imdbId) {
           resolved = await resolveMediaByImdb(item.imdbId, cache);
         }
         if (!resolved && item.tmdbId) {
-          resolved = { tmdbId: item.tmdbId, mediaType: item.mediaType || 'movie' };
+          resolved = {
+            tmdbId: item.tmdbId,
+            mediaType: item.mediaType || 'movie',
+            season: item.season || null,
+            episode: item.episode || null
+          };
         }
         if (!resolved) {
           const id = await resolveTmdbBySearch(item.title, item.year, cache);
@@ -740,6 +774,7 @@ async function main() {
         : { tmdbId: Number(catalogKey), mediaType: 'movie' }
     );
     const isTv = meta.mediaType === 'tv';
+    const isEpisode = isTv && Boolean(meta.season && meta.episode);
     const endpoint = isTv ? `/tv/${meta.tmdbId}` : `/movie/${meta.tmdbId}`;
 
     try {
@@ -747,33 +782,67 @@ async function main() {
         language: 'pt-BR',
         append_to_response: 'credits,watch/providers,external_ids'
       });
-      let overview = (d.overview || '').trim();
+      const ep = isEpisode
+        ? await tmdbGet(`/tv/${meta.tmdbId}/season/${meta.season}/episode/${meta.episode}`, {
+            language: 'pt-BR',
+            append_to_response: 'credits,external_ids'
+          }).catch(() => null)
+        : null;
+
+      let overview = (isEpisode ? (ep?.overview || '') : (d.overview || '')).trim();
       if (!overview) {
-        const en = await tmdbGet(endpoint, { language: 'en-US' }).catch(() => null);
-        overview = (en?.overview || '').trim();
+        if (isEpisode) {
+          const epEn = await tmdbGet(`/tv/${meta.tmdbId}/season/${meta.season}/episode/${meta.episode}`, { language: 'en-US' }).catch(() => null);
+          overview = (epEn?.overview || d.overview || '').trim();
+        }
+        if (!overview) {
+          const en = await tmdbGet(endpoint, { language: 'en-US' }).catch(() => null);
+          overview = (en?.overview || '').trim();
+        }
       }
       const br = d['watch/providers']?.results?.BR || {};
-      const directors = isTv
+      const directors = isEpisode && ep
         ? Array.from(new Set([
-            ...(d.created_by || []).map((c) => c.name),
-            ...(d.credits?.crew || []).filter((c) => c.job === 'Director' || c.job === 'Series Director').map((c) => c.name)
+            ...(ep.credits?.crew || []).filter((c) => c.job === 'Director').map((c) => c.name),
+            ...(d.created_by || []).map((c) => c.name)
           ].filter(Boolean)))
-        : (d.credits?.crew || []).filter((c) => c.job === 'Director').map((c) => c.name);
-      const cast = (d.credits?.cast || []).slice(0, 4).map((c) => ({
-        name: c.name,
-        character: c.character || '',
-        profile_path: c.profile_path || null
-      }));
+        : isTv
+          ? Array.from(new Set([
+              ...(d.created_by || []).map((c) => c.name),
+              ...(d.credits?.crew || []).filter((c) => c.job === 'Director' || c.job === 'Series Director').map((c) => c.name)
+            ].filter(Boolean)))
+          : (d.credits?.crew || []).filter((c) => c.job === 'Director').map((c) => c.name);
+      const rawCast = (isEpisode && ep)
+        ? [...(ep.credits?.cast || []), ...(ep.credits?.guest_stars || [])]
+        : (d.credits?.cast || []);
+      const seenCast = new Set();
+      const cast = [];
+      for (const c of rawCast) {
+        if (!c?.name || seenCast.has(c.name)) continue;
+        seenCast.add(c.name);
+        cast.push({
+          name: c.name,
+          character: c.character || '',
+          profile_path: c.profile_path || null
+        });
+        if (cast.length === 4) break;
+      }
       const countries = (d.origin_country && d.origin_country.length)
         ? d.origin_country
         : (d.production_countries || []).map((c) => c.iso_3166_1);
-      const imdbId = d.external_ids?.imdb_id || d.imdb_id || null;
-      const releaseDate = isTv ? (d.first_air_date || null) : (d.release_date || null);
-      const runtime = isTv
-        ? (Array.isArray(d.episode_run_time) && d.episode_run_time.length && d.number_of_episodes
-            ? d.episode_run_time[0] * d.number_of_episodes
-            : (d.episode_run_time?.[0] || null))
-        : (d.runtime || null);
+      const imdbId = ep?.external_ids?.imdb_id || d.external_ids?.imdb_id || d.imdb_id || null;
+      const releaseDate = isEpisode
+        ? (ep?.air_date || d.first_air_date || null)
+        : isTv
+          ? (d.first_air_date || null)
+          : (d.release_date || null);
+      const runtime = isEpisode
+        ? (ep?.runtime || d.episode_run_time?.[0] || null)
+        : isTv
+          ? (Array.isArray(d.episode_run_time) && d.episode_run_time.length && d.number_of_episodes
+              ? d.episode_run_time[0] * d.number_of_episodes
+              : (d.episode_run_time?.[0] || null))
+          : (d.runtime || null);
 
       const sources = [];
       if (!isTv && top500Rank.has(meta.tmdbId)) sources.push('tmdb');
@@ -805,18 +874,18 @@ async function main() {
         sources,
         oscar_categories: !isTv ? Array.from(oscarCatsByTmdb.get(meta.tmdbId) || []) : [],
         imdb_id: imdbId,
-        title: (isTv ? d.name : d.title) || (isTv ? d.original_name : d.original_title),
-        original_title: (isTv ? d.original_name : d.original_title) || (isTv ? d.name : d.title),
+        title: (isEpisode ? ep?.name : (isTv ? d.name : d.title)) || (isTv ? (d.name || d.original_name) : d.original_title),
+        original_title: (isEpisode ? ep?.name : (isTv ? d.original_name : d.original_title)) || (isTv ? (d.name || d.original_name) : d.title),
         year: releaseDate ? Number(releaseDate.slice(0, 4)) : null,
         release_date: releaseDate,
-        vote_average: d.vote_average || 0,
-        vote_count: d.vote_count || 0,
+        vote_average: (isEpisode && ep?.vote_average) ? ep.vote_average : (d.vote_average || 0),
+        vote_count: (isEpisode && ep?.vote_count) ? ep.vote_count : (d.vote_count || 0),
         runtime,
         genres: (d.genres || []).map((g) => g.name),
         origin_countries: countries,
         overview,
-        poster_path: d.poster_path || null,
-        backdrop_path: d.backdrop_path || null,
+        poster_path: d.poster_path || ep?.still_path || null,
+        backdrop_path: ep?.still_path || d.backdrop_path || null,
         directors,
         cast,
         watch_br: {

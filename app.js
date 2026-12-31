@@ -602,7 +602,7 @@
 
     toast: document.getElementById('toast'),
     toastMessage: document.getElementById('toastMessage'),
-    toastAction: document.getElementById('toastAction')
+    toastAction: document.getElementById('toastAction'),
     toastClose: document.getElementById('toastClose'),
     toastProgress: document.getElementById('toastProgress')
   };

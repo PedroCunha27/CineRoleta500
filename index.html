@@ -251,9 +251,22 @@
               </svg>
               <span id="spinBtnLabel">Girar roleta</span>
             </button>
+            <button type="button" class="btn-prev-movie" id="prevMovieBtn" hidden>
+              <span aria-hidden="true">↩</span>
+              <span id="prevMovieBtnLabel">Voltar anterior</span>
+            </button>
             <p class="roulette-hint" id="rouletteHint" hidden></p>
           </div>
         </section>
+
+        <!-- Lembrete discreto de backup -->
+        <div class="backup-reminder-banner" id="backupReminderBanner" role="region" aria-label="Lembrete de backup" hidden>
+          <span class="backup-reminder-text" id="backupReminderText"></span>
+          <div class="backup-reminder-actions">
+            <button type="button" class="btn-accent btn-sm" id="backupReminderExportBtn">Exportar JSON</button>
+            <button type="button" class="btn-secondary btn-sm" id="backupReminderDismissBtn">Agora não</button>
+          </div>
+        </div>
 
         <!-- Filme sorteado -->
         <section class="movie-stage" id="movieStage" aria-live="polite"></section>
@@ -408,6 +421,7 @@
       <div class="rating-quick-grid" id="ratingQuickGrid"></div>
       <div class="modal-actions">
         <button type="button" class="btn-danger-ghost" id="clearRatingBtn">Remover nota</button>
+        <button type="button" class="btn-secondary" id="skipRatingBtn" hidden>Pular nota</button>
         <button type="submit" class="btn-primary">Salvar nota</button>
       </div>
     </form>

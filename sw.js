@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinerolete-500-shell-v14';
+const CACHE_NAME = 'cinerolete-500-shell-v15';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const SHELL_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
   './icons/favicon.svg',
   './icons/trophy-oscar.svg',
   './icons/trophy-cannes.svg',

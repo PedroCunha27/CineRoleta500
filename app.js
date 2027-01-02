@@ -3,6 +3,8 @@
 
   const STORAGE_KEY = 'cinerolete500_state_v1';
   const CATALOG_CACHE_KEY = 'cinerolete500_catalog_cache_v1';
+  const STATE_BACKUP_KEY = 'cinerolete500_state_backup_v1';
+  const CORRUPT_BACKUP_KEY = 'cinerolete500_state_corrupt_v1';
   const CATALOG_CACHE_MAX_BYTES = 2_000_000;
   const CATALOG_URL = './data/top500.json';
   const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/';
@@ -494,6 +496,7 @@
 
   function defaultState() {
     return {
+      currentMovieId: null,
       version: 1,
       watched: [],
       ignored: [],
@@ -950,53 +953,75 @@
   }
 
   /* -------------------- PERSISTENCE -------------------- */
-  function loadState() {
-    const base = defaultState();
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return base;
-      const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== 'object') return base;
-      const f = parsed.filters || {};
-      const ui = parsed.ui || {};
-      const validCol = Object.prototype.hasOwnProperty.call(COLLECTION_META, f.collection) ? f.collection : 'all';
-      return {
-        version: 1,
-        watched: Array.isArray(parsed.watched) ? parsed.watched : [],
-        ignored: Array.isArray(parsed.ignored) ? parsed.ignored : [],
-        filters: {
-          collection: validCol,
-          onlyStreaming: typeof f.onlyStreaming === 'boolean' ? f.onlyStreaming : true,
-          includeRentBuy: typeof f.includeRentBuy === 'boolean' ? f.includeRentBuy : false,
-          providers: Array.isArray(f.providers)
+  function parseStateObject(parsed) {
+    const f = parsed.filters || {};
+    const ui = parsed.ui || {};
+    const validCol = Object.prototype.hasOwnProperty.call(COLLECTION_META, f.collection) ? f.collection : 'all';
+    return {
+      version: 1,
+      watched: Array.isArray(parsed.watched) ? parsed.watched : [],
+      ignored: Array.isArray(parsed.ignored) ? parsed.ignored : [],
+      currentMovieId: parsed.currentMovieId != null ? String(parsed.currentMovieId) : null,
+      filters: {
+        collection: validCol,
+        onlyStreaming: typeof f.onlyStreaming === 'boolean' ? f.onlyStreaming : true,
+        includeRentBuy: typeof f.includeRentBuy === 'boolean' ? f.includeRentBuy : false,
+        providers: Array.isArray(f.providers)
           ? [...new Set(f.providers.map(canonicalizeProviderName).filter(Boolean))]
           : [],
-          genres: Array.isArray(f.genres) ? f.genres : [],
-          countries: Array.isArray(f.countries) ? f.countries : [],
-          decades: Array.isArray(f.decades) ? f.decades.map(String) : [],
-          oscarCategories: validCol === 'oscar' && Array.isArray(f.oscarCategories) ? f.oscarCategories : []
-        },
-        ui: {
-          activeTab: ui.activeTab === 'ignored' ? 'ignored' : 'watched',
-          filtersCollapsed: Boolean(ui.filtersCollapsed),
-          listSort: ['date_desc', 'score_desc', 'score_asc', 'rank_asc', 'title_asc'].includes(ui.listSort)
-            ? ui.listSort
-            : 'date_desc'
-        }
-      };
-    } catch {
-      return base;
-    }
+        genres: Array.isArray(f.genres) ? f.genres : [],
+        countries: Array.isArray(f.countries) ? f.countries : [],
+        decades: Array.isArray(f.decades) ? f.decades.map(String) : [],
+        oscarCategories: validCol === 'oscar' && Array.isArray(f.oscarCategories) ? f.oscarCategories : []
+      },
+      ui: {
+        activeTab: ui.activeTab === 'ignored' ? 'ignored' : 'watched',
+        filtersCollapsed: Boolean(ui.filtersCollapsed),
+        listSort: ['date_desc', 'score_desc', 'score_asc', 'rank_asc', 'title_asc'].includes(ui.listSort)
+          ? ui.listSort
+          : 'date_desc'
+      }
+    };
   }
-
-  function saveState() {
+  
+  function loadState() {
+    const base = defaultState();
+    let raw = null;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parseStateObject(parsed);
+      }
     } catch {
-      // Clear any large catalog cache copy to free space and retry
+      // Guarda o conteúdo corrompido antes de qualquer sobrescrita
+      if (raw) {
+        try { localStorage.setItem(CORRUPT_BACKUP_KEY, raw); } catch {}
+      }
+    }
+    // Tenta recuperar do espelho somente se STORAGE_KEY estiver ausente ou corrompido
+    try {
+      const backupRaw = localStorage.getItem(STATE_BACKUP_KEY);
+      if (backupRaw) {
+        const parsedBackup = JSON.parse(backupRaw);
+        if (parsedBackup && typeof parsedBackup === 'object') {
+          return parseStateObject(parsedBackup);
+        }
+      }
+    } catch {}
+    return base;
+  }
+  
+  function saveState({ skipBackup = false } = {}) {
+    const serialized = JSON.stringify(state);
+    try {
+      localStorage.setItem(STORAGE_KEY, serialized);
+      if (!skipBackup) localStorage.setItem(STATE_BACKUP_KEY, serialized);
+    } catch {
       try {
         localStorage.removeItem(CATALOG_CACHE_KEY);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, serialized);
+        if (!skipBackup) localStorage.setItem(STATE_BACKUP_KEY, serialized);
       } catch {
         showToast('Não foi possível salvar no navegador (espaço insuficiente).');
       }
@@ -1497,6 +1522,8 @@
 
     if (pool.length === 1 || instant || prefersReducedMotion()) {
       currentMovie = winner;
+      state.currentMovieId = winner.id;
+      saveState();
       buildReelPreview(pool, winner);
       renderMovieCard(winner, { reveal: true, singleBanner: pool.length === 1 });
       updateSpinButtonState(pool);
@@ -1537,6 +1564,8 @@
       cards[REEL_WINNER_INDEX]?.classList.add('is-winner');
       el.rouletteTrack.style.transform = `translate3d(${reelOffsetForIndex(REEL_WINNER_INDEX)}px, 0, 0)`;
       currentMovie = winner;
+      state.currentMovieId = winner.id;
+      saveState();
       renderMovieCard(winner, { reveal: true });
       updateSpinButtonState(buildPool());
       requestAnimationFrame(() => {
@@ -1956,6 +1985,8 @@
         spinRoulette({ instant: nextPool.length === 1 });
       } else {
         currentMovie = null;
+        state.currentMovieId = null;
+        saveState();
         buildReelPreview([]);
         renderEmptyStage();
       }
@@ -2441,8 +2472,6 @@
       try {
         const serialized = JSON.stringify(remote);
         if (serialized.length < CATALOG_CACHE_MAX_BYTES) {
-          localStorage.setItem(CATALOG_CACHE_KEY, serialized);
-        } else {
           localStorage.removeItem(CATALOG_CACHE_KEY);
         }
       } catch {
@@ -2717,19 +2746,34 @@
   async function init() {
     if (el.tmdbFooter) el.tmdbFooter.hidden = true;
     document.body.classList.remove('is-dados-view');
+    if (navigator.storage?.persist) {
+    navigator.storage.persist().catch(() => {});
+    }
     bindEvents();
     registerServiceWorker();
     await loadCatalog();
     renderAll();
 
-    const pool = buildPool();
-    lastPoolIdsKey = pool.map((m) => String(m.id)).sort().join(',')
-    if (pool.length > 0) {
-      spinRoulette({ instant: true });
-    } else {
-      buildReelPreview([]);
-      renderEmptyStage();
-    }
+  const pool = buildPool();
+  lastPoolIdsKey = pool.map((m) => String(m.id)).sort().join(',');
+  
+  const excluded = getExcludedIdsSet();
+  const savedMovie = state.currentMovieId != null
+    ? catalogById.get(String(state.currentMovieId))
+    : null;
+  
+  if (savedMovie && !excluded.has(String(savedMovie.id))) {
+    currentMovie = savedMovie;
+    buildReelPreview(pool, savedMovie);
+    renderMovieCard(savedMovie, { reveal: false, singleBanner: pool.length === 1 });
+    renderStaleBanner(pool);
+    updateSpinButtonState(pool);
+  } else if (pool.length > 0) {
+    spinRoulette({ instant: true });
+  } else {
+    buildReelPreview([]);
+    renderEmptyStage();
+  }
   }
 
   init();

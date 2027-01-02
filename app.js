@@ -2241,7 +2241,7 @@
 
   function exportBackup() {
     const payload = {
-      app: 'CineRoleta 500',
+      app: 'Próxima Sessão',
       version: 1,
       exported_at: new Date().toISOString(),
       watched: state.watched,
@@ -2251,7 +2251,7 @@
     const a = document.createElement('a');
     const dateSlug = new Date().toISOString().slice(0, 10);
     a.href = URL.createObjectURL(blob);
-    a.download = `cinerolete-backup-${dateSlug}.json`;
+    a.download = `proxima-sessao-backup-${dateSlug}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     el.backupFeedback.classList.remove('is-error');
@@ -2612,7 +2612,7 @@
     // Share & Install PWA
     el.shareAppBtn.addEventListener('click', async () => {
       const shareData = {
-        title: 'CineRoleta 500',
+        title: 'Próxima Sessão',
         text: 'Sorteie filmes entre Top 500 TMDB, 1001 Filmes (2026) e vencedores do Oscar!',
         url: window.location.href
       };

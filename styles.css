@@ -25,6 +25,44 @@
   --font: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
+/* Tema sutil de bordas conforme a coleção selecionada */
+:root,
+body[data-collection="all"] {
+  --theme-rgb: 182, 203, 224;
+  --theme-accent: #d8e5f2;
+  --theme-accent-2: #b6cbe0;
+  --window-border: rgba(182, 203, 224, 0.28);
+  --window-border-strong: rgba(182, 203, 224, 0.62);
+  --window-glow: rgba(182, 203, 224, 0.22);
+}
+
+body[data-collection="tmdb"] {
+  --theme-rgb: 1, 180, 228;
+  --theme-accent: var(--tmdb-cyan);
+  --theme-accent-2: var(--tmdb-green);
+  --window-border: rgba(1, 180, 228, 0.34);
+  --window-border-strong: rgba(1, 180, 228, 0.72);
+  --window-glow: rgba(1, 180, 228, 0.28);
+}
+
+body[data-collection="1001"] {
+  --theme-rgb: 158, 114, 255;
+  --theme-accent: #9e72ff;
+  --theme-accent-2: #d8c4ff;
+  --window-border: rgba(158, 114, 255, 0.36);
+  --window-border-strong: rgba(158, 114, 255, 0.76);
+  --window-glow: rgba(158, 114, 255, 0.28);
+}
+
+body[data-collection="oscar"] {
+  --theme-rgb: 245, 197, 24;
+  --theme-accent: var(--gold);
+  --theme-accent-2: #fff1b8;
+  --window-border: rgba(245, 197, 24, 0.36);
+  --window-border-strong: rgba(245, 197, 24, 0.76);
+  --window-glow: rgba(245, 197, 24, 0.26);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -41,7 +79,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   background:
-    radial-gradient(circle at 12% -6%, rgba(1, 180, 228, 0.16), transparent 40%),
+    radial-gradient(circle at 12% -6%, rgba(var(--theme-rgb), 0.14), transparent 40%),
     radial-gradient(circle at 88% 4%, rgba(144, 206, 161, 0.11), transparent 36%),
     var(--tmdb-darker);
   color: var(--text-main);
@@ -87,6 +125,7 @@ a {
   background: rgba(13, 37, 63, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
   padding-top: env(safe-area-inset-top);
 }
 
@@ -227,6 +266,7 @@ body.is-dados-view .main-content {
   border-radius: var(--radius-md);
   background: rgba(16, 43, 71, 0.76);
   border: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
 }
 
 .collection-btn {
@@ -383,6 +423,7 @@ body.is-dados-view .main-content {
   z-index: 15;
   background: rgba(16, 43, 71, 0.82);
   border: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease;
   border-radius: var(--radius-md);
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -702,7 +743,7 @@ body.is-dados-view .main-content {
   right: 0;
   z-index: 30;
   background: #0d253f;
-  border: 1px solid rgba(1, 180, 228, 0.45);
+  border: 1px solid var(--window-border-strong);
   border-radius: var(--radius-md);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
   overflow: hidden;
@@ -951,9 +992,9 @@ body.is-dados-view .main-content {
   min-height: calc(var(--reel-card-w) * 1.5 + 34px);
   padding: 17px 0;
   background:
-    radial-gradient(ellipse 46% 120% at 50% 50%, rgba(1, 180, 228, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 120% at 50% 50%, rgba(var(--theme-rgb), 0.14), transparent 72%),
     linear-gradient(180deg, rgba(6, 18, 32, 0.96), rgba(11, 31, 52, 0.96));
-  border: 1px solid rgba(1, 180, 228, 0.24);
+  border: 1px solid var(--window-border);
   box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.45), 0 10px 26px rgba(3, 12, 22, 0.35);
   user-select: none;
   touch-action: manipulation;
@@ -983,11 +1024,11 @@ body.is-dados-view .main-content {
 
 .roulette-viewport.is-spinning {
   cursor: pointer;
-  border-color: rgba(1, 180, 228, 0.68);
+  border-color: var(--window-border-strong);
 }
 
 .roulette-viewport.is-winner {
-  border-color: rgba(144, 206, 161, 0.72);
+  border-color: var(--window-border-strong);
 }
 
 .roulette-viewport.is-preview-refresh {
@@ -1025,11 +1066,11 @@ body.is-dados-view .main-content {
   width: calc(var(--reel-card-w) + 12px);
   transform: translateX(-50%);
   border-radius: 12px;
-  border: 2px solid rgba(1, 180, 228, 0.72);
+  border: 2px solid var(--window-border-strong);
   box-shadow:
-    0 0 0 1px rgba(144, 206, 161, 0.28),
-    0 0 24px rgba(1, 180, 228, 0.28),
-    inset 0 0 18px rgba(1, 180, 228, 0.14);
+    0 0 0 1px rgba(var(--theme-rgb), 0.28),
+    0 0 24px var(--window-glow),
+    inset 0 0 18px rgba(var(--theme-rgb), 0.14);
   z-index: 5;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.12s ease, border-color 0.25s ease;
@@ -1049,27 +1090,27 @@ body.is-dados-view .main-content {
 
 .roulette-marker::before {
   top: -7px;
-  border-top: 9px solid var(--tmdb-cyan);
-  filter: drop-shadow(0 0 6px rgba(1, 180, 228, 0.75));
+  border-top: 9px solid var(--theme-accent);
+  filter: drop-shadow(0 0 6px var(--window-glow));
 }
 
 .roulette-marker::after {
   bottom: -7px;
-  border-bottom: 9px solid var(--tmdb-green);
-  filter: drop-shadow(0 0 6px rgba(144, 206, 161, 0.75));
+  border-bottom: 9px solid var(--theme-accent-2);
+  filter: drop-shadow(0 0 6px var(--window-glow));
 }
 
 .roulette-marker.is-tick {
-  border-color: rgba(144, 206, 161, 0.96);
+  border-color: var(--theme-accent-2);
   transform: translateX(-50%) scale(1.015);
 }
 
 .roulette-viewport.is-winner .roulette-marker {
-  border-color: rgba(144, 206, 161, 0.95);
+  border-color: var(--theme-accent-2);
   box-shadow:
-    0 0 0 2px rgba(1, 180, 228, 0.65),
-    0 0 32px rgba(1, 180, 228, 0.5),
-    inset 0 0 22px rgba(144, 206, 161, 0.2);
+    0 0 0 2px rgba(var(--theme-rgb), 0.28),
+    0 0 32px var(--window-glow),
+    inset 0 0 22px rgba(var(--theme-rgb), 0.14);
 }
 
 .roulette-track {
@@ -1106,8 +1147,8 @@ body.is-dados-view .main-content {
 .reel-card.is-winner {
   opacity: 1;
   transform: scale(1.04);
-  border-color: rgba(144, 206, 161, 0.95);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 20px rgba(1, 180, 228, 0.45);
+  border-color: var(--theme-accent-2);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 20px var(--window-glow);
   z-index: 2;
 }
 
@@ -1298,10 +1339,10 @@ body.is-dados-view .main-content {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--window-border);
   background: var(--tmdb-dark);
   box-shadow: var(--shadow-lg);
-  transition: transform 0.28s ease, opacity 0.28s ease;
+  transition: transform 0.28s ease, opacity 0.28s ease, border-color 0.25s ease;
   will-change: transform, opacity;
 }
 
@@ -1940,7 +1981,7 @@ body.is-dados-view .main-content {
   padding: 6px 8px;
   border-radius: 10px;
   background: rgba(8, 25, 43, 0.56);
-  border: 1px solid rgba(176, 196, 217, 0.14);
+  border: 1px solid rgba(var(--theme-rgb), 0.24);
   min-width: 0;
 }
 
@@ -1992,7 +2033,7 @@ body.is-dados-view .main-content {
 .watch-panel {
   border-radius: var(--radius-md);
   background: rgba(8, 25, 43, 0.62);
-  border: 1px solid rgba(176, 196, 217, 0.16);
+  border: 1px solid rgba(var(--theme-rgb), 0.24);
   padding: 11px 13px;
   display: grid;
   gap: 8px;
@@ -2200,7 +2241,7 @@ body.is-dados-view .main-content {
   padding: 40px 22px;
   border-radius: var(--radius-lg);
   background: rgba(16, 43, 71, 0.72);
-  border: 1px dashed rgba(176, 196, 217, 0.35);
+  border: 1px dashed var(--window-border-strong);
 }
 
 .empty-state h2 {
@@ -2234,7 +2275,7 @@ body.is-dados-view .main-content {
 .subtabs {
   display: inline-flex;
   background: rgba(16, 43, 71, 0.85);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--window-border);
   border-radius: 999px;
   padding: 4px;
   gap: 4px;
@@ -2290,7 +2331,7 @@ body.is-dados-view .main-content {
   padding: 10px 12px;
   border-radius: var(--radius-md);
   background: rgba(16, 43, 71, 0.8);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--window-border);
 }
 
 .list-thumb {
@@ -2381,7 +2422,7 @@ body.is-dados-view .main-content {
 
 .panel-card {
   background: rgba(16, 43, 71, 0.82);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--window-border);
   border-radius: var(--radius-md);
   padding: 18px;
   display: flex;
@@ -2469,7 +2510,7 @@ body.is-dados-view .main-content {
 
 /* ==================== FOOTER (TMDB Attribution) ==================== */
 .tmdb-footer {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--window-border);
   background: rgba(8, 25, 43, 0.92);
   padding: 18px 16px calc(22px + var(--nav-mobile-h) + env(safe-area-inset-bottom));
 }
@@ -2529,7 +2570,7 @@ body.is-dados-view .main-content {
   padding-bottom: env(safe-area-inset-bottom);
   background: rgba(10, 29, 49, 0.96);
   backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--window-border);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
@@ -2569,7 +2610,7 @@ body.is-dados-view .main-content {
 
 .modal-card {
   background: #102b47;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--window-border-strong);
   border-radius: var(--radius-lg);
   padding: 20px;
   box-shadow: var(--shadow-lg);
@@ -2671,7 +2712,7 @@ body.is-dados-view .main-content {
   z-index: 60;
   width: min(460px, calc(100vw - 24px));
   background: #0f3255;
-  border: 1px solid rgba(1, 180, 228, 0.72);
+  border: 1px solid var(--window-border-strong);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
   color: var(--text-main);
   border-radius: 14px;

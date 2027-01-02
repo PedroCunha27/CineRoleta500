@@ -1188,6 +1188,7 @@
 
     el.collectionDescription.textContent = meta.stamp;
     el.collectionDescription.className = `collection-stamp is-${active}`;
+    document.body.dataset.collection = active;
 
     const showOscar = active === 'oscar';
     el.oscarFilterField.hidden = !showOscar;
